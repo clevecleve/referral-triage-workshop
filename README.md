@@ -2,9 +2,9 @@
 
 A small starter app for learning **agentic coding with open-source tools and sovereign, open-weight models**. You'll use [OpenCode](https://opencode.ai) running on models hosted by ResetData in Australia to design, plan, build and test one AI-enhanced feature.
 
-**The app:** a referral triage screen for a fictional specialist clinic. Today, a triage nurse reads each GP referral, picks a triage category (how soon the patient should be seen) and writes a justification, all by hand.
+**The app:** the referral triage screen of a fictional public hospital's specialist outpatient service. Today, a clinical nurse consultant reads each GP referral, picks a triage category (Category 1, 2 or 3: seen within 30, 90 or 365 days), or sends it back for more information, and records a justification, all by hand.
 
-**The feature you'll build:** **AI triage assist**. "Suggest with AI" sends only the referral's reason and clinical notes to a model on ResetData, and drafts a triage category and justification into the form. The nurse reviews, edits and saves; the AI never decides on its own.
+**The feature you'll build:** **AI triage assist**. "Suggest with AI" sends only the referral's reason and clinical notes to a model on ResetData, and drafts a triage category and justification into the form. The clinician reviews, edits and saves; the AI never decides on its own.
 
 > ⚠ **All patient data in this repo is synthetic** and the app is **not medical advice**. Medicare numbers are deliberately invalid.
 
@@ -35,7 +35,7 @@ Open `.env` and paste in your ResetData API key.
 npm run dev
 ```
 
-Open the URL it prints (usually http://localhost:5173). You'll land on the clinic's practice system dashboard. Most of it is a mock-up (clicking around shows a "no access" message); click the **inbox icon (top right)**, with its notification dot, to open the referral inbox. Click a referral to read it, then record a triage decision by hand: choose an outcome, write a justification and save. In the workshop, you'll add an AI assist to this form.
+Open the URL it prints (usually http://localhost:5173). You'll land on the hospital's outpatient system dashboard. Most of it is a mock-up (clicking around shows a "no access" message); click the **inbox icon (top right)**, with its notification dot, to open the referral inbox. Click a referral to read it, then record a triage decision by hand: choose an outcome, write a justification and save. In the workshop, you'll add an AI assist to this form.
 
 ## Start the agent
 
@@ -86,7 +86,7 @@ Your `.env` file stays where it is.
 ## How it fits together
 
 - `src/main.js`: the app shell and page routing
-- `src/dashboard.js`: the practice system home screen (a mock-up for realism)
+- `src/dashboard.js`: the outpatient system home screen (a mock-up for realism)
 - `src/inbox.js`: the referral inbox and triage form (where the feature goes)
 - `src/store.js`: the triage categories, and saved decisions in your browser (`localStorage`)
 - `src/resetdata.js`: `callModel()` sends messages to the model through the dev server

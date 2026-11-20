@@ -1,25 +1,26 @@
-// The practice system's home screen. This is a MOCK-UP for realism only:
-// the tiles and lists are not built, and clicking them shows a "not part of
-// the demo" message. The workshop feature lives in the referral inbox.
+// The outpatient system's home screen. This is a MOCK-UP for realism only:
+// the tiles and lists are not built, and clicking them shows a "no access"
+// message. The workshop feature lives in the referral inbox.
 
 import { CURRENT_USER } from './user.js';
 
 const TILES = [
-  { title: 'Appointments', detail: '14 booked today' },
+  { title: 'Clinics', detail: '6 clinics running today' },
+  { title: 'Waitlist', detail: 'Cat 1: 41 · Cat 2: 312 · Cat 3: 1,208' },
   { title: 'Patients', detail: 'Search and records' },
-  { title: 'Waitlist', detail: '86 patients waiting' },
-  { title: 'Correspondence', detail: '5 letters to sign' },
-  { title: 'Billing', detail: '3 claims to review' },
-  { title: 'Reports', detail: 'Clinic activity' },
+  { title: 'Correspondence', detail: '7 letters to referrers' },
+  { title: 'Bookings', detail: '23 appointments to schedule' },
+  { title: 'Reports', detail: 'Waiting-time performance' },
 ];
 
 // Synthetic, display-only.
 const TODAY = [
-  { time: '09:00', who: 'J. Morales', clinician: 'Dr A. Fraser', type: 'New patient' },
-  { time: '09:30', who: 'R. Singh', clinician: 'Dr A. Fraser', type: 'Review' },
-  { time: '10:15', who: 'E. Novak', clinician: 'Dr L. Moore', type: 'Procedure' },
-  { time: '11:00', who: 'K. Adeyemi', clinician: 'Dr L. Moore', type: 'New patient' },
-  { time: '11:45', who: 'P. Walsh', clinician: 'Dr A. Fraser', type: 'Review' },
+  { time: '08:30', clinic: 'Cardiology', clinician: 'Dr A. Fraser', booked: '12 / 14' },
+  { time: '09:00', clinic: 'Gastroenterology', clinician: 'Dr L. Moore', booked: '10 / 10' },
+  { time: '09:00', clinic: 'Dermatology', clinician: 'Dr P. Okoye', booked: '16 / 18' },
+  { time: '13:00', clinic: 'Neurology', clinician: 'Dr H. Brennan', booked: '8 / 9' },
+  { time: '13:30', clinic: 'Orthopaedics', clinician: 'Dr R. Castillo', booked: '15 / 15' },
+  { time: '14:00', clinic: 'Endocrinology', clinician: 'Dr S. Iyer', booked: '9 / 12' },
 ];
 
 function greeting() {
@@ -50,12 +51,12 @@ export function renderDashboard(container) {
       </div>
 
       <div class="panel">
-        <h3>Today's clinic</h3>
+        <h3>Today's clinics</h3>
         <table>
-          <thead><tr><th>Time</th><th>Patient</th><th>Clinician</th><th>Type</th></tr></thead>
+          <thead><tr><th>Start</th><th>Clinic</th><th>Consultant</th><th>Booked</th></tr></thead>
           <tbody>
             ${TODAY.map(
-              (a) => `<tr data-mock-link><td>${a.time}</td><td>${a.who}</td><td>${a.clinician}</td><td>${a.type}</td></tr>`,
+              (c) => `<tr data-mock-link><td>${c.time}</td><td>${c.clinic}</td><td>${c.clinician}</td><td>${c.booked}</td></tr>`,
             ).join('')}
           </tbody>
         </table>

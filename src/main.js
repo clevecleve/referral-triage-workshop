@@ -21,7 +21,7 @@ export function updateInboxDot() {
 
 let toastTimer;
 export function showNotAvailable() {
-  toastEl.textContent = 'You don’t have access to this area. Contact your practice manager.';
+  toastEl.textContent = 'You don’t have access to this area. Contact your system administrator.';
   toastEl.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (toastEl.hidden = true), 3000);

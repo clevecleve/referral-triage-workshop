@@ -312,6 +312,11 @@ tbody tr.selected {
   color: #34407a;
 }
 
+.badge.redirect {
+  background: #e73452;
+  color: #fff;
+}
+
 .letter-header {
   display: flex;
   justify-content: space-between;

@@ -2,7 +2,7 @@
 //
 // Shape: {
 //   [referralId]: {
-//     outcome: 'cat-1' | 'cat-2' | 'cat-3' | 'more-info',
+//     outcome: 'cat-1' | 'cat-2' | 'cat-3' | 'more-info' | 'redirect',
 //     justification: string,
 //     triagedBy: string,
 //     triagedAt: ISO date-time string
@@ -12,13 +12,14 @@
 
 const STORAGE_KEY = 'referral-triage';
 
-// Australian outpatient referral categories, plus "more information needed".
-// [Clinical review pending: confirm wording and timeframes.]
+// Australian public outpatient referral categories (30 / 90 / 365 days), plus two
+// common non-booking outcomes. [Clinical review pending: confirm wording.]
 export const TRIAGE_OUTCOMES = {
   'cat-1': { label: 'Category 1 — Urgent', detail: 'Seen within 30 days', badge: 'Cat 1' },
   'cat-2': { label: 'Category 2 — Semi-urgent', detail: 'Seen within 90 days', badge: 'Cat 2' },
-  'cat-3': { label: 'Category 3 — Non-urgent', detail: 'Seen within 12 months', badge: 'Cat 3' },
+  'cat-3': { label: 'Category 3 — Non-urgent', detail: 'Seen within 365 days', badge: 'Cat 3' },
   'more-info': { label: 'More information needed', detail: 'Return to referring GP', badge: 'More info' },
+  redirect: { label: 'Redirect — needs acute care', detail: 'Advise referrer, e.g. emergency department', badge: 'Redirect' },
 };
 
 export function loadState() {
