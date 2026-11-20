@@ -10,6 +10,15 @@ A small starter app for learning **agentic coding with open-source tools and sov
 
 ---
 
+## Setup guides
+
+Step-by-step guides for each tool are in [`guides/`](guides/README.md):
+1. [OpenCode + ResetData](guides/01-opencode-resetdata.md)
+2. [Open Design + ResetData](guides/02-open-design.md)
+3. [Plane + OpenCode](guides/03-plane.md)
+
+The quick version is below.
+
 ## What you need (macOS)
 
 - **Node.js 22 or 24 LTS** (`node -v`; 20.19+ also works)
@@ -17,6 +26,7 @@ A small starter app for learning **agentic coding with open-source tools and sov
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
 - A **ResetData account and API key** at [app.resetdata.com.au](https://app.resetdata.com.au)
+- **Open Design** and a **Plane** workspace, for the design and planning steps (see the guides)
 
 ## Set up
 
@@ -94,7 +104,8 @@ Your `.env` file stays where it is.
 - `vite.config.js`: a small server-side endpoint, `/api/ai`, that adds your API key and forwards requests to ResetData. **Your key never reaches the browser.**
 - `AGENTS.md`: the rules the agent follows in this repo
 - `.opencode/`: OpenCode's `/build` and `/test` commands and a testing skill
-- `opencode.json`: OpenCode settings: the ResetData provider, and "ask before acting" permissions
+- `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and an optional Plane connection (off by default)
+- `guides/`: step-by-step setup guides
 
 ## Licence
 

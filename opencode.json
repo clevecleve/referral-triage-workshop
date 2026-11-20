@@ -9,16 +9,50 @@
         "apiKey": "{env:RESETDATA_API_KEY}"
       },
       "models": {
-        "zai/glm-5.3": { "name": "GLM-5.3" },
-        "qwen/qwen3-coder-30b-a3b-instruct": { "name": "Qwen3-Coder-30B-A3B-Instruct" }
+        "zai/glm-5.3": {
+          "name": "GLM-5.3"
+        },
+        "qwen/qwen3-coder-30b-a3b-instruct": {
+          "name": "Qwen3-Coder-30B-A3B-Instruct"
+        }
       }
     }
   },
   "model": "resetdata/zai/glm-5.3",
   "permissions": [
-    { "action": "edit", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "git status*", "effect": "allow" },
-    { "action": "shell", "resource": "git diff*", "effect": "allow" }
-  ]
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git status*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff*",
+      "effect": "allow"
+    }
+  ],
+  "mcp": {
+    "servers": {
+      "plane": {
+        "type": "remote",
+        "url": "https://mcp.plane.so/http/api-key/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:PLANE_API_KEY}",
+          "x-workspace-slug": "{env:PLANE_WORKSPACE_SLUG}"
+        },
+        "disabled": true
+      }
+    }
+  }
 }
