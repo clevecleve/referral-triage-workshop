@@ -6,6 +6,7 @@ import { getRecord, updateRecord, TRIAGE_OUTCOMES } from './store.js';
 import { CURRENT_USER } from './user.js';
 
 let selectedId = null;
+let editingId = null; // the referral whose saved decision is being edited
 let container;
 let notifyChange = () => {};
 
@@ -60,7 +61,6 @@ function renderDetail() {
   const detailEl = container.querySelector('#detail');
   const referral = referrals.find((r) => r.id === selectedId);
   if (!referral) return;
-  const record = getRecord(referral.id);
 
   detailEl.innerHTML = `
     <article class="letter">
@@ -83,7 +83,71 @@ function renderDetail() {
       <p class="notes" data-field="notes"></p>
     </article>
 
-    <form id="triage-form" class="triage" novalidate>
+    <section id="triage" class="triage"></section>
+  `;
+
+  // Fill text with textContent so referral data is never treated as HTML.
+  const set = (field, text) => (detailEl.querySelector(`[data-field="${field}"]`).textContent = text);
+  set('patient', referral.patient.name);
+  set('id', referral.id);
+  set('dob', formatDate(referral.patient.dateOfBirth));
+  set('medicare', referral.patient.medicareNumber);
+  set('received', formatDate(referral.receivedDate));
+  set('specialty', referral.specialty);
+  set('gp', `${referral.referringGp.name}, ${referral.referringGp.practice}`);
+  set('reason', referral.reason);
+  set('notes', referral.clinicalNotes);
+
+  const record = getRecord(referral.id);
+  if (record.outcome && editingId !== referral.id) {
+    renderDecision(referral, record);
+  } else {
+    renderTriageForm(referral, record);
+  }
+}
+
+// A saved decision, shown as read-only text with an "Edit decision" button.
+function renderDecision(referral, record) {
+  const triageEl = container.querySelector('#triage');
+  const outcome = TRIAGE_OUTCOMES[record.outcome];
+
+  triageEl.innerHTML = `
+    <h3>Triage decision</h3>
+    <div class="decision">
+      <span class="badge ${record.outcome}"></span>
+      <div>
+        <strong data-field="outcome-label"></strong>
+        <span class="decision-detail" data-field="outcome-detail"></span>
+      </div>
+    </div>
+    <h4>Justification</h4>
+    <p class="justification" data-field="justification"></p>
+    <div class="form-actions">
+      <button type="button" class="secondary" id="edit-decision">Edit decision</button>
+      <span class="saved-note" data-field="saved"></span>
+    </div>
+  `;
+
+  const set = (field, text) => (triageEl.querySelector(`[data-field="${field}"]`).textContent = text);
+  triageEl.querySelector('.badge').textContent = outcome.badge;
+  set('outcome-label', outcome.label);
+  set('outcome-detail', outcome.detail);
+  set('justification', record.justification);
+  set('saved', `Triaged by ${record.triagedBy}, ${formatDateTime(record.triagedAt)}`);
+
+  triageEl.querySelector('#edit-decision').addEventListener('click', () => {
+    editingId = referral.id;
+    renderTriageForm(referral, record);
+  });
+}
+
+// The triage form: choose an outcome, write a justification, save.
+function renderTriageForm(referral, record) {
+  const triageEl = container.querySelector('#triage');
+  const isEdit = Boolean(record.outcome);
+
+  triageEl.innerHTML = `
+    <form id="triage-form" novalidate>
       <h3>Triage decision</h3>
 
       <label for="outcome">Triage outcome</label>
@@ -101,32 +165,24 @@ function renderDetail() {
       <p class="error" role="alert" hidden></p>
 
       <div class="form-actions">
-        <button type="submit">Save triage decision</button>
-        <span class="saved-note" data-field="saved"></span>
+        <button type="submit">${isEdit ? 'Save changes' : 'Save triage decision'}</button>
+        ${isEdit ? '<button type="button" class="secondary" id="cancel-edit">Cancel</button>' : ''}
       </div>
     </form>
   `;
 
-  // Fill text with textContent so referral data is never treated as HTML.
-  const set = (field, text) => (detailEl.querySelector(`[data-field="${field}"]`).textContent = text);
-  set('patient', referral.patient.name);
-  set('id', referral.id);
-  set('dob', formatDate(referral.patient.dateOfBirth));
-  set('medicare', referral.patient.medicareNumber);
-  set('received', formatDate(referral.receivedDate));
-  set('specialty', referral.specialty);
-  set('gp', `${referral.referringGp.name}, ${referral.referringGp.practice}`);
-  set('reason', referral.reason);
-  set('notes', referral.clinicalNotes);
-  set('saved', record.triagedAt ? `Triaged by ${record.triagedBy}, ${formatDateTime(record.triagedAt)}` : '');
-
-  const form = detailEl.querySelector('#triage-form');
+  const form = triageEl.querySelector('#triage-form');
   const outcomeEl = form.querySelector('#outcome');
   const justificationEl = form.querySelector('#justification');
   const errorEl = form.querySelector('.error');
 
   outcomeEl.value = record.outcome ?? '';
   justificationEl.value = record.justification ?? '';
+
+  form.querySelector('#cancel-edit')?.addEventListener('click', () => {
+    editingId = null;
+    renderDetail();
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -145,6 +201,7 @@ function renderDetail() {
       triagedBy: CURRENT_USER.name,
       triagedAt: new Date().toISOString(),
     });
+    editingId = null;
     renderList();
     renderDetail();
     notifyChange();
@@ -153,6 +210,7 @@ function renderDetail() {
 
 function select(id) {
   selectedId = id;
+  editingId = null;
   history.replaceState(null, '', `#/inbox/${id}`);
   renderList();
   renderDetail();
