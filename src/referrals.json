@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R-1001",
+    "receivedDate": "2026-11-16",
+    "specialty": "Cardiology",
+    "reason": "Exertional chest tightness",
+    "patient": { "name": "Alex Nguyen", "dateOfBirth": "1968-02-03", "medicareNumber": "0123 45678 9" },
+    "referringGp": { "name": "Dr K. Lee", "practice": "Parramatta Family Practice" },
+    "clinicalNotes": "58-year-old male. Three weeks of central chest tightness on exertion (walking uphill, stairs), settles with rest within 5 minutes. Ex-smoker, hypertension, high cholesterol. Resting ECG unremarkable. Not currently on aspirin. Requesting assessment for possible angina."
+  },
+  {
+    "id": "R-1002",
+    "receivedDate": "2026-11-16",
+    "specialty": "Dermatology",
+    "reason": "Changing pigmented lesion",
+    "patient": { "name": "Priya Shah", "dateOfBirth": "1984-09-17", "medicareNumber": "0987 65432 1" },
+    "referringGp": { "name": "Dr M. Okafor", "practice": "Harbourside Medical Centre" },
+    "clinicalNotes": "41-year-old female. Pigmented lesion on upper back, partner noticed it has grown and darkened over 2 months. Irregular border, two colours, approx 8 mm. No bleeding. Fair skin, history of childhood sunburn. Dermoscopy suspicious. Requesting review and excision."
+  },
+  {
+    "id": "R-1003",
+    "receivedDate": "2026-11-15",
+    "specialty": "Orthopaedics",
+    "reason": "Chronic knee pain",
+    "patient": { "name": "Tom Fitzgerald", "dateOfBirth": "1957-06-22", "medicareNumber": "0456 12378 2" },
+    "referringGp": { "name": "Dr S. Rossi", "practice": "Westmead Road Clinic" },
+    "clinicalNotes": "69-year-old male. Two years of right knee pain, worse on stairs and after long walks. X-ray shows moderate osteoarthritis. Partial relief with paracetamol and physiotherapy. Still independent, walks daily. Requesting opinion on further management options."
+  },
+  {
+    "id": "R-1004",
+    "receivedDate": "2026-11-15",
+    "specialty": "Gastroenterology",
+    "reason": "Iron deficiency and weight loss",
+    "patient": { "name": "Mei Lin Chen", "dateOfBirth": "1961-12-08", "medicareNumber": "0234 56781 3" },
+    "referringGp": { "name": "Dr A. Haddad", "practice": "Burwood Health Group" },
+    "clinicalNotes": "64-year-old female. Iron deficiency anaemia on routine bloods (Hb 98), 6 kg unintentional weight loss over 3 months, intermittent change in bowel habit. No visible bleeding reported. Family history of bowel cancer. Requesting colonoscopy and gastroscopy."
+  },
+  {
+    "id": "R-1005",
+    "receivedDate": "2026-11-14",
+    "specialty": "Endocrinology",
+    "reason": "Type 2 diabetes review",
+    "patient": { "name": "Daniel Moretti", "dateOfBirth": "1975-03-30", "medicareNumber": "0345 67812 4" },
+    "referringGp": { "name": "Dr K. Lee", "practice": "Parramatta Family Practice" },
+    "clinicalNotes": "51-year-old male. Type 2 diabetes for 8 years. HbA1c 8.1% despite metformin and gliclazide. No hypoglycaemic episodes. Mild background retinopathy on last screen. Requesting advice on intensifying treatment."
+  },
+  {
+    "id": "R-1006",
+    "receivedDate": "2026-11-14",
+    "specialty": "Neurology",
+    "reason": "Sudden severe headache, now settled",
+    "patient": { "name": "Grace O'Brien", "dateOfBirth": "1990-11-11", "medicareNumber": "0567 81234 5" },
+    "referringGp": { "name": "Dr J. Patel", "practice": "Strathfield Medical Rooms" },
+    "clinicalNotes": "36-year-old female. Two days ago had a sudden-onset severe headache, worst of her life, peaking within a minute. Now resolved. No neurological deficit on examination today. No prior history of migraine. Has not had imaging."
+  },
+  {
+    "id": "R-1007",
+    "receivedDate": "2026-11-13",
+    "specialty": "Dermatology",
+    "reason": "Eczema not responding to treatment",
+    "patient": { "name": "Liam Walker", "dateOfBirth": "2012-04-05", "medicareNumber": "0678 12345 6" },
+    "referringGp": { "name": "Dr M. Okafor", "practice": "Harbourside Medical Centre" },
+    "clinicalNotes": "14-year-old male. Long-standing atopic eczema, flexures and hands. Ongoing flares despite moderate-potency topical steroids and emollients. Affecting sleep and school. No signs of infection currently. Requesting specialist management plan."
+  },
+  {
+    "id": "R-1008",
+    "receivedDate": "2026-11-13",
+    "specialty": "Cardiology",
+    "reason": "Palpitations",
+    "patient": { "name": "Sofia Ramirez", "dateOfBirth": "1979-08-19", "medicareNumber": "0789 23456 7" },
+    "referringGp": { "name": "Dr S. Rossi", "practice": "Westmead Road Clinic" },
+    "clinicalNotes": "47-year-old female. Intermittent palpitations for 4 months, a few times a week, lasting minutes. No syncope or chest pain. ECG in clinic normal sinus rhythm. Thyroid function normal. Requesting Holter monitoring and review."
+  },
+  {
+    "id": "R-1009",
+    "receivedDate": "2026-11-12",
+    "specialty": "Orthopaedics",
+    "reason": "Shoulder pain",
+    "patient": { "name": "Ben Kowalski", "dateOfBirth": "1983-01-27", "medicareNumber": "0891 34567 8" },
+    "referringGp": { "name": "Dr J. Patel", "practice": "Strathfield Medical Rooms" },
+    "clinicalNotes": "Right shoulder pain. Please see."
+  },
+  {
+    "id": "R-1010",
+    "receivedDate": "2026-11-12",
+    "specialty": "Gastroenterology",
+    "reason": "Reflux symptoms",
+    "patient": { "name": "Aisha Rahman", "dateOfBirth": "1988-05-14", "medicareNumber": "0912 45678 9" },
+    "referringGp": { "name": "Dr A. Haddad", "practice": "Burwood Health Group" },
+    "clinicalNotes": "38-year-old female. Heartburn most days for a year, partial response to a proton pump inhibitor. No difficulty swallowing, no weight loss, no vomiting. Requesting review and consideration of gastroscopy."
+  },
+  {
+    "id": "R-1011",
+    "receivedDate": "2026-11-11",
+    "specialty": "Neurology",
+    "reason": "Tremor",
+    "patient": { "name": "Hiroshi Tanaka", "dateOfBirth": "1952-10-02", "medicareNumber": "0135 79246 8" },
+    "referringGp": { "name": "Dr K. Lee", "practice": "Parramatta Family Practice" },
+    "clinicalNotes": "74-year-old male. Gradually worsening tremor of the right hand at rest over 12 months, some slowness getting dressed. Wife reports softer voice. No falls. Requesting assessment."
+  },
+  {
+    "id": "R-1012",
+    "receivedDate": "2026-11-10",
+    "specialty": "Endocrinology",
+    "reason": "Abnormal thyroid result",
+    "patient": { "name": "Chloe Dubois", "dateOfBirth": "1995-07-09", "medicareNumber": "0246 81357 9" },
+    "referringGp": { "name": "Dr S. Rossi", "practice": "Westmead Road Clinic" },
+    "clinicalNotes": "Low TSH on recent bloods. Please review."
+  }
+]

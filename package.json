@@ -1,0 +1,22 @@
+{
+  "name": "referral-triage-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workshop starter: build an AI referral summary with OpenCode and sovereign open-weight models on ResetData.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "agent": "node scripts/agent.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12"
+  }
+}

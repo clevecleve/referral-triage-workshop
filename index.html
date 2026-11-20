@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Referral Triage</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="synthetic-banner">⚠ Synthetic data · not medical advice</div>
+    <header class="app-header">
+      <h1>Riverside Specialist Clinic — Referral inbox</h1>
+      <span id="count" class="count"></span>
+    </header>
+
+    <main class="layout">
+      <section class="inbox">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>DOB</th>
+              <th>Medicare no.</th>
+              <th>Reason</th>
+              <th>Urgency</th>
+            </tr>
+          </thead>
+          <tbody id="referral-rows"></tbody>
+        </table>
+      </section>
+
+      <section id="detail" class="detail">
+        <p class="empty">Select a referral to see its details.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+description: Build the next unchecked "done when" item from a work item
+---
+Here is the work item for the feature we're building:
+
+$ARGUMENTS
+
+Read AGENTS.md and the design in design/ (if there is one).
+Implement ONLY the next unchecked "done when" item. Keep the diff small.
+Follow the data rules in AGENTS.md. Don't add dependencies.
+
+When you're done:
+1. Say in one line what you changed.
+2. Tell me exactly what to click in the browser to check it.
+3. Don't tick anything off. I'll do that after I've checked it.

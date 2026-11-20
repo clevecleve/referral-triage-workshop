@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "resetdata": {
+      "name": "ResetData",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "{env:RESETDATA_BASE_URL}",
+        "apiKey": "{env:RESETDATA_API_KEY}"
+      },
+      "models": {
+        "zai/glm-5.3": { "name": "GLM-5.3" },
+        "qwen/qwen3-coder-30b-a3b-instruct": { "name": "Qwen3-Coder-30B-A3B-Instruct" }
+      }
+    }
+  },
+  "model": "resetdata/zai/glm-5.3",
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" }
+  ]
+}
