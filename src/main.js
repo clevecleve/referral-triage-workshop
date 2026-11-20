@@ -21,7 +21,7 @@ export function updateInboxDot() {
 
 let toastTimer;
 export function showNotAvailable() {
-  toastEl.textContent = 'This area isn’t part of the workshop demo. Use the referral inbox (top right).';
+  toastEl.textContent = 'You don’t have access to this area. Contact your practice manager.';
   toastEl.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (toastEl.hidden = true), 3000);
@@ -39,7 +39,8 @@ function route() {
   updateInboxDot();
 }
 
-// Any element marked data-mock-link (nav items, tiles) is deliberately not built.
+// Any element marked data-mock-link (nav items, tiles) is a mock-up and deliberately not built.
+// Clicking it shows a realistic "no access" message instead.
 document.addEventListener('click', (event) => {
   const mock = event.target.closest('[data-mock-link]:not([data-mock-link="false"])');
   if (mock) {

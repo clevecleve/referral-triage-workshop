@@ -35,7 +35,7 @@ Open `.env` and paste in your ResetData API key.
 npm run dev
 ```
 
-Open the URL it prints (usually http://localhost:5173). You'll land on the clinic's practice system dashboard. Most of it is a mock-up; click the **inbox icon (top right)**, with its notification dot, to open the referral inbox. Click a referral to read it, then record a triage decision by hand: choose an outcome, write a justification and save. The greyed-out "Suggest with AI" button is what you'll build.
+Open the URL it prints (usually http://localhost:5173). You'll land on the clinic's practice system dashboard. Most of it is a mock-up (clicking around shows a "no access" message); click the **inbox icon (top right)**, with its notification dot, to open the referral inbox. Click a referral to read it, then record a triage decision by hand: choose an outcome, write a justification and save. In the workshop, you'll add an AI assist to this form.
 
 ## Start the agent
 

@@ -86,11 +86,6 @@ function renderDetail() {
     <form id="triage-form" class="triage" novalidate>
       <h3>Triage decision</h3>
 
-      <fieldset class="ai-assist" disabled>
-        <button type="button" id="suggest">Suggest with AI</button>
-        <span class="coming-soon">Coming in Part 3: drafts an outcome and justification for you to review</span>
-      </fieldset>
-
       <label for="outcome">Triage outcome</label>
       <select id="outcome" name="outcome" required>
         <option value="">Select an outcome…</option>
