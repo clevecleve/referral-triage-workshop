@@ -21,7 +21,7 @@ A small starter app for learning **agentic coding with open-source tools and sov
 ## Set up
 
 ```bash
-git clone [TBC: repo URL]
+git clone https://github.com/jgulay-rd/referral-triage-workshop.git
 cd referral-triage-workshop
 npm install
 cp .env.example .env
