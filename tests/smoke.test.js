@@ -16,9 +16,9 @@ describe('starter app', () => {
   describe('store', () => {
     beforeEach(() => localStorage.clear());
 
-    it('saves and reloads a manual urgency', () => {
-      updateRecord('R-1001', { urgency: 'urgent' });
-      expect(getRecord('R-1001').urgency).toBe('urgent');
+    it('saves and reloads a manual triage decision', () => {
+      updateRecord('R-1001', { outcome: 'cat-1', justification: 'Exertional chest pain with risk factors.' });
+      expect(getRecord('R-1001')).toMatchObject({ outcome: 'cat-1', justification: 'Exertional chest pain with risk factors.' });
     });
   });
 });

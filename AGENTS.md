@@ -1,13 +1,16 @@
 # Referral Triage: agent rules
 
-You're helping build a small workshop app: a referral inbox for a fictional specialist clinic. All patient data is **synthetic**.
+You're helping build a small workshop app: a referral triage screen for a fictional specialist clinic. A triage nurse reads each GP referral, chooses a triage outcome (Category 1/2/3, or more information needed) and writes a justification. All patient data is **synthetic**.
 
 ## The app
 - Plain JavaScript + Vite. **No frameworks, and no new dependencies without asking.**
-- `src/main.js`: renders the referral list and the selected referral's details.
-- `src/store.js`: saves triage decisions in `localStorage` (key `referral-triage`).
+- `src/main.js`: the app shell: header, inbox notification dot, and page routing (`#/` dashboard, `#/inbox` referral inbox).
+- `src/dashboard.js`: the practice system's home screen. **A mock-up for realism only; don't build it out.**
+- `src/inbox.js`: the referral inbox: the referral list, the selected referral, and the triage form (outcome + justification + Save). **The workshop feature is added here.**
+- `src/user.js`: the signed-in (fictional) triage nurse.
+- `src/store.js`: triage outcomes (`TRIAGE_OUTCOMES`) and saved decisions in `localStorage` (key `referral-triage`).
 - `src/resetdata.js`: `callModel(messages)` sends chat messages to the model via the dev server's `/api/ai` endpoint and returns the reply text. Use it for any AI call; don't call ResetData directly.
-- `src/ai.js`: the AI referral summary feature (to be built).
+- `src/ai.js`: the AI triage assist feature, `suggestTriage(referral)` (to be built).
 - `src/referrals.json`: synthetic referral data. **Never edit it.**
 - `design/`: the design to build to, when present.
 
@@ -15,7 +18,7 @@ You're helping build a small workshop app: a referral inbox for a fictional spec
 - Send the AI **only** the fields it needs: the referral's `reason` and `clinicalNotes`. Build a new object with just those fields (an allowlist). **Never** send the patient's name, date of birth, Medicare number or the referring GP.
 - The API key lives in `.env` and is used only by the dev server (`vite.config.js`). **Never** put the key, or any `RESETDATA_*` value, in browser code.
 - Never log clinical notes or AI responses to the console.
-- The AI only **suggests** an urgency. Urgency changes only when a person clicks Accept or Override.
+- The AI only **drafts**: it fills in a suggested outcome and justification for the nurse to review and edit. Nothing is saved until the nurse clicks **Save triage decision**, and the saved record should show the decision was AI-assisted.
 
 ## How to work
 - Make **small diffs**: one "done when" item at a time. Explain each change in one line.

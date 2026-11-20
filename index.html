@@ -3,36 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Referral Triage</title>
+    <title>Riverside Specialist Clinic</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div class="synthetic-banner">⚠ Synthetic data · not medical advice</div>
+
     <header class="app-header">
-      <h1>Riverside Specialist Clinic — Referral inbox</h1>
-      <span id="count" class="count"></span>
+      <a href="#/" class="brand">
+        <span class="brand-mark">R</span>
+        <span>
+          <strong>Riverside Specialist Clinic</strong>
+          <small>Practice system</small>
+        </span>
+      </a>
+
+      <nav class="top-nav">
+        <a href="#/" data-mock-link="false">Dashboard</a>
+        <a href="#" data-mock-link>Appointments</a>
+        <a href="#" data-mock-link>Patients</a>
+        <a href="#" data-mock-link>Billing</a>
+        <a href="#" data-mock-link>Reports</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#/inbox" id="inbox-button" class="icon-button" aria-label="Referral inbox">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 12h-4a3 3 0 0 1-6 0H5V5h14v10Z" />
+          </svg>
+          <span id="inbox-dot" class="notification-dot" hidden></span>
+        </a>
+        <span id="current-user" class="user"></span>
+      </div>
     </header>
 
-    <main class="layout">
-      <section class="inbox">
-        <table>
-          <thead>
-            <tr>
-              <th>Patient</th>
-              <th>DOB</th>
-              <th>Medicare no.</th>
-              <th>Reason</th>
-              <th>Urgency</th>
-            </tr>
-          </thead>
-          <tbody id="referral-rows"></tbody>
-        </table>
-      </section>
+    <main id="view"></main>
 
-      <section id="detail" class="detail">
-        <p class="empty">Select a referral to see its details.</p>
-      </section>
-    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
