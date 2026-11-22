@@ -15,7 +15,7 @@ A small starter app for learning **agentic coding with open-source tools and sov
 Step-by-step guides for each tool are in [`guides/`](guides/README.md):
 1. [OpenCode + ResetData](guides/01-opencode-resetdata.md)
 2. [Open Design + ResetData](guides/02-open-design.md)
-3. [Plane + OpenCode](guides/03-plane.md)
+3. [Jira + OpenCode](guides/03-jira.md)
 
 The quick version is below.
 
@@ -26,7 +26,7 @@ The quick version is below.
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
 - A **ResetData account and API key** at [app.resetdata.com.au](https://app.resetdata.com.au)
-- **Open Design** and a **Plane** workspace, for the design and planning steps (see the guides)
+- **Open Design** and a free **Jira** site, for the design and planning steps (see the guides)
 
 ## Set up
 
@@ -66,7 +66,7 @@ npm test
 ## The workshop loop
 
 1. **Design:** design the AI triage assist in Open Design, using `design/PROMPT.md`. Save the export in `design/`.
-2. **Plan:** write a work item (in Plane) with a goal and "done when" checks.
+2. **Plan:** write a work item (in Jira) with a goal and "done when" checks.
 3. **Build:** in OpenCode, run `/build` followed by your work item. Review and approve each change.
 4. **Test:** run `/test` followed by your work item, then `npm test`.
 5. **Run:** `npm run dev` and click through every check.
@@ -104,7 +104,7 @@ Your `.env` file stays where it is.
 - `vite.config.js`: a small server-side endpoint, `/api/ai`, that adds your API key and forwards requests to ResetData. **Your key never reaches the browser.**
 - `AGENTS.md`: the rules the agent follows in this repo
 - `.opencode/`: OpenCode's `/build` and `/test` commands and a testing skill
-- `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and an optional Plane connection (off by default)
+- `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and an optional Jira connection (off by default)
 - `guides/`: step-by-step setup guides
 
 ## Licence
