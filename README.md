@@ -12,6 +12,8 @@ A small starter app for learning **agentic coding with open-source tools and sov
 
 ## Setup guides
 
+**Before the workshop:** complete the [pre-work checklist](guides/00-pre-work-checklist.md).
+
 Step-by-step guides for each tool are in [`guides/`](guides/README.md):
 1. [OpenCode + ResetData](guides/01-opencode-resetdata.md)
 2. [Open Design + ResetData](guides/02-open-design.md)

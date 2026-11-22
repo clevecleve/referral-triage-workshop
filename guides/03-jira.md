@@ -1,6 +1,6 @@
 # 3. Jira
 
-1. Sign up for Jira (Free plan) at https://www.atlassian.com/software/jira/free and create a site `[verify URL]`.
+1. Sign up for Jira (Free plan) at https://www.atlassian.com/software/jira/free and create **your own** site `[verify URL]`.
 2. Create a project called **Referral Triage** with the key **RT**.
 3. Create a test work item.
    Expected: it gets the key `RT-1`.
