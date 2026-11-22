@@ -27,7 +27,7 @@ The quick version is below.
 - **Git** (`git --version`)
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
-- A **ResetData account and API key** at [app.resetdata.com.au](https://app.resetdata.com.au)
+- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai)
 - **Open Design** and a free **Jira** site, for the design and planning steps (see the guides)
 
 ## Set up
