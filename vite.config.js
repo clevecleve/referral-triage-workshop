@@ -3,7 +3,8 @@ import { defineConfig, loadEnv } from 'vite';
 // A tiny server-side endpoint: POST /api/ai
 //
 // The browser sends { messages, temperature? }. This middleware adds the
-// model and your API key (from .env) and forwards the request to ResetData.
+// model, the reasoning effort and your API key (from .env) and forwards the
+// request to ResetData.
 // The key stays here on the dev server. It is never sent to the browser.
 function resetDataProxy(env) {
   return {
@@ -28,8 +29,12 @@ function resetDataProxy(env) {
               'Content-Type': 'application/json',
               Authorization: `Bearer ${env.RESETDATA_API_KEY}`,
             },
-            body: JSON.stringify({ ...body, model: env.RESETDATA_MODEL }),
-            signal: AbortSignal.timeout(15000),
+            body: JSON.stringify({
+              ...body,
+              model: env.RESETDATA_MODEL,
+              ...(env.RESETDATA_REASONING_EFFORT && { reasoning_effort: env.RESETDATA_REASONING_EFFORT }),
+            }),
+            signal: AbortSignal.timeout(30000),
           });
           res.statusCode = upstream.status;
           res.setHeader('Content-Type', 'application/json');
