@@ -1,9 +1,11 @@
 # 2. Open Design + ResetData
 
-1. Download the Mac app (`.dmg`) from https://open-design.ai/download/
-   - Apple Silicon: `open-design-<version>-mac-arm64.dmg`
-   - Intel: `open-design-<version>-mac-x64.dmg`
-2. Open the `.dmg` and drag Open Design into Applications. Open it.
+1. Download the app from https://open-design.ai/download/
+   - macOS (Apple Silicon): `open-design-<version>-mac-arm64.dmg`
+   - macOS (Intel): `open-design-<version>-mac-x64.dmg`
+   - Windows: `open-design-<version>-win-x64-setup.exe`
+   - Linux: no desktop build — pair with a colleague for this guide
+2. On macOS, open the `.dmg` and drag Open Design into Applications. On Windows, run the installer. Open it.
 3. When asked about sharing usage data, choose **Don't share**.
 4. In **Settings**, add a provider `[verify menu names]`:
    - Type: **OpenAI** (OpenAI-compatible)

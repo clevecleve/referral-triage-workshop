@@ -21,14 +21,39 @@ Step-by-step guides for each tool are in [`guides/`](guides/README.md):
 
 The quick version is below.
 
-## What you need (macOS)
+## What you need (macOS and Linux)
 
 - **Node.js 22 or 24 LTS** (`node -v`; 20.19+ also works)
 - **Git** (`git --version`)
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
-- A **ResetData account and API key** at [app.resetdata.com.au](https://app.resetdata.com.au)
+- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai)
 - **Open Design** and a free **Jira** site, for the design and planning steps (see the guides)
+
+## What you need (Windows)
+
+Open **PowerShell** from the Start menu and install the essentials with [winget](https://learn.microsoft.com/windows/package-manager/winget/), which is built into Windows 10 and 11:
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+winget install Git.Git
+```
+
+Prefer installers? Get the Node.js LTS `.msi` from [nodejs.org](https://nodejs.org) and Git from [git-scm.com](https://git-scm.com).
+
+Close and reopen PowerShell so the new tools are on your `PATH`, then check:
+
+```powershell
+node -v        # 22 or 24 LTS (20.19+ also works)
+git --version
+```
+
+You also need:
+
+- **VS Code** (or any editor)
+- **OpenCode v2** (`opencode --version`). Install with npm (Node is already installed above): `npm install -g @opencode/cli`
+- A **ResetData account and API key** at [app.resetdata.com.au](https://app.resetdata.com.au)
+- **Open Design** (Windows build available) and a free **Jira** site, for the design and planning steps (see the guides)
 
 ## Set up
 
@@ -40,6 +65,8 @@ cp .env.example .env
 ```
 
 Open `.env` and paste in your ResetData API key.
+
+On Windows (PowerShell), use `Copy-Item .env.example .env` for the last line above.
 
 ## Run the app
 
@@ -58,6 +85,8 @@ npm run agent
 ```
 
 This starts OpenCode with your ResetData settings from `.env`. The agent asks before it edits a file or runs a command; you approve each step.
+
+Prefer the OpenCode desktop app? Set it up with [guide 1](guides/01-opencode-resetdata.md#using-the-desktop-app-instead).
 
 ## Run the tests
 
