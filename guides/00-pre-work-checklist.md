@@ -11,7 +11,7 @@ Do this before the workshop. Tick each item. We'll go through it together at the
 - [ ] `npm run agent`, then `Explain this repo in 5 bullets.`, gets a sensible answer
 
 ## Open Design ([guide 2](02-open-design.md))
-- [ ] Open Design installed, usage sharing off
+- [ ] Open Design installed (macOS or Windows; on Linux, pair with a colleague), usage sharing off
 - [ ] Connected to ResetData (`zai/glm-5.3`), and a test design works
 
 ## Jira ([guide 3](03-jira.md))

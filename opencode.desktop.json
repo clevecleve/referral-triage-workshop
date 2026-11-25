@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "resetdata": {
+      "settings": {
+        "baseURL": "https://app.resetdata.ai/api/v1",
+        "apiKey": "{file:resetdata-api-key}"
+      }
+    }
+  }
+}
