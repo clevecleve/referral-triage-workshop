@@ -9,7 +9,7 @@
    - Type: **OpenAI** (OpenAI-compatible)
    - Base URL: `https://app.resetdata.ai/api/v1`
    - API key: your ResetData API key
-   - Model: `zai/glm-5.3`
+   - Model: `qwen/qwen3-coder-30b-a3b-instruct`
 5. Save.
 6. Create a new design and type: `Design a card showing a patient referral with a Triage button.`
    Expected: a design appears.
