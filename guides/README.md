@@ -1,4 +1,4 @@
-# Setup guides (macOS)
+# Setup guides (macOS, Linux, and Windows)
 
 Start with the [pre-work checklist](00-pre-work-checklist.md), then do these in order:
 
