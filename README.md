@@ -102,6 +102,10 @@ npm test
 4. **Test:** run `/test` followed by your work item, then `npm test`.
 5. **Run:** `npm run dev` and click through every check.
 
+## Your turn
+
+After the guided build, pick one ticket from [`guides/04-your-turn-tickets.md`](guides/04-your-turn-tickets.md) (beginner, intermediate or advanced).
+
 ## Fallen behind? Catch up
 
 Each part of the workshop has a branch with the finished state of that part:
