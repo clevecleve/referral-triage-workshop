@@ -22,13 +22,20 @@ for (const name of ['RESETDATA_API_KEY', 'RESETDATA_BASE_URL']) {
 
 // --standalone runs OpenCode with its own private server, so it sees the
 // settings loaded above (instead of a background service started earlier).
-// On Windows, npm installs global CLIs as .cmd shims, which Node only
-// spawns through a shell — so turn one on there (and only there).
-const opencode = spawn('opencode', ['--standalone', ...process.argv.slice(2)], {
-  stdio: 'inherit',
-  env: process.env,
-  ...(process.platform === 'win32' ? { shell: true } : {}),
-});
+// On Windows `opencode` is an npm shim (opencode.cmd), which Node's spawn can
+// only launch through a shell, so pass the whole command line as one string.
+const extraArgs = process.argv.slice(2);
+const opencode =
+  process.platform === 'win32'
+    ? spawn(`opencode --standalone ${extraArgs.join(' ')}`.trim(), {
+        stdio: 'inherit',
+        env: process.env,
+        shell: true,
+      })
+    : spawn('opencode', ['--standalone', ...extraArgs], {
+        stdio: 'inherit',
+        env: process.env,
+      });
 
 opencode.on('error', (err) => {
   if (err.code === 'ENOENT') {
