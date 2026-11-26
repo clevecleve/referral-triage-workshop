@@ -12,6 +12,8 @@ A small starter app for learning **agentic coding with open-source tools and sov
 
 ## Setup guides
 
+**Everything in one place:** the [participant runbook](guides/participant-runbook.md) covers pre-work, every step of the guided build, the "Your turn" tickets and troubleshooting. Take it home.
+
 **Before the workshop:** complete the [pre-work checklist](guides/00-pre-work-checklist.md).
 
 Step-by-step guides for each tool are in [`guides/`](guides/README.md):
