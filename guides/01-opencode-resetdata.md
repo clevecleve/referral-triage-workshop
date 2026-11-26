@@ -25,7 +25,7 @@
    cp .env.example .env
    ```
    On Windows (PowerShell), use `Copy-Item .env.example .env` for the last line.
-5. Create an API key at [app.resetdata.com.au](https://app.resetdata.com.au) and paste it into `.env` after `RESETDATA_API_KEY=`.
+5. Create an API key at [app.resetdata.ai](https://app.resetdata.ai) and paste it into `.env` after `RESETDATA_API_KEY=`.
 6. Start the app:
    ```bash
    npm run dev
