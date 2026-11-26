@@ -52,7 +52,7 @@ You also need:
 
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install with npm (Node is already installed above): `npm install -g @opencode/cli`
-- A **ResetData account and API key** at [app.resetdata.com.au](https://app.resetdata.com.au)
+- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai)
 - **Open Design** (Windows build available) and a free **Jira** site, for the design and planning steps (see the guides)
 
 ## Set up
