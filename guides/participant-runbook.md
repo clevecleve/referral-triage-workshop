@@ -40,11 +40,26 @@ Your take-home guide to the workshop: what to set up beforehand, every step of t
 
 ## 2. Before the workshop: pre-work
 
-Do all of this **before the day**. We'll check it together at the start; if you're all set, you'll go straight to a warm-up task.
+Do all of this **before the day, and allow about an hour**: most of it is installing apps. If you get stuck, email us before the workshop and we'll help. We'll check it together at the start; if you're all set, you'll go straight to a warm-up task.
 
-### 2.1 Checklist
+### 2.1 What you'll need
 
-**OpenCode + ResetData** (section 2.2)
+You don't need to have used any of these before. Here's what each one is, and how we'll use it.
+
+| App | What it is | How we use it on the day | Install | Time |
+|---|---|---|---|---|
+| **Node.js** (v20.19+) and **Git** | Node runs JavaScript apps on your computer; Git downloads and tracks code | Running the referral app, and getting the workshop code | [nodejs.org](https://nodejs.org) and [git-scm.com](https://git-scm.com). Windows: `winget install OpenJS.NodeJS.LTS` and `winget install Git.Git` | ~15 min |
+| **ResetData account** | The AI model service, hosted in Australia | Powers the coding agent, the design tool and the app's AI feature | Sign up at [app.resetdata.ai](https://app.resetdata.ai) and create an API key | ~5 min |
+| **OpenCode** | An AI coding agent, like Claude Code or Codex, but open source and works with any model | Builds the feature with you, asking before every change | macOS/Linux: `curl -fsSL https://opencode.ai/v2/install \| bash`. Windows: `npm install -g @opencode/cli` | ~10 min |
+| **Open Design** | An AI design tool, like Claude Artifacts or Lovable, but open source | Sketching the feature before we build it | Download from [open-design.ai/download](https://open-design.ai/download/) (macOS, Windows; on Linux, pair with a colleague) | ~10 min |
+| **Jira** (Free plan) | Where software teams plan and track work | Writing the work item that tells the agent what "done" means | Sign up at [atlassian.com/software/jira/free](https://www.atlassian.com/software/jira/free) | ~10 min |
+| **The workshop code** | A small hospital referral app we'll add an AI feature to | Everything we build goes in here | `git clone`, then `npm ci` (section 2.3) | ~10 min |
+
+You'll also use a **terminal**: Terminal on macOS, PowerShell on Windows. OpenCode also has a desktop app if you'd rather not run the agent in the terminal (section 2.3).
+
+### 2.2 Checklist
+
+**OpenCode + ResetData** (section 2.3)
 - [ ] `node -v` shows v20.19 or later
 - [ ] `opencode --version` shows v2.x
 - [ ] Repo cloned and `npm ci` run
@@ -52,17 +67,17 @@ Do all of this **before the day**. We'll check it together at the start; if you'
 - [ ] `npm run dev` shows the Riverside Hospital dashboard at http://localhost:5173
 - [ ] `npm run agent`, then `Explain this repo in 5 bullets.`, gets a sensible answer
 
-**Open Design** (section 2.3)
+**Open Design** (section 2.4)
 - [ ] Open Design installed (macOS or Windows; on Linux, pair with a colleague), usage sharing off
 - [ ] Connected to ResetData (`qwen/qwen3-coder-30b-a3b-instruct`), and a test design works
 
-**Jira** (section 2.4)
-- [ ] Your own free Jira site
+**Jira** (section 2.5)
+- [ ] Your own Jira site (Free plan)
 - [ ] A project called "Referral Triage" with the key `RT`
 - [ ] A test work item `RT-1`
 - [ ] Optional: OpenCode connected to Jira, and it can read `RT-1`
 
-### 2.2 OpenCode + ResetData
+### 2.3 OpenCode + ResetData
 
 1. **Install Node.js and Git.**
    - **macOS / Linux:** Node.js 22 or 24 LTS from [nodejs.org](https://nodejs.org), plus Git.
@@ -112,7 +127,7 @@ Do all of this **before the day**. We'll check it together at the start; if you'
   ```
 Then open the repo folder in the app. Both files are git-ignored.
 
-### 2.3 Open Design + ResetData
+### 2.4 Open Design + ResetData
 
 1. Download from https://open-design.ai/download/:
    - **macOS:** `…-mac-arm64.dmg` (Apple Silicon) or `…-mac-x64.dmg` (Intel)
@@ -126,7 +141,7 @@ Then open the repo folder in the app. Both files are git-ignored.
    - Model: `qwen/qwen3-coder-30b-a3b-instruct`
 4. Save. **Check it works:** create a design with `Design a card showing a patient referral with a Triage button.`
 
-### 2.4 Jira
+### 2.5 Jira
 
 1. Sign up for Jira (Free plan) at https://www.atlassian.com/software/jira/free and create **your own** site.
 2. Create a project called **Referral Triage** with the key **RT**.
@@ -145,7 +160,7 @@ Then open the repo folder in the app. Both files are git-ignored.
 For the guided build, **follow along**: the presenter does each step on screen; you do the same, then wait for the room. Nobody needs to get ahead, and if you fall behind, see [section 5](#5-fallen-behind-catch-up).
 
 ### 3.0 Setup check (~15 min)
-We run through the checklist in 2.1 together.
+We run through the checklist in 2.2 together.
 
 **All set already? Do the warm-up:**
 1. `git switch -c warm-up`
@@ -356,7 +371,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 
 | Problem | Fix |
 |---|---|
-| `opencode: command not found` | Close and reopen the terminal. Still missing? Re-run the install command (2.2, step 2). |
+| `opencode: command not found` | Close and reopen the terminal. Still missing? Re-run the install command (2.3, step 2). |
 | `No .env file found` / `RESETDATA_API_KEY is empty` | `cp .env.example .env` (Windows: `Copy-Item .env.example .env`) and paste your key |
 | "Suggest with AI" says it couldn't draft a suggestion | Check `.env` has the key, base URL and model, then **restart `npm run dev`**: it only reads `.env` when it starts |
 | 401 / unauthorised | The key is wrong or expired. Create a new one at app.resetdata.ai |
@@ -364,7 +379,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 | The agent edits without asking | `git checkout opencode.json` |
 | The agent goes in circles | Press Esc, restate the single check you want, or catch up with a branch (section 5) |
 | Port 5173 is in use | Close the other dev server, or use the address Vite prints |
-| OpenCode desktop app can't authenticate | It can't see `.env`: follow "Prefer the OpenCode desktop app?" in 2.2 |
+| OpenCode desktop app can't authenticate | It can't see `.env`: follow "Prefer the OpenCode desktop app?" in 2.3 |
 | On Linux, no Open Design | Pair with a neighbour for Design, or `git switch checkpoint/1-design` |
 
 ---
