@@ -79,6 +79,8 @@ You'll also use a **terminal**: Terminal on macOS, PowerShell on Windows. OpenCo
 
 ### 2.3 OpenCode + ResetData
 
+This repo is already set up to use ResetData. For how OpenCode connects to ResetData, see the [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode).
+
 1. **Install Node.js and Git.**
    - **macOS / Linux:** Node.js 22 or 24 LTS from [nodejs.org](https://nodejs.org), plus Git.
    - **Windows (PowerShell):**
@@ -387,6 +389,8 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 ## 7. After the workshop
 
 **Keep going:** the repo is yours to keep. Try another ticket from section 4, or use the same loop (design → plan → build → test) on a small task from your own work.
+
+**Use ResetData in your own projects:** the [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode) show how to set up OpenCode (and Codex or Claude Code) with ResetData outside this repo.
 
 **Where things are in the repo:**
 - `src/inbox.js`: the referral inbox and triage form

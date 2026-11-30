@@ -29,7 +29,7 @@ The quick version is below.
 - **Git** (`git --version`)
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
-- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai)
+- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
 - **Open Design** and a free **Jira** site, for the design and planning steps (see the guides)
 
 ## What you need (Windows)
@@ -54,7 +54,7 @@ You also need:
 
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install with npm (Node is already installed above): `npm install -g @opencode/cli`
-- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai)
+- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
 - **Open Design** (Windows build available) and a free **Jira** site, for the design and planning steps (see the guides)
 
 ## Set up

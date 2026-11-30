@@ -1,5 +1,7 @@
 # 1. OpenCode + ResetData
 
+This repo is already set up to use ResetData. For how OpenCode connects to ResetData, or to set it up in your own projects, see the [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode).
+
 1. Check Node is v20.19 or later:
    ```bash
    node -v
