@@ -1,0 +1,12 @@
+{
+  "note": "Synthetic data for the workshop. New-patient clinic capacity per specialty for the next 30 days. category1Waiting is the Category 1 backlog already on the waitlist (it adds up to the dashboard's 'Cat 1: 41'). Don't edit this file.",
+  "periodDays": 30,
+  "specialties": [
+    { "specialty": "Cardiology", "category1Waiting": 9, "newPatientSlots": 10, "slotsPerSession": 4 },
+    { "specialty": "Dermatology", "category1Waiting": 6, "newPatientSlots": 12, "slotsPerSession": 6 },
+    { "specialty": "Endocrinology", "category1Waiting": 5, "newPatientSlots": 4, "slotsPerSession": 4 },
+    { "specialty": "Gastroenterology", "category1Waiting": 8, "newPatientSlots": 8, "slotsPerSession": 4 },
+    { "specialty": "Neurology", "category1Waiting": 10, "newPatientSlots": 6, "slotsPerSession": 3 },
+    { "specialty": "Orthopaedics", "category1Waiting": 3, "newPatientSlots": 9, "slotsPerSession": 5 }
+  ]
+}
