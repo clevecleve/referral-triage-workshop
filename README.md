@@ -12,23 +12,50 @@ A small starter app for learning **agentic coding with open-source tools and sov
 
 ## Setup guides
 
+**Everything in one place:** the [participant runbook](guides/participant-runbook.md) covers pre-work, every step of the guided build, the "Your turn" tickets and troubleshooting. Take it home.
+
 **Before the workshop:** complete the [pre-work checklist](guides/00-pre-work-checklist.md).
 
 Step-by-step guides for each tool are in [`guides/`](guides/README.md):
 1. [OpenCode + ResetData](guides/01-opencode-resetdata.md)
-2. [Open Design + ResetData](guides/02-open-design.md)
+2. [Design in OpenCode](guides/02-design-in-opencode.md) (nothing to install)
 3. [Jira + OpenCode](guides/03-jira.md)
 
 The quick version is below.
 
-## What you need (macOS)
+## What you need (macOS and Linux)
 
 - **Node.js 22 or 24 LTS** (`node -v`; 20.19+ also works)
 - **Git** (`git --version`)
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
-- A **ResetData account and API key** at [app.resetdata.com.au](https://app.resetdata.com.au)
-- **Open Design** and a free **Jira** site, for the design and planning steps (see the guides)
+- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
+- A free **Jira** site, for the planning step (see the guides). The design step uses OpenCode, so there's nothing else to install
+
+## What you need (Windows)
+
+Open **PowerShell** from the Start menu and install the essentials with [winget](https://learn.microsoft.com/windows/package-manager/winget/), which is built into Windows 10 and 11:
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+winget install Git.Git
+```
+
+Prefer installers? Get the Node.js LTS `.msi` from [nodejs.org](https://nodejs.org) and Git from [git-scm.com](https://git-scm.com).
+
+Close and reopen PowerShell so the new tools are on your `PATH`, then check:
+
+```powershell
+node -v        # 22 or 24 LTS (20.19+ also works)
+git --version
+```
+
+You also need:
+
+- **VS Code** (or any editor)
+- **OpenCode v2** (`opencode --version`). Install with npm (Node is already installed above): `npm install -g @opencode/cli`
+- A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
+- A free **Jira** site, for the planning step (see the guides). The design step uses OpenCode, so there's nothing else to install
 
 ## Set up
 
@@ -40,6 +67,8 @@ cp .env.example .env
 ```
 
 Open `.env` and paste in your ResetData API key.
+
+On Windows (PowerShell), use `Copy-Item .env.example .env` for the last line above.
 
 ## Run the app
 
@@ -59,6 +88,33 @@ npm run agent
 
 This starts OpenCode with your ResetData settings from `.env`. The agent asks before it edits a file or runs a command; you approve each step.
 
+Prefer the OpenCode desktop app? Set it up with [guide 1](guides/01-opencode-resetdata.md#using-the-desktop-app-instead).
+
+## Use ResetData in OpenCode everywhere (optional)
+
+The steps above set up OpenCode for **this repo only**. To use ResetData's models in OpenCode in any folder, for example on your own projects after the workshop, add a global config from the template `opencode.global.example.json`. It's like `.env.example`: a copy of a working config with the API key taken out.
+
+**macOS and Linux:**
+
+```bash
+mkdir -p ~/.config/opencode
+cp opencode.global.example.json ~/.config/opencode/opencode.json
+chmod 600 ~/.config/opencode/opencode.json
+```
+
+**Windows (PowerShell):**
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.config\opencode" | Out-Null
+Copy-Item opencode.global.example.json "$HOME\.config\opencode\opencode.json"
+```
+
+Then open `~/.config/opencode/opencode.json` (on Windows, `%USERPROFILE%\.config\opencode\opencode.json`), replace `PASTE_YOUR_RESETDATA_API_KEY_HERE` with your ResetData API key, and save. Start `opencode` in any folder and choose a ResetData model (GLM-5.3, Qwen3-Coder or Gemma 4).
+
+- **Already have a global OpenCode config?** Don't overwrite it: copy the `"resetdata"` block from the template into your file's `"provider"` section instead.
+- **Keep the key out of git.** The filled-in file lives in your home folder, not in this repo. Never paste your key into `opencode.global.example.json`.
+- More options: the [ResetData docs for OpenCode](https://docs.resetdata.ai/guides/coding-tools/#opencode).
+
 ## Run the tests
 
 ```bash
@@ -67,11 +123,15 @@ npm test
 
 ## The workshop loop
 
-1. **Design:** design the AI triage assist in Open Design, using `design/PROMPT.md`. Save the export in `design/`.
+1. **Design:** in OpenCode, add the AI triage assist's UI to the real app, with sample text and no AI call yet, using the prompt in `design/PROMPT.md`. Iterate by eye at `localhost:5173`, then commit.
 2. **Plan:** write a work item (in Jira) with a goal and "done when" checks.
 3. **Build:** in OpenCode, run `/build` followed by your work item. Review and approve each change.
 4. **Test:** run `/test` followed by your work item, then `npm test`.
 5. **Run:** `npm run dev` and click through every check.
+
+## Your turn
+
+After the guided build, pick one ticket from [`tickets/`](tickets/README.md). There are three levels (beginner, intermediate and advanced), set by how much you decide yourself, not by how hard the feature is. Every ticket starts from the `finished` branch.
 
 ## Fallen behind? Catch up
 
@@ -104,9 +164,14 @@ Your `.env` file stays where it is.
 - `src/resetdata.js`: `callModel()` sends messages to the model through the dev server
 - `src/ai.js`: the AI triage assist (you build this)
 - `vite.config.js`: a small server-side endpoint, `/api/ai`, that adds your API key and forwards requests to ResetData. **Your key never reaches the browser.**
+- `src/capacity.json`, `src/ai-trial-log.json`, `public/sample-decisions.json`: synthetic data some tickets build on
+- `design/`: the Part 1 brief (`PROMPT.md`) and the design system (`DESIGN.md`)
+- `tickets/`: the "Your turn" tickets, one file each
 - `AGENTS.md`: the rules the agent follows in this repo
 - `.opencode/`: OpenCode's `/build` and `/test` commands and a testing skill
 - `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and an optional Jira connection (off by default)
+- `opencode.global.example.json`: a template for a **global** OpenCode config (in your home folder) so you can use ResetData's models in any project. Contains no API key
+- `.env.example`: a template for `.env`, which holds your API key for this repo
 - `guides/`: step-by-step setup guides
 
 ## Licence

@@ -1,0 +1,2382 @@
+{
+ "note": "Synthetic data for the workshop. De-identified log of AI-assisted triage decisions from the AI triage assist trial, 1 Sep - 30 Nov 2026. One row per decision; no patient data and no link to src/referrals.json. Outcomes use the same keys as TRIAGE_OUTCOMES. Don't edit this file.",
+ "model": "zai/glm-5.3",
+ "decisions": [
+  {
+   "id": "T-0001",
+   "date": "2026-09-01",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 133
+  },
+  {
+   "id": "T-0002",
+   "date": "2026-09-01",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 99
+  },
+  {
+   "id": "T-0003",
+   "date": "2026-09-01",
+   "specialty": "Dermatology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 125
+  },
+  {
+   "id": "T-0004",
+   "date": "2026-09-01",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 64
+  },
+  {
+   "id": "T-0005",
+   "date": "2026-09-02",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 136
+  },
+  {
+   "id": "T-0006",
+   "date": "2026-09-02",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 72
+  },
+  {
+   "id": "T-0007",
+   "date": "2026-09-02",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 181
+  },
+  {
+   "id": "T-0008",
+   "date": "2026-09-02",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 223
+  },
+  {
+   "id": "T-0009",
+   "date": "2026-09-03",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 186
+  },
+  {
+   "id": "T-0010",
+   "date": "2026-09-03",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 87
+  },
+  {
+   "id": "T-0011",
+   "date": "2026-09-03",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 67
+  },
+  {
+   "id": "T-0012",
+   "date": "2026-09-03",
+   "specialty": "Dermatology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 130
+  },
+  {
+   "id": "T-0013",
+   "date": "2026-09-04",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 113
+  },
+  {
+   "id": "T-0014",
+   "date": "2026-09-04",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 266
+  },
+  {
+   "id": "T-0015",
+   "date": "2026-09-04",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 59
+  },
+  {
+   "id": "T-0016",
+   "date": "2026-09-04",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 75
+  },
+  {
+   "id": "T-0017",
+   "date": "2026-09-04",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 300
+  },
+  {
+   "id": "T-0018",
+   "date": "2026-09-07",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "redirect",
+   "justificationEdited": true,
+   "secondsToSave": 221
+  },
+  {
+   "id": "T-0019",
+   "date": "2026-09-07",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 68
+  },
+  {
+   "id": "T-0020",
+   "date": "2026-09-07",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 77
+  },
+  {
+   "id": "T-0021",
+   "date": "2026-09-07",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 247
+  },
+  {
+   "id": "T-0022",
+   "date": "2026-09-08",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 133
+  },
+  {
+   "id": "T-0023",
+   "date": "2026-09-08",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 109
+  },
+  {
+   "id": "T-0024",
+   "date": "2026-09-08",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 45
+  },
+  {
+   "id": "T-0025",
+   "date": "2026-09-09",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 89
+  },
+  {
+   "id": "T-0026",
+   "date": "2026-09-09",
+   "specialty": "Endocrinology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 128
+  },
+  {
+   "id": "T-0027",
+   "date": "2026-09-09",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 80
+  },
+  {
+   "id": "T-0028",
+   "date": "2026-09-09",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "redirect",
+   "justificationEdited": true,
+   "secondsToSave": 153
+  },
+  {
+   "id": "T-0029",
+   "date": "2026-09-10",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 187
+  },
+  {
+   "id": "T-0030",
+   "date": "2026-09-10",
+   "specialty": "Cardiology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 137
+  },
+  {
+   "id": "T-0031",
+   "date": "2026-09-10",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 126
+  },
+  {
+   "id": "T-0032",
+   "date": "2026-09-11",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 228
+  },
+  {
+   "id": "T-0033",
+   "date": "2026-09-11",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 115
+  },
+  {
+   "id": "T-0034",
+   "date": "2026-09-11",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 62
+  },
+  {
+   "id": "T-0035",
+   "date": "2026-09-14",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 115
+  },
+  {
+   "id": "T-0036",
+   "date": "2026-09-14",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 105
+  },
+  {
+   "id": "T-0037",
+   "date": "2026-09-14",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 294
+  },
+  {
+   "id": "T-0038",
+   "date": "2026-09-15",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 35
+  },
+  {
+   "id": "T-0039",
+   "date": "2026-09-15",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 64
+  },
+  {
+   "id": "T-0040",
+   "date": "2026-09-15",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 124
+  },
+  {
+   "id": "T-0041",
+   "date": "2026-09-15",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 102
+  },
+  {
+   "id": "T-0042",
+   "date": "2026-09-15",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 80
+  },
+  {
+   "id": "T-0043",
+   "date": "2026-09-16",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 210
+  },
+  {
+   "id": "T-0044",
+   "date": "2026-09-16",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 255
+  },
+  {
+   "id": "T-0045",
+   "date": "2026-09-16",
+   "specialty": "Neurology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": true,
+   "secondsToSave": 247
+  },
+  {
+   "id": "T-0046",
+   "date": "2026-09-16",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 81
+  },
+  {
+   "id": "T-0047",
+   "date": "2026-09-16",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 298
+  },
+  {
+   "id": "T-0048",
+   "date": "2026-09-17",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 33
+  },
+  {
+   "id": "T-0049",
+   "date": "2026-09-17",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 287
+  },
+  {
+   "id": "T-0050",
+   "date": "2026-09-17",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 29
+  },
+  {
+   "id": "T-0051",
+   "date": "2026-09-18",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 69
+  },
+  {
+   "id": "T-0052",
+   "date": "2026-09-18",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 289
+  },
+  {
+   "id": "T-0053",
+   "date": "2026-09-18",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 253
+  },
+  {
+   "id": "T-0054",
+   "date": "2026-09-18",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 29
+  },
+  {
+   "id": "T-0055",
+   "date": "2026-09-21",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 125
+  },
+  {
+   "id": "T-0056",
+   "date": "2026-09-21",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 68
+  },
+  {
+   "id": "T-0057",
+   "date": "2026-09-21",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 74
+  },
+  {
+   "id": "T-0058",
+   "date": "2026-09-21",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 64
+  },
+  {
+   "id": "T-0059",
+   "date": "2026-09-22",
+   "specialty": "Neurology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 27
+  },
+  {
+   "id": "T-0060",
+   "date": "2026-09-22",
+   "specialty": "Neurology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 131
+  },
+  {
+   "id": "T-0061",
+   "date": "2026-09-22",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 76
+  },
+  {
+   "id": "T-0062",
+   "date": "2026-09-22",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 92
+  },
+  {
+   "id": "T-0063",
+   "date": "2026-09-22",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 112
+  },
+  {
+   "id": "T-0064",
+   "date": "2026-09-23",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 54
+  },
+  {
+   "id": "T-0065",
+   "date": "2026-09-23",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 78
+  },
+  {
+   "id": "T-0066",
+   "date": "2026-09-23",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 182
+  },
+  {
+   "id": "T-0067",
+   "date": "2026-09-23",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 114
+  },
+  {
+   "id": "T-0068",
+   "date": "2026-09-23",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 5
+  },
+  {
+   "id": "T-0069",
+   "date": "2026-09-24",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 28
+  },
+  {
+   "id": "T-0070",
+   "date": "2026-09-24",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 110
+  },
+  {
+   "id": "T-0071",
+   "date": "2026-09-24",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 106
+  },
+  {
+   "id": "T-0072",
+   "date": "2026-09-24",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 180
+  },
+  {
+   "id": "T-0073",
+   "date": "2026-09-25",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 68
+  },
+  {
+   "id": "T-0074",
+   "date": "2026-09-25",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 121
+  },
+  {
+   "id": "T-0075",
+   "date": "2026-09-25",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 114
+  },
+  {
+   "id": "T-0076",
+   "date": "2026-09-25",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 270
+  },
+  {
+   "id": "T-0077",
+   "date": "2026-09-28",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 104
+  },
+  {
+   "id": "T-0078",
+   "date": "2026-09-28",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": true,
+   "secondsToSave": 184
+  },
+  {
+   "id": "T-0079",
+   "date": "2026-09-28",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 154
+  },
+  {
+   "id": "T-0080",
+   "date": "2026-09-28",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 76
+  },
+  {
+   "id": "T-0081",
+   "date": "2026-09-28",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 152
+  },
+  {
+   "id": "T-0082",
+   "date": "2026-09-29",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 199
+  },
+  {
+   "id": "T-0083",
+   "date": "2026-09-29",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 90
+  },
+  {
+   "id": "T-0084",
+   "date": "2026-09-29",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 131
+  },
+  {
+   "id": "T-0085",
+   "date": "2026-09-29",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 58
+  },
+  {
+   "id": "T-0086",
+   "date": "2026-09-30",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 68
+  },
+  {
+   "id": "T-0087",
+   "date": "2026-09-30",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 67
+  },
+  {
+   "id": "T-0088",
+   "date": "2026-09-30",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 70
+  },
+  {
+   "id": "T-0089",
+   "date": "2026-10-01",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 110
+  },
+  {
+   "id": "T-0090",
+   "date": "2026-10-01",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 47
+  },
+  {
+   "id": "T-0091",
+   "date": "2026-10-01",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 116
+  },
+  {
+   "id": "T-0092",
+   "date": "2026-10-01",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 131
+  },
+  {
+   "id": "T-0093",
+   "date": "2026-10-02",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 59
+  },
+  {
+   "id": "T-0094",
+   "date": "2026-10-02",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 267
+  },
+  {
+   "id": "T-0095",
+   "date": "2026-10-02",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 5
+  },
+  {
+   "id": "T-0096",
+   "date": "2026-10-05",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 106
+  },
+  {
+   "id": "T-0097",
+   "date": "2026-10-05",
+   "specialty": "Dermatology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 111
+  },
+  {
+   "id": "T-0098",
+   "date": "2026-10-05",
+   "specialty": "Cardiology",
+   "aiOutcome": "redirect",
+   "savedOutcome": "redirect",
+   "justificationEdited": false,
+   "secondsToSave": 135
+  },
+  {
+   "id": "T-0099",
+   "date": "2026-10-05",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 290
+  },
+  {
+   "id": "T-0100",
+   "date": "2026-10-05",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 95
+  },
+  {
+   "id": "T-0101",
+   "date": "2026-10-06",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 88
+  },
+  {
+   "id": "T-0102",
+   "date": "2026-10-06",
+   "specialty": "Dermatology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 271
+  },
+  {
+   "id": "T-0103",
+   "date": "2026-10-06",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 133
+  },
+  {
+   "id": "T-0104",
+   "date": "2026-10-06",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": true,
+   "secondsToSave": 184
+  },
+  {
+   "id": "T-0105",
+   "date": "2026-10-07",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 37
+  },
+  {
+   "id": "T-0106",
+   "date": "2026-10-07",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 114
+  },
+  {
+   "id": "T-0107",
+   "date": "2026-10-07",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 164
+  },
+  {
+   "id": "T-0108",
+   "date": "2026-10-08",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 223
+  },
+  {
+   "id": "T-0109",
+   "date": "2026-10-08",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 91
+  },
+  {
+   "id": "T-0110",
+   "date": "2026-10-08",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 69
+  },
+  {
+   "id": "T-0111",
+   "date": "2026-10-08",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 108
+  },
+  {
+   "id": "T-0112",
+   "date": "2026-10-09",
+   "specialty": "Neurology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 54
+  },
+  {
+   "id": "T-0113",
+   "date": "2026-10-09",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 85
+  },
+  {
+   "id": "T-0114",
+   "date": "2026-10-09",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 135
+  },
+  {
+   "id": "T-0115",
+   "date": "2026-10-09",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 111
+  },
+  {
+   "id": "T-0116",
+   "date": "2026-10-12",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 68
+  },
+  {
+   "id": "T-0117",
+   "date": "2026-10-12",
+   "specialty": "Cardiology",
+   "aiOutcome": "redirect",
+   "savedOutcome": "redirect",
+   "justificationEdited": false,
+   "secondsToSave": 137
+  },
+  {
+   "id": "T-0118",
+   "date": "2026-10-12",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 59
+  },
+  {
+   "id": "T-0119",
+   "date": "2026-10-12",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 40
+  },
+  {
+   "id": "T-0120",
+   "date": "2026-10-12",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 9
+  },
+  {
+   "id": "T-0121",
+   "date": "2026-10-13",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 4
+  },
+  {
+   "id": "T-0122",
+   "date": "2026-10-13",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 93
+  },
+  {
+   "id": "T-0123",
+   "date": "2026-10-13",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 119
+  },
+  {
+   "id": "T-0124",
+   "date": "2026-10-13",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 85
+  },
+  {
+   "id": "T-0125",
+   "date": "2026-10-14",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 261
+  },
+  {
+   "id": "T-0126",
+   "date": "2026-10-14",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 52
+  },
+  {
+   "id": "T-0127",
+   "date": "2026-10-14",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 83
+  },
+  {
+   "id": "T-0128",
+   "date": "2026-10-14",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 5
+  },
+  {
+   "id": "T-0129",
+   "date": "2026-10-15",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 277
+  },
+  {
+   "id": "T-0130",
+   "date": "2026-10-15",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 109
+  },
+  {
+   "id": "T-0131",
+   "date": "2026-10-15",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 51
+  },
+  {
+   "id": "T-0132",
+   "date": "2026-10-15",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 139
+  },
+  {
+   "id": "T-0133",
+   "date": "2026-10-16",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "redirect",
+   "justificationEdited": true,
+   "secondsToSave": 164
+  },
+  {
+   "id": "T-0134",
+   "date": "2026-10-16",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 147
+  },
+  {
+   "id": "T-0135",
+   "date": "2026-10-16",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 136
+  },
+  {
+   "id": "T-0136",
+   "date": "2026-10-16",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 276
+  },
+  {
+   "id": "T-0137",
+   "date": "2026-10-19",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 109
+  },
+  {
+   "id": "T-0138",
+   "date": "2026-10-19",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 145
+  },
+  {
+   "id": "T-0139",
+   "date": "2026-10-19",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 85
+  },
+  {
+   "id": "T-0140",
+   "date": "2026-10-19",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 83
+  },
+  {
+   "id": "T-0141",
+   "date": "2026-10-20",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 167
+  },
+  {
+   "id": "T-0142",
+   "date": "2026-10-20",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": true,
+   "secondsToSave": 168
+  },
+  {
+   "id": "T-0143",
+   "date": "2026-10-20",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 193
+  },
+  {
+   "id": "T-0144",
+   "date": "2026-10-20",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 72
+  },
+  {
+   "id": "T-0145",
+   "date": "2026-10-21",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 110
+  },
+  {
+   "id": "T-0146",
+   "date": "2026-10-21",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 73
+  },
+  {
+   "id": "T-0147",
+   "date": "2026-10-21",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 122
+  },
+  {
+   "id": "T-0148",
+   "date": "2026-10-21",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 68
+  },
+  {
+   "id": "T-0149",
+   "date": "2026-10-22",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 71
+  },
+  {
+   "id": "T-0150",
+   "date": "2026-10-22",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 132
+  },
+  {
+   "id": "T-0151",
+   "date": "2026-10-22",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 128
+  },
+  {
+   "id": "T-0152",
+   "date": "2026-10-22",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 101
+  },
+  {
+   "id": "T-0153",
+   "date": "2026-10-22",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 107
+  },
+  {
+   "id": "T-0154",
+   "date": "2026-10-23",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 71
+  },
+  {
+   "id": "T-0155",
+   "date": "2026-10-23",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 118
+  },
+  {
+   "id": "T-0156",
+   "date": "2026-10-23",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 100
+  },
+  {
+   "id": "T-0157",
+   "date": "2026-10-23",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 8
+  },
+  {
+   "id": "T-0158",
+   "date": "2026-10-23",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 44
+  },
+  {
+   "id": "T-0159",
+   "date": "2026-10-26",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 101
+  },
+  {
+   "id": "T-0160",
+   "date": "2026-10-26",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 61
+  },
+  {
+   "id": "T-0161",
+   "date": "2026-10-26",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 94
+  },
+  {
+   "id": "T-0162",
+   "date": "2026-10-26",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 45
+  },
+  {
+   "id": "T-0163",
+   "date": "2026-10-27",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 299
+  },
+  {
+   "id": "T-0164",
+   "date": "2026-10-27",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 177
+  },
+  {
+   "id": "T-0165",
+   "date": "2026-10-27",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 115
+  },
+  {
+   "id": "T-0166",
+   "date": "2026-10-27",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 7
+  },
+  {
+   "id": "T-0167",
+   "date": "2026-10-28",
+   "specialty": "Dermatology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 75
+  },
+  {
+   "id": "T-0168",
+   "date": "2026-10-28",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 182
+  },
+  {
+   "id": "T-0169",
+   "date": "2026-10-28",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 92
+  },
+  {
+   "id": "T-0170",
+   "date": "2026-10-28",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 89
+  },
+  {
+   "id": "T-0171",
+   "date": "2026-10-29",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 259
+  },
+  {
+   "id": "T-0172",
+   "date": "2026-10-29",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 124
+  },
+  {
+   "id": "T-0173",
+   "date": "2026-10-29",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 84
+  },
+  {
+   "id": "T-0174",
+   "date": "2026-10-29",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 63
+  },
+  {
+   "id": "T-0175",
+   "date": "2026-10-29",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 211
+  },
+  {
+   "id": "T-0176",
+   "date": "2026-10-30",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 50
+  },
+  {
+   "id": "T-0177",
+   "date": "2026-10-30",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 4
+  },
+  {
+   "id": "T-0178",
+   "date": "2026-10-30",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 26
+  },
+  {
+   "id": "T-0179",
+   "date": "2026-10-30",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 133
+  },
+  {
+   "id": "T-0180",
+   "date": "2026-10-30",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 203
+  },
+  {
+   "id": "T-0181",
+   "date": "2026-11-02",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 5
+  },
+  {
+   "id": "T-0182",
+   "date": "2026-11-02",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 44
+  },
+  {
+   "id": "T-0183",
+   "date": "2026-11-02",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 36
+  },
+  {
+   "id": "T-0184",
+   "date": "2026-11-02",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 87
+  },
+  {
+   "id": "T-0185",
+   "date": "2026-11-03",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 260
+  },
+  {
+   "id": "T-0186",
+   "date": "2026-11-03",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 134
+  },
+  {
+   "id": "T-0187",
+   "date": "2026-11-03",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 102
+  },
+  {
+   "id": "T-0188",
+   "date": "2026-11-03",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 260
+  },
+  {
+   "id": "T-0189",
+   "date": "2026-11-03",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 29
+  },
+  {
+   "id": "T-0190",
+   "date": "2026-11-04",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 180
+  },
+  {
+   "id": "T-0191",
+   "date": "2026-11-04",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 126
+  },
+  {
+   "id": "T-0192",
+   "date": "2026-11-04",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 6
+  },
+  {
+   "id": "T-0193",
+   "date": "2026-11-04",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 9
+  },
+  {
+   "id": "T-0194",
+   "date": "2026-11-05",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 116
+  },
+  {
+   "id": "T-0195",
+   "date": "2026-11-05",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 54
+  },
+  {
+   "id": "T-0196",
+   "date": "2026-11-05",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 34
+  },
+  {
+   "id": "T-0197",
+   "date": "2026-11-05",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 103
+  },
+  {
+   "id": "T-0198",
+   "date": "2026-11-06",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 138
+  },
+  {
+   "id": "T-0199",
+   "date": "2026-11-06",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 97
+  },
+  {
+   "id": "T-0200",
+   "date": "2026-11-06",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 55
+  },
+  {
+   "id": "T-0201",
+   "date": "2026-11-06",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 76
+  },
+  {
+   "id": "T-0202",
+   "date": "2026-11-09",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 64
+  },
+  {
+   "id": "T-0203",
+   "date": "2026-11-09",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 129
+  },
+  {
+   "id": "T-0204",
+   "date": "2026-11-09",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 101
+  },
+  {
+   "id": "T-0205",
+   "date": "2026-11-09",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 8
+  },
+  {
+   "id": "T-0206",
+   "date": "2026-11-10",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 9
+  },
+  {
+   "id": "T-0207",
+   "date": "2026-11-10",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 139
+  },
+  {
+   "id": "T-0208",
+   "date": "2026-11-10",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 128
+  },
+  {
+   "id": "T-0209",
+   "date": "2026-11-10",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 76
+  },
+  {
+   "id": "T-0210",
+   "date": "2026-11-11",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 79
+  },
+  {
+   "id": "T-0211",
+   "date": "2026-11-11",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 111
+  },
+  {
+   "id": "T-0212",
+   "date": "2026-11-11",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 86
+  },
+  {
+   "id": "T-0213",
+   "date": "2026-11-11",
+   "specialty": "Cardiology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 9
+  },
+  {
+   "id": "T-0214",
+   "date": "2026-11-12",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 78
+  },
+  {
+   "id": "T-0215",
+   "date": "2026-11-12",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 7
+  },
+  {
+   "id": "T-0216",
+   "date": "2026-11-12",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 48
+  },
+  {
+   "id": "T-0217",
+   "date": "2026-11-12",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 107
+  },
+  {
+   "id": "T-0218",
+   "date": "2026-11-12",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 116
+  },
+  {
+   "id": "T-0219",
+   "date": "2026-11-13",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 240
+  },
+  {
+   "id": "T-0220",
+   "date": "2026-11-13",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 7
+  },
+  {
+   "id": "T-0221",
+   "date": "2026-11-13",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 135
+  },
+  {
+   "id": "T-0222",
+   "date": "2026-11-16",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "redirect",
+   "justificationEdited": true,
+   "secondsToSave": 251
+  },
+  {
+   "id": "T-0223",
+   "date": "2026-11-16",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 109
+  },
+  {
+   "id": "T-0224",
+   "date": "2026-11-16",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 123
+  },
+  {
+   "id": "T-0225",
+   "date": "2026-11-17",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 47
+  },
+  {
+   "id": "T-0226",
+   "date": "2026-11-17",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 131
+  },
+  {
+   "id": "T-0227",
+   "date": "2026-11-17",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 32
+  },
+  {
+   "id": "T-0228",
+   "date": "2026-11-18",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 244
+  },
+  {
+   "id": "T-0229",
+   "date": "2026-11-18",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 40
+  },
+  {
+   "id": "T-0230",
+   "date": "2026-11-18",
+   "specialty": "Endocrinology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 41
+  },
+  {
+   "id": "T-0231",
+   "date": "2026-11-19",
+   "specialty": "Neurology",
+   "aiOutcome": "more-info",
+   "savedOutcome": "more-info",
+   "justificationEdited": false,
+   "secondsToSave": 111
+  },
+  {
+   "id": "T-0232",
+   "date": "2026-11-19",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 104
+  },
+  {
+   "id": "T-0233",
+   "date": "2026-11-19",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 132
+  },
+  {
+   "id": "T-0234",
+   "date": "2026-11-19",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 5
+  },
+  {
+   "id": "T-0235",
+   "date": "2026-11-19",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 120
+  },
+  {
+   "id": "T-0236",
+   "date": "2026-11-20",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 61
+  },
+  {
+   "id": "T-0237",
+   "date": "2026-11-20",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "redirect",
+   "savedOutcome": "redirect",
+   "justificationEdited": true,
+   "secondsToSave": 225
+  },
+  {
+   "id": "T-0238",
+   "date": "2026-11-20",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 80
+  },
+  {
+   "id": "T-0239",
+   "date": "2026-11-20",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 4
+  },
+  {
+   "id": "T-0240",
+   "date": "2026-11-23",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 195
+  },
+  {
+   "id": "T-0241",
+   "date": "2026-11-23",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 72
+  },
+  {
+   "id": "T-0242",
+   "date": "2026-11-23",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "redirect",
+   "justificationEdited": true,
+   "secondsToSave": 96
+  },
+  {
+   "id": "T-0243",
+   "date": "2026-11-24",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 40
+  },
+  {
+   "id": "T-0244",
+   "date": "2026-11-24",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 61
+  },
+  {
+   "id": "T-0245",
+   "date": "2026-11-24",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 9
+  },
+  {
+   "id": "T-0246",
+   "date": "2026-11-24",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 9
+  },
+  {
+   "id": "T-0247",
+   "date": "2026-11-24",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 109
+  },
+  {
+   "id": "T-0248",
+   "date": "2026-11-25",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 300
+  },
+  {
+   "id": "T-0249",
+   "date": "2026-11-25",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 205
+  },
+  {
+   "id": "T-0250",
+   "date": "2026-11-25",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 113
+  },
+  {
+   "id": "T-0251",
+   "date": "2026-11-25",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 42
+  },
+  {
+   "id": "T-0252",
+   "date": "2026-11-26",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 115
+  },
+  {
+   "id": "T-0253",
+   "date": "2026-11-26",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 45
+  },
+  {
+   "id": "T-0254",
+   "date": "2026-11-26",
+   "specialty": "Cardiology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 130
+  },
+  {
+   "id": "T-0255",
+   "date": "2026-11-26",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": false,
+   "secondsToSave": 102
+  },
+  {
+   "id": "T-0256",
+   "date": "2026-11-26",
+   "specialty": "Neurology",
+   "aiOutcome": "redirect",
+   "savedOutcome": "cat-1",
+   "justificationEdited": false,
+   "secondsToSave": 6
+  },
+  {
+   "id": "T-0257",
+   "date": "2026-11-27",
+   "specialty": "Dermatology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 8
+  },
+  {
+   "id": "T-0258",
+   "date": "2026-11-27",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 8
+  },
+  {
+   "id": "T-0259",
+   "date": "2026-11-27",
+   "specialty": "Orthopaedics",
+   "aiOutcome": "cat-2",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 229
+  },
+  {
+   "id": "T-0260",
+   "date": "2026-11-27",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 84
+  },
+  {
+   "id": "T-0261",
+   "date": "2026-11-30",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-1",
+   "savedOutcome": "cat-1",
+   "justificationEdited": true,
+   "secondsToSave": 174
+  },
+  {
+   "id": "T-0262",
+   "date": "2026-11-30",
+   "specialty": "Neurology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-2",
+   "justificationEdited": true,
+   "secondsToSave": 92
+  },
+  {
+   "id": "T-0263",
+   "date": "2026-11-30",
+   "specialty": "Gastroenterology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": false,
+   "secondsToSave": 140
+  },
+  {
+   "id": "T-0264",
+   "date": "2026-11-30",
+   "specialty": "Endocrinology",
+   "aiOutcome": "cat-3",
+   "savedOutcome": "cat-3",
+   "justificationEdited": true,
+   "secondsToSave": 63
+  }
+ ]
+}

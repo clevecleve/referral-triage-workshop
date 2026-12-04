@@ -1,0 +1,66 @@
+{
+  "R-1001": {
+    "outcome": "cat-1",
+    "justification": "Exertional central chest tightness relieved by rest, with multiple cardiovascular risk factors (ex-smoker, hypertension, high cholesterol). Possible stable angina; normal resting ECG doesn't exclude it. Review within 30 days.",
+    "triagedBy": "Sam Taylor, CNC",
+    "triagedAt": "2026-12-07T09:12:00+11:00",
+    "aiAssisted": true,
+    "aiEdited": false
+  },
+  "R-1002": {
+    "outcome": "cat-1",
+    "justification": "Changing pigmented lesion: growth and darkening over 2 months, irregular border, two colours, 8 mm, suspicious on dermoscopy. Melanoma must be excluded. Category 1 for excision.",
+    "triagedBy": "Sam Taylor, CNC",
+    "triagedAt": "2026-12-07T09:20:00+11:00",
+    "aiAssisted": true,
+    "aiEdited": true
+  },
+  "R-1003": {
+    "outcome": "cat-3",
+    "justification": "Chronic knee osteoarthritis, moderate on X-ray, partial response to conservative treatment, still independent and walking daily. No red flags. Non-urgent review of management options.",
+    "triagedBy": "Priya Raman, CNC",
+    "triagedAt": "2026-12-07T10:05:00+11:00",
+    "aiAssisted": false,
+    "aiEdited": false
+  },
+  "R-1004": {
+    "outcome": "cat-1",
+    "justification": "Iron deficiency anaemia (Hb 98) with 6 kg unintentional weight loss, change in bowel habit and a family history of bowel cancer. Red flags for colorectal malignancy. Category 1 for colonoscopy and gastroscopy.",
+    "triagedBy": "Sam Taylor, CNC",
+    "triagedAt": "2026-12-07T10:31:00+11:00",
+    "aiAssisted": true,
+    "aiEdited": false
+  },
+  "R-1005": {
+    "outcome": "cat-2",
+    "justification": "Type 2 diabetes with HbA1c 8.1% on two agents and background retinopathy. Needs treatment intensification; retinopathy makes this more than routine. Semi-urgent.",
+    "triagedBy": "Priya Raman, CNC",
+    "triagedAt": "2026-12-08T08:47:00+11:00",
+    "aiAssisted": true,
+    "aiEdited": true
+  },
+  "R-1007": {
+    "outcome": "cat-2",
+    "justification": "Adolescent with atopic eczema not controlled on moderate-potency steroids, affecting sleep and school. No infection. Semi-urgent specialist management plan.",
+    "triagedBy": "Priya Raman, CNC",
+    "triagedAt": "2026-12-08T09:15:00+11:00",
+    "aiAssisted": false,
+    "aiEdited": false
+  },
+  "R-1008": {
+    "outcome": "cat-2",
+    "justification": "Intermittent palpitations over 4 months without syncope or chest pain; normal ECG and thyroid function. Needs Holter and review, not urgent.",
+    "triagedBy": "Sam Taylor, CNC",
+    "triagedAt": "2026-12-08T09:40:00+11:00",
+    "aiAssisted": true,
+    "aiEdited": false
+  },
+  "R-1010": {
+    "outcome": "cat-3",
+    "justification": "Reflux for a year with partial PPI response and no alarm features (no dysphagia, weight loss or vomiting). Non-urgent; optimise PPI meanwhile.",
+    "triagedBy": "Sam Taylor, CNC",
+    "triagedAt": "2026-12-08T10:02:00+11:00",
+    "aiAssisted": true,
+    "aiEdited": true
+  }
+}

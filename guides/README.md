@@ -1,7 +1,13 @@
-# Setup guides (macOS)
+# Setup guides (macOS, Linux, and Windows)
 
-Start with the [pre-work checklist](00-pre-work-checklist.md), then do these in order:
+**Everything in one document:** the [participant runbook](participant-runbook.md), which consolidates the guides below plus the guided build, tickets and troubleshooting.
 
-1. [OpenCode + ResetData](01-opencode-resetdata.md)
-2. [Open Design + ResetData](02-open-design.md)
-3. [Jira](03-jira.md)
+**Before the day:** the [pre-work checklist](00-pre-work-checklist.md) (installs only, about 25 minutes).
+
+**On the day, we set up together:**
+
+1. [OpenCode + ResetData](01-opencode-resetdata.md): your ResetData account and API key, the workshop code, and the agent
+2. [Design in OpenCode](02-design-in-opencode.md): nothing to install; the design step uses OpenCode
+3. [Jira](03-jira.md): your Referral Triage (RT) project
+
+After the guided build: [Your turn tickets](../tickets/README.md).

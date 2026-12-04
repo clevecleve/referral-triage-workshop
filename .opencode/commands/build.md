@@ -5,7 +5,7 @@ Here is the work item for the feature we're building:
 
 $ARGUMENTS
 
-Read AGENTS.md and the design in design/ (if there is one).
+Read AGENTS.md; build on the existing UI in the app.
 Implement ONLY the next unchecked "done when" item. Keep the diff small.
 Follow the data rules in AGENTS.md. Don't add dependencies.
 
