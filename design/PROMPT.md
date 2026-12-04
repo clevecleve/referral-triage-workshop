@@ -1,31 +1,36 @@
 # Design brief (Part 1, in OpenCode)
 
-In Part 1 you ask OpenCode for a **static mock-up** of the feature, a picture of "done" for the agent to build from in Part 3. No logic, just how it looks.
-
-**Why HTML, not a screenshot:** GLM-5.3 can't read images, so the agent works from the real form's HTML and CSS instead of `current-triage-screen.png`.
+In Part 1 you shape the AI triage assist **in the real app**, by eye, before any AI is wired in. The agent builds the UI straight into the triage form, and you iterate on it live at `http://localhost:5173`: Vite reloads the page as soon as the agent saves a file. No throwaway mock-up.
 
 ## 1. Paste this into OpenCode
 
 ```
-Read design/PROMPT.md and design/DESIGN.md, and the current triage form in src/inbox.js (renderTriageForm) and its CSS in src/style.css.
-Create a static HTML mock-up of the triage form with the AI triage assist: no logic, just how it looks.
-Save it as design/ai-triage-assist.html.
+Add the AI triage assist to the triage form in src/inbox.js, UI only: a 'Suggest with AI' button, and a draft area marked 'AI draft — review' filled with a hard-coded sample outcome and justification. The clinician can edit the draft before saving. Don't call any AI yet. Follow design/DESIGN.md.
 ```
 
-## 2. What the mock-up must show
+Approve the change, then look at a referral in the browser.
 
-- Redesign only the "Triage decision" form. Keep the rest of the referral screen as it is today.
-- **User:** a triage clinician. **Job:** get an AI-drafted triage outcome and justification, review and edit it, then save.
-- A **"Suggest with AI"** button, a **"Drafting…"** state, a clear **"AI draft — review before saving"** marker on the drafted fields, and an **error state with Retry**.
-- The clinician decides: nothing saves until they click **"Save triage decision"**.
-- Follow `design/DESIGN.md`. Desktop width only. One self-contained HTML file (inline CSS, no scripts, no external links).
-- Show the states side by side or stacked on one page, so they can all be seen at once.
+## 2. Iterate by eye
 
-## 3. Check it, refine once, commit
+One or two rounds, for example:
 
-1. Open `design/ai-triage-assist.html` in your browser (double-click it, or drag it onto a browser window).
-2. Refine once, in OpenCode: `Make it obvious this is a draft the clinician must review, not a decision.`
-3. Refresh the browser and check the four things in section 2.
-4. Commit: `git add design/ai-triage-assist.html && git commit -m "Design: AI triage assist mock-up"`
+```
+Make it obvious this is a draft the clinician must review, not a decision.
+```
 
-Clear beats polished. Stuck or slow? `git switch checkpoint/1-design` has a finished mock-up.
+Clear beats polished. **Keep the scope:** if the agent adds an AI call, other logic or a new dependency, reject it. Part 1 is the look only.
+
+## 3. Done when
+
+- "Suggest with AI" sits in the triage form
+- The draft is marked "AI draft — review"
+- The clinician can edit the draft before saving
+- No AI call yet: sample text only
+
+## 4. Commit
+
+```bash
+git add -A && git commit -m "Design: AI triage assist UI"
+```
+
+This screen is the design. In Part 2 the work item points at it; in Part 3, `/build` replaces the sample text with the real AI call. Stuck or slow? `git switch checkpoint/1-design` has the finished UI.

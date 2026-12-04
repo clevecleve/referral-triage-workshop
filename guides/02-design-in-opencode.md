@@ -2,15 +2,15 @@
 
 There's nothing extra to install: the design step uses OpenCode, which you set up in [guide 1](01-opencode-resetdata.md).
 
-In Part 1 of the workshop you ask OpenCode for a **static HTML mock-up** of the AI triage assist, saved as `design/ai-triage-assist.html`. It's a picture of "done", with no logic, that the agent builds from in Part 3.
+In Part 1 of the workshop you shape the AI triage assist **in the real app**, before any AI is wired in. The agent adds the UI (a "Suggest with AI" button and a draft area filled with sample text) straight into the triage form, and you iterate on it by eye at `http://localhost:5173`. Vite reloads the page whenever the agent saves a file.
 
-The full brief and the prompt to paste are in [`design/PROMPT.md`](../design/PROMPT.md). In short:
+The prompt to paste and the "done when" checks are in [`design/PROMPT.md`](../design/PROMPT.md). In short:
 
-1. In OpenCode (`npm run agent`), paste the prompt from `design/PROMPT.md`. The agent reads the brief, the design system (`design/DESIGN.md`) and today's triage form (`src/inbox.js`, `src/style.css`), then writes the mock-up. Approve the new file.
-2. Open `design/ai-triage-assist.html` in your browser.
-3. Refine once: `Make it obvious this is a draft the clinician must review, not a decision.`
-4. Commit it.
+1. Keep `npm run dev` running and open a referral at `http://localhost:5173`. In OpenCode (`npm run agent`), paste the prompt from `design/PROMPT.md`. Approve the change and watch the page update.
+2. Iterate once or twice, by eye: `Make it obvious this is a draft the clinician must review, not a decision.`
+3. If the agent adds an AI call, other logic or a new dependency, reject it: Part 1 is the look only.
+4. Commit: `git add -A && git commit -m "Design: AI triage assist UI"`.
 
-**Why the HTML and not a screenshot?** GLM-5.3, the model on ResetData we use, reads text, not images. Pointing it at the real form's HTML and CSS also keeps the mock-up close to what's already there.
+That screen is the design: in Part 3, `/build` replaces the sample text with the real AI call.
 
-**Behind or stuck?** `git switch checkpoint/1-design` has a finished mock-up.
+**Behind or stuck?** `git switch checkpoint/1-design` has the finished UI.

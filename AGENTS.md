@@ -16,7 +16,7 @@ You're helping build a small workshop app: the referral triage screen of a ficti
 - `src/ai-trial-log.json`: a synthetic, de-identified history of the AI triage assist's trial (used by tickets A3 and A5). **Never edit it.**
 - `public/sample-decisions.json`: optional sample triage decisions that participants can load into the browser. **Never edit it.**
 - `tickets/`: the "Your turn" tickets. Read the one you're asked to build.
-- `design/`: the design to build to, when present.
+- `design/`: the design system (`DESIGN.md`) and the Part 1 brief (`PROMPT.md`). The design itself is the UI already in the app: build on it.
 
 ## Data rules (most important)
 - Send the AI **only** the fields it needs: the referral's `reason` and `clinicalNotes`. Build a new object with just those fields (an allowlist). **Never** send the patient's name, date of birth, Medicare number or the referring GP.

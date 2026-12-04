@@ -123,7 +123,7 @@ npm test
 
 ## The workshop loop
 
-1. **Design:** in OpenCode, ask for a static HTML mock-up of the AI triage assist, using the prompt in `design/PROMPT.md`. It's saved as `design/ai-triage-assist.html`.
+1. **Design:** in OpenCode, add the AI triage assist's UI to the real app, with sample text and no AI call yet, using the prompt in `design/PROMPT.md`. Iterate by eye at `localhost:5173`, then commit.
 2. **Plan:** write a work item (in Jira) with a goal and "done when" checks.
 3. **Build:** in OpenCode, run `/build` followed by your work item. Review and approve each change.
 4. **Test:** run `/test` followed by your work item, then `npm test`.
@@ -165,7 +165,7 @@ Your `.env` file stays where it is.
 - `src/ai.js`: the AI triage assist (you build this)
 - `vite.config.js`: a small server-side endpoint, `/api/ai`, that adds your API key and forwards requests to ResetData. **Your key never reaches the browser.**
 - `src/capacity.json`, `src/ai-trial-log.json`, `public/sample-decisions.json`: synthetic data some tickets build on
-- `design/`: the design brief (`PROMPT.md`), the design system (`DESIGN.md`) and, from Part 1 on, the mock-up
+- `design/`: the Part 1 brief (`PROMPT.md`) and the design system (`DESIGN.md`)
 - `tickets/`: the "Your turn" tickets, one file each
 - `AGENTS.md`: the rules the agent follows in this repo
 - `.opencode/`: OpenCode's `/build` and `/test` commands and a testing skill

@@ -25,7 +25,7 @@ Your take-home guide to the workshop: what to set up beforehand, every step of t
 
 | Step | Tool | What you produce |
 |---|---|---|
-| **Design** | OpenCode + ResetData | A picture of "done": a static mock-up, `design/ai-triage-assist.html` |
+| **Design** | OpenCode + ResetData | A picture of "done": the AI triage assist UI in the real app, with sample text |
 | **Plan** | Jira | A work item with a goal and "done when" checks |
 | **Build** | OpenCode + ResetData | The feature, one check at a time, with you approving every change |
 | **Test** | OpenCode + `npm test` | Tests for every check, including one proving no patient identifiers reach the AI |
@@ -152,21 +152,19 @@ We set up together, using the checklist in 2.2: your ResetData account and key, 
 4. Then `git switch main`. The warm-up is thrown away.
 
 ### 3.1 Design (~10 min)
-**Goal:** a picture of "done" for the agent to build from: a static mock-up, with no logic.
+**Goal:** shape the AI triage assist in the real app, by eye, before any AI is wired in.
 
-1. Open `design/PROMPT.md` and read the brief.
+1. Keep `npm run dev` running and open a referral at http://localhost:5173. The page reloads whenever the agent saves a file.
 2. In OpenCode, paste the prompt from `design/PROMPT.md`:
    ```
-   Read design/PROMPT.md and design/DESIGN.md, and the current triage form in src/inbox.js (renderTriageForm) and its CSS in src/style.css.
-   Create a static HTML mock-up of the triage form with the AI triage assist: no logic, just how it looks.
-   Save it as design/ai-triage-assist.html.
+   Add the AI triage assist to the triage form in src/inbox.js, UI only: a 'Suggest with AI' button, and a draft area marked 'AI draft — review' filled with a hard-coded sample outcome and justification. The clinician can edit the draft before saving. Don't call any AI yet. Follow design/DESIGN.md.
    ```
-   Approve the new file.
-3. Open `design/ai-triage-assist.html` in your browser. Check: "Suggest with AI" is in the triage form, the draft is marked "AI draft — review", and the clinician can edit before saving.
-4. Refine once: `Make it obvious this is a draft the clinician must review, not a decision.` Refresh the browser.
-5. Commit: `git add design/ai-triage-assist.html && git commit -m "Design: AI triage assist mock-up"`
+   Approve the change and watch the page update.
+3. Iterate by eye, once or twice: `Make it obvious this is a draft the clinician must review, not a decision.`
+4. Check: "Suggest with AI" is in the triage form, the draft is marked "AI draft — review", the clinician can edit before saving, and there's **no AI call yet** (sample text only). If the agent adds an AI call, other logic or a new dependency, reject it.
+5. Commit: `git add -A && git commit -m "Design: AI triage assist UI"`
 
-**Why it matters:** a design removes the guesswork, for you and for the agent. **Why HTML, not a screenshot?** GLM-5.3 reads text, not images, so it works from the real form's HTML and CSS.
+**Why it matters:** this screen is the design. In Part 3, `/build` replaces the sample text with the real AI call.
 
 ### 3.2 Plan (~10 min)
 **Goal:** one work item that defines exactly what "done" means, including what data the AI may see.
@@ -185,7 +183,7 @@ In your Jira project (RT), create this work item:
 >
 > **Out of scope:** automatic saving, real patient data, masking (later)
 >
-> **Design:** `design/ai-triage-assist.html`
+> **Design:** the AI triage assist UI in the triage form (Part 1)
 
 Then copy the whole work item: you'll paste it into OpenCode next.
 
@@ -301,7 +299,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 - `AGENTS.md`: the rules the agent follows
 - `.opencode/`: the `/build` and `/test` commands and the testing skill
 - `opencode.json`: OpenCode settings (ResetData provider, ask-first permissions, optional Jira)
-- `design/`: the design brief (`PROMPT.md`), the design system (`DESIGN.md`) and the mock-up
+- `design/`: the Part 1 brief (`PROMPT.md`) and the design system (`DESIGN.md`)
 - `tickets/`: the "Your turn" tickets
 
 **Glossary:**

@@ -14,7 +14,7 @@ Riverside Hospital's central referral triage team reads every GP referral by han
 
 A "Suggest with AI" button in the existing triage form. It sends **only** the reason and clinical notes to GLM-5.3 on ResetData and **drafts** an outcome and justification into the form. The clinician reviews, edits and saves; the AI never saves anything. The saved record shows the decision was AI-assisted. The API key stays in the dev server (`vite.config.js`), never in the browser.
 
-Design: `design/ai-triage-assist.html`, the static mock-up made in OpenCode in Part 1. Full spec: `../02-ai-feature-spec.md`.
+Design: the AI triage assist UI built into the triage form in Part 1, with sample text; Part 3 replaces it with the real AI call.
 
 ## User stories
 
@@ -45,7 +45,7 @@ Done when:
 
 Out of scope: automatic saving, real patient data, masking (later)
 
-Design: design/ai-triage-assist.html
+Design: the AI triage assist UI in the triage form (Part 1)
 ```
 
 ## Expected result
