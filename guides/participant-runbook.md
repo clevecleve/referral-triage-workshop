@@ -25,7 +25,7 @@ Your take-home guide to the workshop: what to set up beforehand, every step of t
 
 | Step | Tool | What you produce |
 |---|---|---|
-| **Design** | Open Design | A picture of "done": `design/ai-triage-assist.html` |
+| **Design** | OpenCode + ResetData | A picture of "done": a static mock-up, `design/ai-triage-assist.html` |
 | **Plan** | Jira | A work item with a goal and "done when" checks |
 | **Build** | OpenCode + ResetData | The feature, one check at a time, with you approving every change |
 | **Test** | OpenCode + `npm test` | Tests for every check, including one proving no patient identifiers reach the AI |
@@ -33,48 +33,43 @@ Your take-home guide to the workshop: what to set up beforehand, every step of t
 **The tools, in one line each:**
 - **OpenCode:** an AI coding agent, like Claude Code or Codex, but open source and it works with any model
 - **ResetData:** the model API behind it all, hosted in Australia
-- **Open Design:** an AI design tool, like Claude Artifacts or Lovable, but open source
 - **Jira:** where the work is planned
 
 ---
 
 ## 2. Before the workshop: pre-work
 
-Do all of this **before the day, and allow about an hour**: most of it is installing apps. If you get stuck, email us before the workshop and we'll help. We'll check it together at the start; if you're all set, you'll go straight to a warm-up task.
+**Before the day (about 25 minutes):** install the apps on the [pre-work checklist](00-pre-work-checklist.md): Jira (your own free site), GitHub, Node.js, Git and OpenCode. Each row says how to check it worked. If you get stuck, email us before the workshop and we'll help.
 
-### 2.1 What you'll need
+**On the day, we set up the rest together** in the setup check: your ResetData account and API key, the workshop code, connecting OpenCode to ResetData, and your Jira project. Sections 2.3 and 2.4 have the steps, so you can also do them early or redo them later.
 
-You don't need to have used any of these before. Here's what each one is, and how we'll use it.
+You'll use a **terminal**: Terminal on macOS, PowerShell on Windows. On Linux, follow the macOS steps. OpenCode also has a desktop app if you'd rather not run the agent in the terminal (section 2.3).
 
-| App | What it is | How we use it on the day | Install | Time |
-|---|---|---|---|---|
-| **Node.js** (v20.19+) and **Git** | Node runs JavaScript apps on your computer; Git downloads and tracks code | Running the referral app, and getting the workshop code | [nodejs.org](https://nodejs.org) and [git-scm.com](https://git-scm.com). Windows: `winget install OpenJS.NodeJS.LTS` and `winget install Git.Git` | ~15 min |
-| **ResetData account** | The AI model service, hosted in Australia | Powers the coding agent, the design tool and the app's AI feature | Sign up at [app.resetdata.ai](https://app.resetdata.ai) and create an API key | ~5 min |
-| **OpenCode** | An AI coding agent, like Claude Code or Codex, but open source and works with any model | Builds the feature with you, asking before every change | macOS/Linux: `curl -fsSL https://opencode.ai/v2/install \| bash`. Windows: `npm install -g @opencode/cli` | ~10 min |
-| **Open Design** | An AI design tool, like Claude Artifacts or Lovable, but open source | Sketching the feature before we build it | Download from [open-design.ai/download](https://open-design.ai/download/) (macOS, Windows; on Linux, pair with a colleague) | ~10 min |
-| **Jira** (Free plan) | Where software teams plan and track work | Writing the work item that tells the agent what "done" means | Sign up at [atlassian.com/software/jira/free](https://www.atlassian.com/software/jira/free) | ~10 min |
-| **The workshop code** | A small hospital referral app we'll add an AI feature to | Everything we build goes in here | `git clone`, then `npm ci` (section 2.3) | ~10 min |
+### 2.1 What you'll use
 
-You'll also use a **terminal**: Terminal on macOS, PowerShell on Windows. OpenCode also has a desktop app if you'd rather not run the agent in the terminal (section 2.3).
+| App | What it is | How we use it on the day |
+|---|---|---|
+| **Node.js** (v20.19+) and **Git** | Node runs JavaScript apps on your computer; Git downloads and tracks code | Running the referral app, and getting the workshop code |
+| **GitHub** | Where developers store, share and collaborate on code | Where the workshop code lives |
+| **OpenCode** | An AI coding agent, like Claude Code or Codex, but open source and works with any model | Designing and building the feature with you, asking before every change |
+| **ResetData account** | The AI model service, hosted in Australia | Powers the coding agent and the app's AI feature (set up on the day) |
+| **Jira** (Free plan) | Where software teams plan and track work | Writing the work item that tells the agent what "done" means |
+| **The workshop code** | A small hospital referral app we'll add an AI feature to | Everything we build goes in here (set up on the day) |
 
-### 2.2 Checklist
+### 2.2 Setup check (on the day)
 
-**OpenCode + ResetData** (section 2.3)
-- [ ] `node -v` shows v20.19 or later
+**Before the day** (pre-work)
+- [ ] `node -v` shows v20.19 or later, and `git --version` works
 - [ ] `opencode --version` shows v2.x
+- [ ] You can sign in to your own Jira site and to GitHub
+
+**On the day, together** (sections 2.3 and 2.4)
+- [ ] ResetData account created, and an API key ready
 - [ ] Repo cloned and `npm ci` run
 - [ ] `.env` has your ResetData API key
 - [ ] `npm run dev` shows the Riverside Hospital dashboard at http://localhost:5173
 - [ ] `npm run agent`, then `Explain this repo in 5 bullets.`, gets a sensible answer
-
-**Open Design** (section 2.4)
-- [ ] Open Design installed (macOS or Windows; on Linux, pair with a colleague), usage sharing off
-- [ ] Connected to ResetData (`qwen/qwen3-coder-30b-a3b-instruct`), and a test design works
-
-**Jira** (section 2.5)
-- [ ] Your own Jira site (Free plan)
-- [ ] A project called "Referral Triage" with the key `RT`
-- [ ] A test work item `RT-1`
+- [ ] A Jira project called "Referral Triage" with the key `RT`, and a test work item `RT-1`
 - [ ] Optional: OpenCode connected to Jira, and it can read `RT-1`
 
 ### 2.3 OpenCode + ResetData
@@ -129,21 +124,7 @@ This repo is already set up to use ResetData. For how OpenCode connects to Reset
   ```
 Then open the repo folder in the app. Both files are git-ignored.
 
-### 2.4 Open Design + ResetData
-
-1. Download from https://open-design.ai/download/:
-   - **macOS:** `…-mac-arm64.dmg` (Apple Silicon) or `…-mac-x64.dmg` (Intel)
-   - **Windows:** `…-win-x64-setup.exe`
-   - **Linux:** no desktop build, so pair with a colleague
-2. Install and open it. When asked about sharing usage data, choose **Don't share**.
-3. In **Settings**, add a provider:
-   - Type: **OpenAI** (OpenAI-compatible)
-   - Base URL: `https://app.resetdata.ai/api/v1`
-   - API key: your ResetData API key
-   - Model: `qwen/qwen3-coder-30b-a3b-instruct`
-4. Save. **Check it works:** create a design with `Design a card showing a patient referral with a Triage button.`
-
-### 2.5 Jira
+### 2.4 Jira
 
 1. Sign up for Jira (Free plan) at https://www.atlassian.com/software/jira/free and create **your own** site.
 2. Create a project called **Referral Triage** with the key **RT**.
@@ -161,8 +142,8 @@ Then open the repo folder in the app. Both files are git-ignored.
 
 For the guided build, **follow along**: the presenter does each step on screen; you do the same, then wait for the room. Nobody needs to get ahead, and if you fall behind, see [section 5](#5-fallen-behind-catch-up).
 
-### 3.0 Setup check (~15 min)
-We run through the checklist in 2.2 together.
+### 3.0 Setup check (~25 min)
+We set up together, using the checklist in 2.2: your ResetData account and key, the workshop code, OpenCode on ResetData, and your Jira project.
 
 **All set already? Do the warm-up:**
 1. `git switch -c warm-up`
@@ -170,18 +151,24 @@ We run through the checklist in 2.2 together.
 3. Approve each change and check the browser.
 4. Then `git switch main`. The warm-up is thrown away.
 
-### 3.1 Design (~8 min)
-**Goal:** a picture of "done" for the agent to build from.
+### 3.1 Design (~10 min)
+**Goal:** a picture of "done" for the agent to build from: a static mock-up, with no logic.
 
 1. Open `design/PROMPT.md` and read the brief.
-2. In Open Design, start a new design. Attach `design/current-triage-screen.png` (today's screen), add `design/DESIGN.md` (the app's design system), paste the brief and send.
-3. Check the preview: "Suggest with AI" is in the triage form, the draft is marked "AI draft — review", and the clinician can edit before saving.
-4. Refine once: `Make it obvious this is a draft the clinician must review, not a decision.`
-5. Export as **HTML** and save it into the repo as **`design/ai-triage-assist.html`**.
+2. In OpenCode, paste the prompt from `design/PROMPT.md`:
+   ```
+   Read design/PROMPT.md and design/DESIGN.md, and the current triage form in src/inbox.js (renderTriageForm) and its CSS in src/style.css.
+   Create a static HTML mock-up of the triage form with the AI triage assist: no logic, just how it looks.
+   Save it as design/ai-triage-assist.html.
+   ```
+   Approve the new file.
+3. Open `design/ai-triage-assist.html` in your browser. Check: "Suggest with AI" is in the triage form, the draft is marked "AI draft — review", and the clinician can edit before saving.
+4. Refine once: `Make it obvious this is a draft the clinician must review, not a decision.` Refresh the browser.
+5. Commit: `git add design/ai-triage-assist.html && git commit -m "Design: AI triage assist mock-up"`
 
-**Why it matters:** a design removes the guesswork, for you and for the agent.
+**Why it matters:** a design removes the guesswork, for you and for the agent. **Why HTML, not a screenshot?** GLM-5.3 reads text, not images, so it works from the real form's HTML and CSS.
 
-### 3.2 Plan (~9 min)
+### 3.2 Plan (~10 min)
 **Goal:** one work item that defines exactly what "done" means, including what data the AI may see.
 
 In your Jira project (RT), create this work item:
@@ -204,7 +191,7 @@ Then copy the whole work item: you'll paste it into OpenCode next.
 
 **Why it matters:** if you can't say what done looks like, neither can the agent. The work item holds the *spec*, never patient data.
 
-### 3.3 Build (~23 min)
+### 3.3 Build (~30 min)
 **Goal:** build the AI triage assist with the agent, approving every change.
 
 **Key ideas:**
@@ -225,7 +212,7 @@ Then copy the whole work item: you'll paste it into OpenCode next.
 
 **How the AI call works:** the browser calls `/api/ai`; the dev server (`vite.config.js`) adds your key and forwards to ResetData. **Your key never reaches the browser.**
 
-### 3.4 Test and run (~12 min)
+### 3.4 Test and run (~15 min, after the break)
 **Goal:** prove it works, then ship it.
 
 1. `/test`, then paste the work item. Review the proposed tests before approving. The `writing-tests` skill (`.opencode/skills/`) tells the agent how to test here.
@@ -238,112 +225,27 @@ Then copy the whole work item: you'll paste it into OpenCode next.
 
 ## 4. Your turn: pick a ticket
 
-Pick **one** ticket at the level that suits you, and run the whole loop on your own.
+The tickets are in the repo's [`tickets/`](../tickets/README.md) folder, one file per ticket. Every ticket starts from the `finished` branch and builds on the AI triage assist. Pick **one**.
 
-| Level | Time | What it stretches |
+**The levels are about how much you decide, not how hard the feature is:**
+
+| Level | The ticket gives you | You |
 |---|---|---|
-| **Beginner** | ~15–20 min | One `/build` loop on the UI. No new AI call. |
-| **Intermediate** | ~25–35 min | A new AI call, or new saved state, and tests |
-| **Advanced** | ~40–50 min | Prompt design, extra data, several parts working together |
+| **01 Beginner** · *follow the spec* | Everything, including a work item to paste and the expected result | Paste, `/build`, review, check |
+| **02 Intermediate** · *fill the gaps* | The problem, a direction, user stories with some checks marked ✎ | Make the decisions, write the missing checks, then build |
+| **03 Advanced** · *own the design* | The problem, constraints, questions and one seed user story | Design it, write the stories and checks, then build |
 
 **How to work a ticket:**
-1. Start from the finished app:
-   ```bash
-   git switch finished
-   git switch -c my-ticket
-   ```
-2. Copy the ticket into your Jira project.
-3. Run the same loop: (optional) a quick design → `/build` with the work item → review each change → `/test` → click through every check.
-4. Any AI call follows the data rules in `AGENTS.md`: only the fields the AI needs, never patient identifiers.
+1. `git switch finished`, then `git switch -c my-ticket`. Keep `npm run dev` and `npm run agent` running.
+2. Create the work item in Jira (goal + "done when").
+3. `/build` with the work item. It builds the first unchecked item; review, check in the browser, mark it `[x]`, and `/build` again.
+4. `/test` with the work item, then `npm test`. Fix the code, not the test.
+5. Click through the expected result, then commit.
 
-### Beginner
-
-#### B1. Show "AI-assisted" in the inbox
-**Goal:** A reviewer can see at a glance which triage decisions the AI drafted.
-
-**Done when:**
-- [ ] AI-assisted decisions show a small "AI" tag next to their status badge in the inbox
-- [ ] Decisions made without the AI show no tag
-- [ ] The tag survives a refresh
-
-**Hint:** the saved record already has `aiAssisted` (`src/store.js`); the list is rendered in `src/inbox.js`.
-
-#### B2. Most urgent first
-**Goal:** The inbox puts the referrals that need action soonest at the top.
-
-**Done when:**
-- [ ] Order: Redirect, Category 1, Category 2, Category 3, More info, then Awaiting triage (oldest first)
-- [ ] The order updates as soon as a decision is saved
-- [ ] The selected referral stays selected after re-sorting
-
-#### B3. Mask patient identifiers
-**Goal:** Medicare numbers and dates of birth aren't shown in full, to reduce shoulder-surfing.
-
-**Done when:**
-- [ ] The referral shows the Medicare number as `•••• ••••• 9` and the date of birth as `••/••/1968`
-- [ ] A "Show" button reveals them for that referral only
-- [ ] Nothing changes in what's stored or sent to the AI
-
----
-
-### Intermediate
-
-#### I1. "Check completeness" with the AI
-**Goal:** Before triaging, the clinician can ask the AI what a thin referral is missing.
-
-**Done when:**
-- [ ] A "Check completeness" button lists what's missing (e.g. duration, test results, medications), or says the referral is complete
-- [ ] It works on R-1009 (shoulder pain) and R-1012 (low TSH), and says R-1001 is complete
-- [ ] Only the reason and clinical notes are sent to the AI, and a test proves it
-- [ ] A failed AI call shows an error and Retry
-
-**Hint:** reuse `callModel()` and the allowlist pattern in `src/ai.js`.
-
-#### I2. Filters and counts
-**Goal:** The clinician can focus on one specialty or status, and see the workload at a glance.
-
-**Done when:**
-- [ ] Filter by specialty (dropdown) and by status (Awaiting / triaged)
-- [ ] The header shows counts per category (e.g. "Cat 1: 2 · Cat 2: 1 · Awaiting: 7")
-- [ ] Counts and filters update when a decision is saved
-
-#### I3. Keep the AI's original draft
-**Goal:** When the clinician changes the AI's draft, both versions are on record, for review and audit.
-
-**Done when:**
-- [ ] When a decision was "AI-assisted (edited)", the decision view shows the AI's original outcome and justification beside the saved one
-- [ ] "Accepted as drafted" decisions don't show a duplicate
-- [ ] It survives a refresh, and tests cover both cases
-
----
-
-### Advanced
-
-#### A1. Ground the AI in published referral criteria
-**Goal:** For one specialty, the AI's draft follows the state's published category criteria, and says which criterion it used.
-
-**Done when:**
-- [ ] A criteria file for one specialty (e.g. cardiology, from a NSW or Queensland referral-criteria page) is in the repo, with its source URL
-- [ ] For that specialty, the prompt includes the criteria; the justification names the criterion it relied on
-- [ ] The sovereignty test still passes: no identifiers are sent
-- [ ] Other specialties still work as before
-
-#### A2. Clinic manager's summary
-**Goal:** A manager can get a short AI summary of the triaged inbox: workload, urgent themes, what's waiting.
-
-**Done when:**
-- [ ] A "Summarise inbox" action on the dashboard returns 3–5 bullet points
-- [ ] Only de-identified fields are sent (specialty, reason, outcome), never names, dates of birth, Medicare numbers or GPs. A test proves it.
-- [ ] It handles an empty or all-awaiting inbox sensibly
-
-#### A3. Specialist demand vs capacity
-**Goal:** The clinic can see where urgent demand is outstripping specialist capacity, and where extra cover is needed.
-
-**Done when:**
-- [ ] Uses `src/capacity.json` (new-patient slots per specialty over the next 30 days). **If it's not in your copy yet, ask a facilitator.**
-- [ ] The view compares Category 1 demand (must be seen within 30 days) with capacity, per specialty
-- [ ] Specialties over capacity are flagged, with a suggested number of extra sessions
-- [ ] Optional: an AI-written one-paragraph staffing note from the numbers only (no patient data)
+**The tickets:**
+- **Beginner:** [B1 most urgent first](../tickets/01-beginner/B1-most-urgent-first.md) · [B2 mask identifiers](../tickets/01-beginner/B2-mask-identifiers.md) · [B3 days waiting](../tickets/01-beginner/B3-days-waiting.md) · [B4 return-to-GP letter](../tickets/01-beginner/B4-return-to-gp-letter.md) · [B5 filters and counts](../tickets/01-beginner/B5-filters-and-counts.md) · [B6 demand vs capacity](../tickets/01-beginner/B6-demand-vs-capacity.md)
+- **Intermediate:** [I1 check completeness](../tickets/02-intermediate/I1-check-completeness.md) · [I2 keep the AI's draft](../tickets/02-intermediate/I2-keep-ai-draft.md) · [I3 second opinion](../tickets/02-intermediate/I3-second-opinion.md) · [I4 privacy-reviewer subagent](../tickets/02-intermediate/I4-privacy-reviewer-subagent.md) · [I5 planner agent](../tickets/02-intermediate/I5-planner-agent.md)
+- **Advanced:** [A1 published criteria](../tickets/03-advanced/A1-published-criteria.md) · [A2 morning briefing](../tickets/03-advanced/A2-manager-summary.md) · [A3 is the AI helping?](../tickets/03-advanced/A3-is-the-ai-helping.md) · [A4 build team of subagents](../tickets/03-advanced/A4-build-team-subagents.md) · [A5 safety net for under-triage](../tickets/03-advanced/A5-safety-net-for-downgrades.md)
 
 ---
 
@@ -382,15 +284,14 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 | The agent goes in circles | Press Esc, restate the single check you want, or catch up with a branch (section 5) |
 | Port 5173 is in use | Close the other dev server, or use the address Vite prints |
 | OpenCode desktop app can't authenticate | It can't see `.env`: follow "Prefer the OpenCode desktop app?" in 2.3 |
-| On Linux, no Open Design | Pair with a neighbour for Design, or `git switch checkpoint/1-design` |
 
 ---
 
 ## 7. After the workshop
 
-**Keep going:** the repo is yours to keep. Try another ticket from section 4, or use the same loop (design → plan → build → test) on a small task from your own work.
+**Keep going:** the repo is yours to keep. Try another ticket from [`tickets/`](../tickets/README.md), or use the same loop (design → plan → build → test) on a small task from your own work.
 
-**Use ResetData in your own projects:** the [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode) show how to set up OpenCode (and Codex or Claude Code) with ResetData outside this repo.
+**Use ResetData in your own projects:** copy `opencode.global.example.json` to `~/.config/opencode/opencode.json` and add your key (the README has the steps), so OpenCode uses ResetData in any folder. The [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode) also cover Codex and Claude Code.
 
 **Where things are in the repo:**
 - `src/inbox.js`: the referral inbox and triage form
@@ -400,6 +301,8 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 - `AGENTS.md`: the rules the agent follows
 - `.opencode/`: the `/build` and `/test` commands and the testing skill
 - `opencode.json`: OpenCode settings (ResetData provider, ask-first permissions, optional Jira)
+- `design/`: the design brief (`PROMPT.md`), the design system (`DESIGN.md`) and the mock-up
+- `tickets/`: the "Your turn" tickets
 
 **Glossary:**
 - **Harness:** the agent loop that reads, edits and runs code (OpenCode). **Model:** the AI behind it (GLM-5.3).
