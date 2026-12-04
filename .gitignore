@@ -8,3 +8,4 @@ dist/
 # OpenCode desktop app: local config override + API key file (see guides/01-opencode-resetdata.md)
 .opencode/opencode.json
 .opencode/resetdata-api-key
+.idea/
