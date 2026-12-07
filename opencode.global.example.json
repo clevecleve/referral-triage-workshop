@@ -15,14 +15,20 @@
         "zai/glm-5.3": {
           "name": "GLM-5.3"
         },
-        "qwen/qwen3-coder-30b-a3b-instruct": {
-          "name": "Qwen3-Coder-30B-A3B-Instruct"
-        },
-        "google/gemma-4-26b-a4b-it": {
-          "name": "Gemma-4-26B-A4B-IT",
+        "deepseek/deepseek-v4.1-flash": {
+          "name": "DeepSeek-V4.1-Flash",
           "limit": {
-            "context": 260000,
+            "context": 1048576,
             "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           }
         }
       }

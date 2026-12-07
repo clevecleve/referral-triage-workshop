@@ -109,9 +109,12 @@ New-Item -ItemType Directory -Force "$HOME\.config\opencode" | Out-Null
 Copy-Item opencode.global.example.json "$HOME\.config\opencode\opencode.json"
 ```
 
-Then open `~/.config/opencode/opencode.json` (on Windows, `%USERPROFILE%\.config\opencode\opencode.json`), replace `PASTE_YOUR_RESETDATA_API_KEY_HERE` with your ResetData API key, and save. Start `opencode` in any folder and choose a ResetData model (GLM-5.3, Qwen3-Coder or Gemma 4).
+Then open `~/.config/opencode/opencode.json` (on Windows, `%USERPROFILE%\.config\opencode\opencode.json`), replace `PASTE_YOUR_RESETDATA_API_KEY_HERE` with your ResetData API key, and save. Start `opencode` in any folder and choose a ResetData model: **GLM-5.3**, or **DeepSeek V4.1 Flash**, which also reads images (screenshots, diagrams).
 
 - **Already have a global OpenCode config?** Don't overwrite it: copy the `"resetdata"` block from the template into your file's `"provider"` section instead.
+- **Changed the config? Restart OpenCode.** It reads its config only when it starts. The desktop app keeps a background service running, which the terminal `opencode` shares, so quit the desktop app too, or run `opencode service restart`.
+- **Images refused ("this model does not support image input")?** OpenCode trusts the `modalities` you declare over its own model list. Make sure the model's entry has `"input": ["text", "image"]`, as DeepSeek V4.1 Flash does in the template.
+- **Check what OpenCode actually loaded:** `opencode debug config` lists every config file it read, in order.
 - **Keep the key out of git.** The filled-in file lives in your home folder, not in this repo. Never paste your key into `opencode.global.example.json`.
 - More options: the [ResetData docs for OpenCode](https://docs.resetdata.ai/guides/coding-tools/#opencode).
 
