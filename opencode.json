@@ -16,12 +16,25 @@
           "name": "Qwen3-Coder-30B-A3B-Instruct"
         },
         "deepseek/deepseek-v4.1-flash": {
-          "name": "DeepSeek: V4.1 Flash"
+          "name": "DeepSeek-V4.1-Flash",
+          "limit": {
+            "context": 1048576,
+            "output": 8192
+          },
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         }
       }
     }
   },
-  "model": "deepseek/deepseek-v4.1-flash",
+  "model": "resetdata/zai/glm-5.3",
   "permissions": [
     {
       "action": "edit",
@@ -49,7 +62,7 @@
       "atlassian": {
         "type": "remote",
         "url": "https://mcp.atlassian.com/v2/mcp",
-        "disabled": false
+        "disabled": true
       }
     }
   }
