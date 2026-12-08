@@ -153,7 +153,7 @@ We set up together, using the checklist in 2.2: your ResetData account and key, 
 **Goal:** shape the AI triage assist in the real app, by eye, before any AI is wired in.
 
 1. Keep `npm run dev` running and open a referral at http://localhost:5173. The page reloads whenever the agent saves a file.
-2. In OpenCode, paste the prompt from `workshop/part-1-design-prompt.md`:
+2. In OpenCode, paste this prompt:
    ```
    Add the AI triage assist to the triage form in src/inbox.js, UI only: a 'Suggest with AI' button, and a draft area marked 'AI draft — review' filled with a hard-coded sample outcome and justification. The clinician can edit the draft before saving. Don't call any AI yet. Follow design/DESIGN.md.
    ```
@@ -299,7 +299,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 - `.opencode/`: the `/build` and `/test` commands and the testing skill
 - `opencode.json`: OpenCode settings (ResetData provider, ask-first permissions, optional Jira)
 - `design/DESIGN.md`: the design system the agent follows
-- `workshop/`: everything for the workshop: these guides, the Part 1 prompt (`part-1-design-prompt.md`) and the feature-request inbox (`inbox/`)
+- `workshop/`: everything for the workshop: these guides and the feature-request inbox (`inbox/`)
 
 **Glossary:**
 - **Harness:** the agent loop that reads, edits and runs code (OpenCode). **Model:** the AI behind it (GLM-5.3).

@@ -18,13 +18,12 @@ Everything for the workshop is in this folder, kept apart from the app itself (t
 | Path | What it is |
 |---|---|
 | [`guides/`](guides/README.md) | Setup guides and the participant runbook |
-| [`part-1-design-prompt.md`](part-1-design-prompt.md) | The Part 1 (Design) prompt and its "done when" checks |
 | [`inbox/`](inbox/README.md) | Feature requests as emails: the guided build's request, then beginner, intermediate and advanced requests for "Your turn" |
 | [`opencode.global.example.json`](opencode.global.example.json) | A template to use ResetData's models in OpenCode in any folder, after the workshop |
 
 ## The workshop loop
 
-1. **Design:** in OpenCode, add the AI triage assist's UI to the real app, with sample text and no AI call yet, using the prompt in [`part-1-design-prompt.md`](part-1-design-prompt.md). Iterate by eye at `localhost:5173`, then commit.
+1. **Design:** in OpenCode, add the AI triage assist's UI to the real app, with sample text and no AI call yet ([guide 2](guides/02-design-in-opencode.md) has the prompt). Iterate by eye at `localhost:5173`, then commit.
 2. **Plan:** turn the request email ([`inbox/00-ai-triage-assist.md`](inbox/00-ai-triage-assist.md)) into a Jira work item with a goal and "done when" checks.
 3. **Build:** in OpenCode, run `/build RT-2` (your work item's key, read from Jira; or paste the work item). Review and approve each change.
 4. **Test:** run `/test RT-2`, then `npm test`.

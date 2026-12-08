@@ -116,7 +116,7 @@ npm test
 - `.opencode/`: OpenCode's `/build` and `/test` commands and a testing skill
 - `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and the Jira connection (Atlassian's MCP server)
 - `.env.example`: a template for `.env`, which holds your API key for this repo
-- `workshop/`: **everything for the workshop**, kept apart from the app: setup guides, the participant runbook, the Part 1 prompt, the feature-request inbox (`workshop/inbox/`) and a global OpenCode config template. Start at [`workshop/README.md`](workshop/README.md)
+- `workshop/`: **everything for the workshop**, kept apart from the app: setup guides, the participant runbook, the feature-request inbox (`workshop/inbox/`) and a global OpenCode config template. Start at [`workshop/README.md`](workshop/README.md)
 
 ## Licence
 
