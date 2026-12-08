@@ -155,7 +155,7 @@ We set up together, using the checklist in 2.2: your ResetData account and key, 
 **Goal:** shape the AI triage assist in the real app, by eye, before any AI is wired in.
 
 1. Keep `npm run dev` running and open a referral at http://localhost:5173. The page reloads whenever the agent saves a file.
-2. In OpenCode, paste the prompt from `design/PROMPT.md`:
+2. In OpenCode, paste the prompt from `workshop/part-1-design-prompt.md`:
    ```
    Add the AI triage assist to the triage form in src/inbox.js, UI only: a 'Suggest with AI' button, and a draft area marked 'AI draft — review' filled with a hard-coded sample outcome and justification. The clinician can edit the draft before saving. Don't call any AI yet. Follow design/DESIGN.md.
    ```
@@ -255,7 +255,7 @@ Each part has a branch with its finished state:
 |---|---|
 | `main` | The starting point |
 | `checkpoint/1-design` | After Design |
-| `checkpoint/2-plan` | After Plan (the work item text is in `WORK-ITEM-EXAMPLE.md`) |
+| `checkpoint/2-plan` | After Plan (the work item text is in `workshop/work-item-example.md`) |
 | `checkpoint/3-build` | After Build |
 | `finished` | The finished app, with tests |
 
@@ -290,7 +290,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 
 **Keep going:** the repo is yours to keep. Try another ticket from [`tickets/`](../tickets/README.md), or use the same loop (design → plan → build → test) on a small task from your own work.
 
-**Use ResetData in your own projects:** copy `opencode.global.example.json` to `~/.config/opencode/opencode.json` and add your key (the README has the steps), so OpenCode uses ResetData in any folder. The [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode) also cover Codex and Claude Code.
+**Use ResetData in your own projects:** copy `workshop/opencode.global.example.json` to `~/.config/opencode/opencode.json` and add your key ([`workshop/README.md`](../README.md) has the steps), so OpenCode uses ResetData in any folder. The [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode) also cover Codex and Claude Code.
 
 **Where things are in the repo:**
 - `src/inbox.js`: the referral inbox and triage form
@@ -300,8 +300,8 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 - `AGENTS.md`: the rules the agent follows
 - `.opencode/`: the `/build` and `/test` commands and the testing skill
 - `opencode.json`: OpenCode settings (ResetData provider, ask-first permissions, optional Jira)
-- `design/`: the Part 1 brief (`PROMPT.md`) and the design system (`DESIGN.md`)
-- `tickets/`: the "Your turn" tickets
+- `design/DESIGN.md`: the design system the agent follows
+- `workshop/`: everything for the workshop: these guides, the Part 1 prompt (`part-1-design-prompt.md`) and the "Your turn" tickets (`tickets/`)
 
 **Glossary:**
 - **Harness:** the agent loop that reads, edits and runs code (OpenCode). **Model:** the AI behind it (GLM-5.3).

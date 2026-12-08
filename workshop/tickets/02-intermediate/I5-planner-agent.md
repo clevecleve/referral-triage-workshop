@@ -2,7 +2,7 @@
 
 | Level | Builds on | Starts from | Touches |
 |---|---|---|---|
-| Intermediate: direction given, you make the decisions marked ✎ | The guided build's work item (`WORK-ITEM-EXAMPLE.md`) and the `/build` command, which builds from it | `finished` | `.opencode/agents/planner.md` (new) `[validate: OpenCode v2 agent folder]` |
+| Intermediate: direction given, you make the decisions marked ✎ | The guided build's work item (`workshop/work-item-example.md`) and the `/build` command, which builds from it | `finished` | `.opencode/agents/planner.md` (new) `[validate: OpenCode v2 agent folder]` |
 
 **What's different about this ticket:** you don't change the app. You build an agent for the "plan" step of the loop.
 
