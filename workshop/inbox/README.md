@@ -25,11 +25,11 @@ git switch -c my-request
 ```
 Keep `npm run dev` running in one terminal and `npm run agent` in another.
 
-**2. Turn the email into a Jira work item.** Write it yourself, or have the agent draft it (it can create it in Jira for you):
+**2. Turn the email into a Jira work item** with the `/ticket` command:
 ```
-Read workshop/inbox/01-beginner/B1-most-urgent-first.md. Draft a Jira work item for project RT: a one-sentence goal, 3–5 "done when" checks I can click or test, what's out of scope, and exactly what data the AI may see (if there's an AI call). Show me the draft, then create it in Jira when I say so.
+/ticket workshop/inbox/01-beginner/B1-most-urgent-first.md
 ```
-**Review it before you build.** Is every check something you can click or test? Is the data rule right? Edit it in Jira if not.
+The agent reads the email, the data rules (`AGENTS.md`) and the design system (`design/DESIGN.md`), and drafts a work item: a goal, 3–5 "done when" checks, what's out of scope, what the AI may see, the design, and any open questions. **Review it before you build.** Is every check something you can click or test? Is the data rule right? Answer its open questions, then say "create it in Jira" and note the key. (You can also write the work item yourself.)
 
 **3. Build, one check at a time:** `/build RT-5` (your work item's key). The agent reads it from Jira and builds only the next unchecked item. Read each change before approving it. Check it in the browser, tick it in Jira, then `/build RT-5` again.
 

@@ -24,7 +24,7 @@ Everything for the workshop is in this folder, kept apart from the app itself (t
 ## The workshop loop
 
 1. **Design:** in OpenCode, add the AI triage assist's UI to the real app, with sample text and no AI call yet ([guide 2](guides/02-design-in-opencode.md) has the prompt). Iterate by eye at `localhost:5173`, then commit.
-2. **Plan:** turn the request email ([`inbox/00-ai-triage-assist.md`](inbox/00-ai-triage-assist.md)) into a Jira work item with a goal and "done when" checks.
+2. **Plan:** turn the request email ([`inbox/00-ai-triage-assist.md`](inbox/00-ai-triage-assist.md)) into a Jira work item with a goal and "done when" checks. In the guided build we write it by hand; afterwards, `/ticket <email>` drafts it for you to review.
 3. **Build:** in OpenCode, run `/build RT-2` (your work item's key, read from Jira; or paste the work item). Review and approve each change.
 4. **Test:** run `/test RT-2`, then `npm test`.
 5. **Run:** `npm run dev` and click through every check.

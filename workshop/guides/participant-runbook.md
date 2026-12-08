@@ -233,7 +233,7 @@ Feature requests arrive as **emails** in [`workshop/inbox/`](../inbox/README.md)
 
 **How to work a request:**
 1. `git switch finished`, then `git switch -c my-request`. Keep `npm run dev` and `npm run agent` running.
-2. Turn the email into a Jira work item: write it yourself, or ask the agent to draft it and create it in Jira (the inbox README has the prompt). **Review it before building.**
+2. Turn the email into a Jira work item: `/ticket workshop/inbox/<the email>.md` drafts it (goal, checks, data rule, design, open questions). **Review it before building**, then tell the agent to create it in Jira. Or write it yourself.
 3. `/build RT-5` (your key): it builds the next unchecked item. Review, check in the browser, tick it in Jira, and `/build RT-5` again.
 4. `/test RT-5`, then `npm test`. Fix the code, not the test.
 5. Click through every check, commit, and move the work item to Done.
@@ -296,7 +296,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 - `src/resetdata.js`: `callModel()`, which talks to the model through the dev server
 - `vite.config.js`: the `/api/ai` endpoint that adds your key server-side
 - `AGENTS.md`: the rules the agent follows
-- `.opencode/`: the `/build` and `/test` commands and the testing skill
+- `.opencode/`: the `/ticket`, `/build` and `/test` commands and the testing skill
 - `opencode.json`: OpenCode settings (ResetData provider, ask-first permissions, optional Jira)
 - `design/DESIGN.md`: the design system the agent follows
 - `workshop/`: everything for the workshop: these guides and the feature-request inbox (`inbox/`)
