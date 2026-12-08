@@ -6,7 +6,7 @@ Everything for the workshop is in this folder, kept apart from the app itself (t
 
 ## Start here
 
-- **Everything in one document:** the [participant runbook](guides/participant-runbook.md): pre-work, every step of the guided build, the "Your turn" tickets and troubleshooting. Take it home.
+- **Everything in one document:** the [participant runbook](guides/participant-runbook.md): pre-work, every step of the guided build, the feature-request inbox and troubleshooting. Take it home.
 - **Before the workshop:** the [pre-work checklist](guides/00-pre-work-checklist.md) (installs only, about 25 minutes).
 - **On the day, we set up together:** the [setup guides](guides/README.md):
   1. [OpenCode + ResetData](guides/01-opencode-resetdata.md)
@@ -19,20 +19,20 @@ Everything for the workshop is in this folder, kept apart from the app itself (t
 |---|---|
 | [`guides/`](guides/README.md) | Setup guides and the participant runbook |
 | [`part-1-design-prompt.md`](part-1-design-prompt.md) | The Part 1 (Design) prompt and its "done when" checks |
-| [`tickets/`](tickets/README.md) | The "Your turn" tickets: beginner, intermediate and advanced |
+| [`inbox/`](inbox/README.md) | Feature requests as emails: the guided build's request, then beginner, intermediate and advanced requests for "Your turn" |
 | [`opencode.global.example.json`](opencode.global.example.json) | A template to use ResetData's models in OpenCode in any folder, after the workshop |
 
 ## The workshop loop
 
 1. **Design:** in OpenCode, add the AI triage assist's UI to the real app, with sample text and no AI call yet, using the prompt in [`part-1-design-prompt.md`](part-1-design-prompt.md). Iterate by eye at `localhost:5173`, then commit.
-2. **Plan:** write a work item (in Jira) with a goal and "done when" checks.
-3. **Build:** in OpenCode, run `/build` followed by your work item. Review and approve each change.
-4. **Test:** run `/test` followed by your work item, then `npm test`.
+2. **Plan:** turn the request email ([`inbox/00-ai-triage-assist.md`](inbox/00-ai-triage-assist.md)) into a Jira work item with a goal and "done when" checks.
+3. **Build:** in OpenCode, run `/build RT-2` (your work item's key, read from Jira; or paste the work item). Review and approve each change.
+4. **Test:** run `/test RT-2`, then `npm test`.
 5. **Run:** `npm run dev` and click through every check.
 
 ## Your turn
 
-After the guided build, pick one ticket from [`tickets/`](tickets/README.md). There are three levels (beginner, intermediate and advanced), set by how much you decide yourself, not by how hard the feature is. Every ticket starts from the `finished` branch.
+After the guided build, pick one email from the [inbox](inbox/README.md) and run the whole loop yourself: **email → Jira work item → build → test**. There are three levels (beginner, intermediate and advanced), set by how much the email leaves for you to decide, not by how hard the feature is. Start from the `finished` branch.
 
 ## Fallen behind? Catch up
 

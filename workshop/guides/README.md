@@ -1,6 +1,6 @@
 # Setup guides (macOS, Linux, and Windows)
 
-**Everything in one document:** the [participant runbook](participant-runbook.md), which consolidates the guides below plus the guided build, tickets and troubleshooting.
+**Everything in one document:** the [participant runbook](participant-runbook.md), which consolidates the guides below plus the guided build, the inbox and troubleshooting.
 
 **Before the day:** the [pre-work checklist](00-pre-work-checklist.md) (installs only, about 25 minutes).
 
@@ -10,4 +10,4 @@
 2. [Design in OpenCode](02-design-in-opencode.md): nothing to install; the design step uses OpenCode
 3. [Jira](03-jira.md): your Referral Triage (RT) project
 
-After the guided build: [Your turn tickets](../tickets/README.md).
+After the guided build: the [feature-request inbox](../inbox/README.md).

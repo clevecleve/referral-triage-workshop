@@ -5,6 +5,8 @@ Here is the work item for the feature we're building:
 
 $ARGUMENTS
 
+If that's a Jira work item key (like RT-5), read the work item from Jira first.
+
 Read AGENTS.md; build on the existing UI in the app.
 Implement ONLY the next unchecked "done when" item. Keep the diff small.
 Follow the data rules in AGENTS.md. Don't add dependencies.

@@ -1,6 +1,6 @@
 # Referral Triage: participant runbook
 
-Your take-home guide to the workshop: what to set up beforehand, every step of the guided build, the "Your turn" tickets, and what to do when something goes wrong.
+Your take-home guide to the workshop: what to set up beforehand, every step of the guided build, the feature-request inbox, and what to do when something goes wrong.
 
 > ⚠ **All patient data in this workshop is synthetic** and the app is **not medical advice**.
 
@@ -8,7 +8,7 @@ Your take-home guide to the workshop: what to set up beforehand, every step of t
 1. [The workshop at a glance](#1-the-workshop-at-a-glance)
 2. [Before the workshop: pre-work](#2-before-the-workshop-pre-work)
 3. [On the day: the guided build](#3-on-the-day-the-guided-build)
-4. [Your turn: pick a ticket](#4-your-turn-pick-a-ticket)
+4. [Your turn: pick a request](#4-your-turn-pick-a-request)
 5. [Fallen behind? Catch up](#5-fallen-behind-catch-up)
 6. [Troubleshooting](#6-troubleshooting)
 7. [After the workshop](#7-after-the-workshop)
@@ -167,7 +167,7 @@ We set up together, using the checklist in 2.2: your ResetData account and key, 
 ### 3.2 Plan (~10 min)
 **Goal:** one work item that defines exactly what "done" means, including what data the AI may see.
 
-In your Jira project (RT), create this work item:
+Today's request arrived as an email: read [`workshop/inbox/00-ai-triage-assist.md`](../inbox/00-ai-triage-assist.md). Turn it into a work item in your Jira project (RT). We'll write it together; it should end up like this:
 
 > **Title:** AI triage assist
 >
@@ -183,7 +183,7 @@ In your Jira project (RT), create this work item:
 >
 > **Design:** the AI triage assist UI in the triage form (Part 1)
 
-Then copy the whole work item: you'll paste it into OpenCode next.
+Note its key (e.g. `RT-2`): in Part 3, `/build RT-2` reads it straight from Jira. (No Jira? Copy the text and paste it after `/build` instead.)
 
 **Why it matters:** if you can't say what done looks like, neither can the agent. The work item holds the *spec*, never patient data.
 
@@ -195,11 +195,11 @@ Then copy the whole work item: you'll paste it into OpenCode next.
 - `AGENTS.md` holds the rules the agent always reads, including the **data rules**.
 
 **Steps:**
-1. In OpenCode, type `/build`, paste the work item, press Enter.
+1. In OpenCode, type `/build RT-2` (your work item's key) and press Enter. The agent reads the work item from Jira. (No Jira? Paste the work item text after `/build` instead.)
 2. **Read every change before approving it.** Check that it sends only the reason and clinical notes (an *allowlist*) and that it uses `callModel()` from `src/resetdata.js`.
 3. In the browser, open a referral and click **Suggest with AI**. The outcome and justification fill in, marked as a draft.
 4. Tick the check in Jira yourself: **the human ticks it, not the agent.**
-5. Run `/build` again for each remaining check: edit then save (shows "AI-assisted"), and survives a refresh.
+5. Run `/build RT-2` again for each remaining check: edit then save (shows "AI-assisted"), and survives a refresh.
 
 **Reject (and say why) if the agent:**
 - puts the API key, or any `RESETDATA_*` value, in browser code
@@ -211,7 +211,7 @@ Then copy the whole work item: you'll paste it into OpenCode next.
 ### 3.4 Test and run (~15 min, after the break)
 **Goal:** prove it works, then ship it.
 
-1. `/test`, then paste the work item. Review the proposed tests before approving. The `writing-tests` skill (`.opencode/skills/`) tells the agent how to test here.
+1. `/test RT-2` (or paste the work item). Review the proposed tests before approving. The `writing-tests` skill (`.opencode/skills/`) tells the agent how to test here.
 2. Find the **sovereignty test**: it fails if a name, date of birth or Medicare number is in what's sent to the AI.
 3. `npm test`: all green. If a test fails, ask the agent to fix the **code**, never to weaken the test.
 4. `npm run dev`, then click through every "done when" check.
@@ -219,29 +219,29 @@ Then copy the whole work item: you'll paste it into OpenCode next.
 
 ---
 
-## 4. Your turn: pick a ticket
+## 4. Your turn: pick a request
 
-The tickets are in the repo's [`tickets/`](../tickets/README.md) folder, one file per ticket. Every ticket starts from the `finished` branch and builds on the AI triage assist. Pick **one**.
+Feature requests arrive as **emails** in [`workshop/inbox/`](../inbox/README.md), from people at Riverside Hospital. Pick **one**, start from the `finished` branch, and run the whole loop yourself: **email → Jira work item → build → test**.
 
-**The levels are about how much you decide, not how hard the feature is:**
+**The levels are about how much the email leaves for you to decide, not how hard the feature is:**
 
-| Level | The ticket gives you | You |
+| Level | The email… | You… |
 |---|---|---|
-| **01 Beginner** · *follow the spec* | Everything, including a work item to paste and the expected result | Paste, `/build`, review, check |
-| **02 Intermediate** · *fill the gaps* | The problem, a direction, user stories with some checks marked ✎ | Make the decisions, write the missing checks, then build |
-| **03 Advanced** · *own the design* | The problem, constraints, questions and one seed user story | Design it, write the stories and checks, then build |
+| **01 Beginner** | Spells out what's wanted | Turn it into a work item, build, review |
+| **02 Intermediate** | Leaves some decisions open | Decide the details, write the checks, then build |
+| **03 Advanced** | Describes a problem, not a solution | Design the solution, then build |
 
-**How to work a ticket:**
-1. `git switch finished`, then `git switch -c my-ticket`. Keep `npm run dev` and `npm run agent` running.
-2. Create the work item in Jira (goal + "done when").
-3. `/build` with the work item. It builds the first unchecked item; review, check in the browser, mark it `[x]`, and `/build` again.
-4. `/test` with the work item, then `npm test`. Fix the code, not the test.
-5. Click through the expected result, then commit.
+**How to work a request:**
+1. `git switch finished`, then `git switch -c my-request`. Keep `npm run dev` and `npm run agent` running.
+2. Turn the email into a Jira work item: write it yourself, or ask the agent to draft it and create it in Jira (the inbox README has the prompt). **Review it before building.**
+3. `/build RT-5` (your key): it builds the next unchecked item. Review, check in the browser, tick it in Jira, and `/build RT-5` again.
+4. `/test RT-5`, then `npm test`. Fix the code, not the test.
+5. Click through every check, commit, and move the work item to Done.
 
-**The tickets:**
-- **Beginner:** [B1 most urgent first](../tickets/01-beginner/B1-most-urgent-first.md) · [B2 mask identifiers](../tickets/01-beginner/B2-mask-identifiers.md) · [B3 days waiting](../tickets/01-beginner/B3-days-waiting.md) · [B4 return-to-GP letter](../tickets/01-beginner/B4-return-to-gp-letter.md) · [B5 filters and counts](../tickets/01-beginner/B5-filters-and-counts.md) · [B6 demand vs capacity](../tickets/01-beginner/B6-demand-vs-capacity.md)
-- **Intermediate:** [I1 check completeness](../tickets/02-intermediate/I1-check-completeness.md) · [I2 keep the AI's draft](../tickets/02-intermediate/I2-keep-ai-draft.md) · [I3 second opinion](../tickets/02-intermediate/I3-second-opinion.md) · [I4 privacy-reviewer subagent](../tickets/02-intermediate/I4-privacy-reviewer-subagent.md) · [I5 planner agent](../tickets/02-intermediate/I5-planner-agent.md)
-- **Advanced:** [A1 published criteria](../tickets/03-advanced/A1-published-criteria.md) · [A2 morning briefing](../tickets/03-advanced/A2-manager-summary.md) · [A3 is the AI helping?](../tickets/03-advanced/A3-is-the-ai-helping.md) · [A4 build team of subagents](../tickets/03-advanced/A4-build-team-subagents.md) · [A5 safety net for under-triage](../tickets/03-advanced/A5-safety-net-for-downgrades.md)
+**The requests:**
+- **Beginner:** [B1 most urgent first](../inbox/01-beginner/B1-most-urgent-first.md) · [B2 mask identifiers](../inbox/01-beginner/B2-mask-identifiers.md) · [B3 days waiting](../inbox/01-beginner/B3-days-waiting.md) · [B4 return-to-GP letter](../inbox/01-beginner/B4-return-to-gp-letter.md) · [B5 filters and counts](../inbox/01-beginner/B5-filters-and-counts.md) · [B6 demand vs capacity](../inbox/01-beginner/B6-demand-vs-capacity.md)
+- **Intermediate:** [I1 check completeness](../inbox/02-intermediate/I1-check-completeness.md) · [I2 keep the AI's draft](../inbox/02-intermediate/I2-keep-ai-draft.md) · [I3 second opinion](../inbox/02-intermediate/I3-second-opinion.md) · [I4 privacy-reviewer subagent](../inbox/02-intermediate/I4-privacy-reviewer-subagent.md) · [I5 planner agent](../inbox/02-intermediate/I5-planner-agent.md)
+- **Advanced:** [A1 published criteria](../inbox/03-advanced/A1-published-criteria.md) · [A2 morning briefing](../inbox/03-advanced/A2-manager-summary.md) · [A3 is the AI helping?](../inbox/03-advanced/A3-is-the-ai-helping.md) · [A4 build team of subagents](../inbox/03-advanced/A4-build-team-subagents.md) · [A5 safety net for under-triage](../inbox/03-advanced/A5-safety-net-for-downgrades.md)
 
 ---
 
@@ -286,7 +286,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 
 ## 7. After the workshop
 
-**Keep going:** the repo is yours to keep. Try another ticket from [`tickets/`](../tickets/README.md), or use the same loop (design → plan → build → test) on a small task from your own work.
+**Keep going:** the repo is yours to keep. Try another request from the [inbox](../inbox/README.md), or use the same loop (design → plan → build → test) on a small task from your own work.
 
 **Use ResetData in your own projects:** copy `workshop/opencode.global.example.json` to `~/.config/opencode/opencode.json` and add your key ([`workshop/README.md`](../README.md) has the steps), so OpenCode uses ResetData in any folder. The [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode) also cover Codex and Claude Code.
 
@@ -299,7 +299,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 - `.opencode/`: the `/build` and `/test` commands and the testing skill
 - `opencode.json`: OpenCode settings (ResetData provider, ask-first permissions, optional Jira)
 - `design/DESIGN.md`: the design system the agent follows
-- `workshop/`: everything for the workshop: these guides, the Part 1 prompt (`part-1-design-prompt.md`) and the "Your turn" tickets (`tickets/`)
+- `workshop/`: everything for the workshop: these guides, the Part 1 prompt (`part-1-design-prompt.md`) and the feature-request inbox (`inbox/`)
 
 **Glossary:**
 - **Harness:** the agent loop that reads, edits and runs code (OpenCode). **Model:** the AI behind it (GLM-5.3).

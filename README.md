@@ -8,7 +8,7 @@ A small starter app for learning **agentic coding with open-source tools and sov
 
 > ⚠ **All patient data in this repo is synthetic** and the app is **not medical advice**. Medicare numbers are deliberately invalid.
 
-**Here for the workshop?** Start at [`workshop/README.md`](workshop/README.md): setup guides, the guided build, the "Your turn" tickets and how to catch up. Everything course-related lives in `workshop/`; the rest of the repo is the app.
+**Here for the workshop?** Start at [`workshop/README.md`](workshop/README.md): setup guides, the guided build, the feature-request inbox and how to catch up. Everything course-related lives in `workshop/`; the rest of the repo is the app.
 
 ---
 
@@ -110,13 +110,13 @@ npm test
 - `src/resetdata.js`: `callModel()` sends messages to the model through the dev server
 - `src/ai.js`: the AI triage assist (you build this)
 - `vite.config.js`: a small server-side endpoint, `/api/ai`, that adds your API key and forwards requests to ResetData. **Your key never reaches the browser.**
-- `src/capacity.json`, `src/ai-trial-log.json`, `public/sample-decisions.json`: synthetic data some tickets build on
+- `src/capacity.json`, `src/ai-trial-log.json`, `public/sample-decisions.json`: synthetic data some feature requests build on
 - `design/DESIGN.md`: the app's design system (colours, type, components), which the agent follows
 - `AGENTS.md`: the rules the agent follows in this repo
 - `.opencode/`: OpenCode's `/build` and `/test` commands and a testing skill
 - `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and the Jira connection (Atlassian's MCP server)
 - `.env.example`: a template for `.env`, which holds your API key for this repo
-- `workshop/`: **everything for the workshop**, kept apart from the app: setup guides, the participant runbook, the Part 1 prompt, the "Your turn" tickets and a global OpenCode config template. Start at [`workshop/README.md`](workshop/README.md)
+- `workshop/`: **everything for the workshop**, kept apart from the app: setup guides, the participant runbook, the Part 1 prompt, the feature-request inbox (`workshop/inbox/`) and a global OpenCode config template. Start at [`workshop/README.md`](workshop/README.md)
 
 ## Licence
 
