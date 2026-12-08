@@ -20,4 +20,6 @@ Please:
 
 Then prove it: run /ticket in Claude Code on the email I paste next, and tell me whether the draft follows the same format as the OpenCode version.
 
-Finally, give me a short table: what carries across between OpenCode and Claude Code (rules, commands, skills, MCP), and what doesn't (hooks vs OpenCode plugins, permissions format, model choice). Keep it to what's true for this repo.
+Finally:
+- Add a short "Using Claude Code here" note to CLAUDE.md, under the import, covering what differs: Claude Code hooks (.claude/settings.json) don't run in OpenCode, where the equivalent is a plugin; permissions use a different format in each tool; subagent names differ; and the AskUserQuestion tool in Claude Code is just "ask in chat" in OpenCode.
+- Give me a short table: what carries across between OpenCode and Claude Code (rules, commands, skills, MCP), and what doesn't (hooks vs plugins, permissions, model choice). Keep it to what's true for this repo.
