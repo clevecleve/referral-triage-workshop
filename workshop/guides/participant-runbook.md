@@ -167,7 +167,7 @@ We set up together, using the checklist in 2.2: your ResetData account and key, 
 ### 3.2 Plan (~10 min)
 **Goal:** one work item that defines exactly what "done" means, including what data the AI may see.
 
-Today's request arrived as an email: read [`workshop/inbox/00-ai-triage-assist.md`](../inbox/00-ai-triage-assist.md). Turn it into a work item in your Jira project (RT). We'll write it together; it should end up like this:
+Today's request arrived as an email: read [`workshop/inbox/00-ai-triage-assist.txt`](../inbox/00-ai-triage-assist.txt). Turn it into a work item in your Jira project (RT). We'll write it together; it should end up like this:
 
 > **Title:** AI triage assist
 >
@@ -233,15 +233,15 @@ Feature requests arrive as **emails** in [`workshop/inbox/`](../inbox/README.md)
 
 **How to work a request:**
 1. `git switch finished`, then `git switch -c my-request`. Keep `npm run dev` and `npm run agent` running.
-2. Turn the email into a Jira work item: `/ticket workshop/inbox/<the email>.md` drafts it (goal, checks, data rule, design, open questions). **Review it before building**, then tell the agent to create it in Jira. Or write it yourself.
+2. Turn the email into a Jira work item: type `/ticket`, paste the email's text, and press Enter. It drafts the work item (goal, checks, data rule, design, open questions). **Review it before building**, then tell the agent to create it in Jira. Or write it yourself.
 3. `/build RT-5` (your key): it builds the next unchecked item. Review, check in the browser, tick it in Jira, and `/build RT-5` again.
 4. `/test RT-5`, then `npm test`. Fix the code, not the test.
 5. Click through every check, commit, and move the work item to Done.
 
 **The requests:**
-- **Beginner:** [B1 most urgent first](../inbox/01-beginner/B1-most-urgent-first.md) · [B2 mask identifiers](../inbox/01-beginner/B2-mask-identifiers.md) · [B3 days waiting](../inbox/01-beginner/B3-days-waiting.md) · [B4 return-to-GP letter](../inbox/01-beginner/B4-return-to-gp-letter.md) · [B5 filters and counts](../inbox/01-beginner/B5-filters-and-counts.md) · [B6 demand vs capacity](../inbox/01-beginner/B6-demand-vs-capacity.md)
-- **Intermediate:** [I1 check completeness](../inbox/02-intermediate/I1-check-completeness.md) · [I2 keep the AI's draft](../inbox/02-intermediate/I2-keep-ai-draft.md) · [I3 second opinion](../inbox/02-intermediate/I3-second-opinion.md) · [I4 privacy-reviewer subagent](../inbox/02-intermediate/I4-privacy-reviewer-subagent.md) · [I5 planner agent](../inbox/02-intermediate/I5-planner-agent.md)
-- **Advanced:** [A1 published criteria](../inbox/03-advanced/A1-published-criteria.md) · [A2 morning briefing](../inbox/03-advanced/A2-manager-summary.md) · [A3 is the AI helping?](../inbox/03-advanced/A3-is-the-ai-helping.md) · [A4 build team of subagents](../inbox/03-advanced/A4-build-team-subagents.md) · [A5 safety net for under-triage](../inbox/03-advanced/A5-safety-net-for-downgrades.md)
+- **Beginner:** [B1 most urgent first](../inbox/01-beginner/B1-most-urgent-first.txt) · [B2 mask identifiers](../inbox/01-beginner/B2-mask-identifiers.txt) · [B3 days waiting](../inbox/01-beginner/B3-days-waiting.txt) · [B4 return-to-GP letter](../inbox/01-beginner/B4-return-to-gp-letter.txt) · [B5 filters and counts](../inbox/01-beginner/B5-filters-and-counts.txt) · [B6 demand vs capacity](../inbox/01-beginner/B6-demand-vs-capacity.txt)
+- **Intermediate:** [I1 check completeness](../inbox/02-intermediate/I1-check-completeness.txt) · [I2 keep the AI's draft](../inbox/02-intermediate/I2-keep-ai-draft.txt) · [I3 second opinion](../inbox/02-intermediate/I3-second-opinion.txt) · [I4 privacy-reviewer subagent](../inbox/02-intermediate/I4-privacy-reviewer-subagent.txt) · [I5 planner agent](../inbox/02-intermediate/I5-planner-agent.txt)
+- **Advanced:** [A1 published criteria](../inbox/03-advanced/A1-published-criteria.txt) · [A2 morning briefing](../inbox/03-advanced/A2-manager-summary.txt) · [A3 is the AI helping?](../inbox/03-advanced/A3-is-the-ai-helping.txt) · [A4 build team of subagents](../inbox/03-advanced/A4-build-team-subagents.txt) · [A5 safety net for under-triage](../inbox/03-advanced/A5-safety-net-for-downgrades.txt)
 
 ---
 

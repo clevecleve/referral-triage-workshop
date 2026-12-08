@@ -1,11 +1,9 @@
 ---
 description: Turn a loose requirement (e.g. an email) into a Jira work item
 ---
-Here is the requirement:
+Here is the requirement, as I received it (for example, an email):
 
 $ARGUMENTS
-
-If that's a file path (for example an email in workshop/inbox/), read the file.
 
 Before drafting, read:
 - AGENTS.md, for the data rules
