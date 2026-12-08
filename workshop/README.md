@@ -18,6 +18,7 @@ Everything for the workshop is in this folder, kept apart from the app itself (t
 | Path | What it is |
 |---|---|
 | [`guides/`](guides/README.md) | Setup guides and the participant runbook |
+| [`go-further/`](go-further/) | Three starter prompts for Claude Code users: one repo for both tools; each model where the data allows; Claude orchestrating OpenCode subagents |
 | [`inbox/`](inbox/README.md) | Feature requests as emails: the guided build's request, then beginner, intermediate and advanced requests for "Your turn" |
 | [`opencode.global.example.json`](opencode.global.example.json) | A template to use ResetData's models in OpenCode in any folder, after the workshop |
 

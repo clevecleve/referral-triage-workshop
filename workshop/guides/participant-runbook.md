@@ -243,6 +243,12 @@ Feature requests arrive as **emails** in [`workshop/inbox/`](../inbox/README.md)
 - **Intermediate:** [I1 check completeness](../inbox/02-intermediate/I1-check-completeness.txt) · [I2 keep the AI's draft](../inbox/02-intermediate/I2-keep-ai-draft.txt) · [I3 second opinion](../inbox/02-intermediate/I3-second-opinion.txt) · [I4 privacy-reviewer subagent](../inbox/02-intermediate/I4-privacy-reviewer-subagent.txt) · [I5 planner agent](../inbox/02-intermediate/I5-planner-agent.txt)
 - **Advanced:** [A1 published criteria](../inbox/03-advanced/A1-published-criteria.txt) · [A2 morning briefing](../inbox/03-advanced/A2-manager-summary.txt) · [A3 is the AI helping?](../inbox/03-advanced/A3-is-the-ai-helping.txt) · [A4 build team of subagents](../inbox/03-advanced/A4-build-team-subagents.txt) · [A5 safety net for under-triage](../inbox/03-advanced/A5-safety-net-for-downgrades.txt) · [A6 which model? (evals)](../inbox/03-advanced/A6-which-model.txt)
 
+
+**Go further (Claude Code users):** three starter prompts in [`workshop/go-further/`](../go-further/). Open one, copy everything below the line, and paste it into Claude Code:
+- `1-one-repo-two-harnesses.txt`: make this repo work in Claude Code as well as OpenCode, from one set of rules and commands
+- `2-each-model-where-the-data-allows.txt`: a Claude Code hook that hands anything touching patient data to OpenCode on ResetData
+- `3-claude-orchestrates-opencode-builds.txt`: Claude plans and checks; OpenCode subagents on ResetData build, each in its own worktree
+
 ---
 
 ## 5. Fallen behind? Catch up

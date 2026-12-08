@@ -1,0 +1,23 @@
+GO FURTHER 1 · One repo, two harnesses
+Use with: Claude Code, started in the repo folder (on your own branch).
+Copy everything below the line and paste it into Claude Code.
+----------------------------------------------------------------------
+
+This repo is set up for OpenCode. I want the same workflow to work in Claude Code too, so I can switch between the two tools on the same repo without duplicating anything by hand.
+
+What's here now:
+- AGENTS.md: the rules the agent always follows, including the data rules. OpenCode loads it automatically.
+- .opencode/commands/ticket.md, build.md, test.md: slash commands. /ticket turns a requirement into a Jira work item, /build builds the next unchecked "done when" item, /test turns the checks into tests. They use $ARGUMENTS.
+- .opencode/skills/writing-tests/SKILL.md: a skill for writing tests here.
+- opencode.json: the ResetData model provider, ask-before-acting permissions, and the Atlassian (Jira) MCP server.
+
+Please:
+1. Add a CLAUDE.md that imports AGENTS.md (with @AGENTS.md) instead of copying its content, so there's one set of rules.
+2. Make /ticket, /build and /test available in Claude Code (.claude/commands/), with the same wording as the OpenCode versions. Copy the files rather than symlinking them (symlinks break on Windows), and add a one-line note at the top of each saying where the original lives.
+3. Make the writing-tests skill available to Claude Code (.claude/skills/).
+4. Connect Claude Code to the same Atlassian MCP server that opencode.json uses, so /build RT-5 can read Jira here too. Tell me the command to sign in.
+5. Don't change any app code (src/, tests/, vite.config.js).
+
+Then prove it: run /ticket in Claude Code on the email I paste next, and tell me whether the draft follows the same format as the OpenCode version.
+
+Finally, give me a short table: what carries across between OpenCode and Claude Code (rules, commands, skills, MCP), and what doesn't (hooks vs OpenCode plugins, permissions format, model choice). Keep it to what's true for this repo.
