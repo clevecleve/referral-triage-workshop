@@ -22,4 +22,9 @@ Draft one Jira work item, in this format:
 
 Show me the draft and stop. Don't write any code.
 
-When I say so, create it in Jira, in project RT unless I name another project, using the Atlassian tools. Then tell me its key, so I can run `/build <key>`.
+When I say so, create it in Jira, in project RT unless I name another project, using the Atlassian tools:
+1. Call getAccessibleAtlassianResources and take the cloudId from the result (it's at data.resources[0].cloudId).
+2. Call createJiraIssue with flat arguments: cloudId, projectKey (e.g. "RT"), issueType "Task", summary (the title) and description (the whole work item as text, including the "done when" checks).
+3. If a tool call fails, read the error message, fix the arguments and try again. Don't stop and say you can't; tell me the exact error if it still fails after three tries.
+
+Then tell me the new work item's key, so I can run `/build <key>`.
