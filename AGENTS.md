@@ -35,5 +35,6 @@ You're helping build a small workshop app: the referral triage screen of a ficti
 
 ## Tests
 - Vitest with jsdom, in `tests/`. Run with `npm test`.
-- **Mock `fetch`** in tests; tests must never call the real API.
+- **Unit tests mock `fetch`** and never call the real API.
+- **Live tests** in `tests/live/` make one real request to ResetData with the key in `.env`, to prove the connection works. Run them with `npm run test:live`; they skip if `.env` has no key. Any feature that calls the AI gets one.
 - If a test fails, fix the code. Never weaken or delete a test without asking.
