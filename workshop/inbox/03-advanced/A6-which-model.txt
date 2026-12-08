@@ -1,0 +1,35 @@
+From: Dr Margaret Hale, Clinical Director, Outpatients
+To: Referral Triage dev team
+Cc: Marcus Bell, Engineering Lead, Digital Health
+Date: Wed 9 Dec 2026, 9:00 am
+Subject: Which model should draft our triage decisions?
+
+Hi team,
+
+We have several models available on ResetData: GLM-5.3 (what we use now), DeepSeek V4.1 Flash and Qwen3-Coder. Before we switch models, or a model gets updated, I want evidence, not opinions.
+
+The triage team has agreed the outcome they'd expect for each of the 12 referrals in the inbox (workshop labels, not clinical advice):
+
+R-1001  Category 1
+R-1002  Category 1
+R-1003  Category 3
+R-1004  Category 1
+R-1005  Category 2
+R-1006  Redirect
+R-1007  Category 2
+R-1008  Category 2
+R-1009  More information needed
+R-1010  Category 3
+R-1011  Category 2
+R-1012  More information needed
+
+Please build a way to run each model on these referrals and score it. How we judge, in this order:
+
+1. Under-triage: never rate a referral less urgent than expected. A missed Redirect is a fail, whatever the overall score.
+2. Accuracy: how many match the expected outcome.
+3. Speed and reliability: time per draft, and how often the reply can't be used.
+
+I need to be able to rerun it with one command whenever a model changes, and see the results side by side. Same privacy rules as the triage assist: only the clinical content goes to the models.
+
+Thanks,
+Margaret

@@ -4,7 +4,7 @@ Feature requests arrive the way they do at work: as **emails** (plain `.txt` fil
 
 **email → Jira work item → build → test**
 
-[`00-ai-triage-assist.md`](00-ai-triage-assist.txt) is the request we build together in the guided build. After that, in "Your turn", pick **one** request below.
+[`00-ai-triage-assist.txt`](00-ai-triage-assist.txt) is the request we build together in the guided build. After that, in "Your turn", pick **one** request below.
 
 ## The levels
 
@@ -78,5 +78,6 @@ The agent reads the email, the data rules (`AGENTS.md`) and the design system (`
 | [A3 · Is the AI helping?](03-advanced/A3-is-the-ai-helping.txt) | Clinical governance chair | Evidence to keep, or drop, the AI |
 | [A4 · A build team of subagents](03-advanced/A4-build-team-subagents.txt) | Engineering lead | Agents that don't mark their own homework |
 | [A5 · A safety net for under-triage](03-advanced/A5-safety-net-for-downgrades.txt) | Clinical director | Catch urgent referrals saved as less urgent |
+| [A6 · Which model should we use?](03-advanced/A6-which-model.txt) | Clinical director | An eval: score each model against expected outcomes |
 
 **Data the requests mention** (all synthetic, already in the repo): `src/referrals.json` (the inbox), `src/capacity.json` (B6), `src/ai-trial-log.json` (A3, A5), `public/sample-decisions.json` (the sample decisions).
