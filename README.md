@@ -79,6 +79,22 @@ This starts OpenCode with your ResetData settings from `.env`. The agent asks be
 
 Prefer the OpenCode desktop app? Set it up with [guide 1](workshop/guides/01-opencode-resetdata.md#using-the-desktop-app-instead).
 
+## Connect OpenCode to Jira
+
+The agent reads your Jira work items directly, through Atlassian's MCP server. It's already set up in `opencode.json`; you only need to sign in, once. You need a Jira site (the free plan is fine) with at least one work item.
+
+1. Sign in to Atlassian:
+   ```bash
+   opencode mcp auth atlassian
+   ```
+   A browser opens: sign in with your Jira account and approve access.
+2. Start the agent (`npm run agent`) and try it, using one of your own work item keys:
+   ```
+   Use Jira to read work item RT-1 and summarise it.
+   ```
+
+**Not working?** Run `opencode service restart` and try again. To sign out: `opencode mcp logout atlassian`. Jira's free plan can't keep data in Australia, so use it for specs only, never patient data.
+
 ## Run the tests
 
 ```bash
@@ -98,7 +114,7 @@ npm test
 - `design/DESIGN.md`: the app's design system (colours, type, components), which the agent follows
 - `AGENTS.md`: the rules the agent follows in this repo
 - `.opencode/`: OpenCode's `/build` and `/test` commands and a testing skill
-- `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and an optional Jira connection (off by default)
+- `opencode.json`: OpenCode settings: the ResetData provider, "ask before acting" permissions, and the Jira connection (Atlassian's MCP server)
 - `.env.example`: a template for `.env`, which holds your API key for this repo
 - `workshop/`: **everything for the workshop**, kept apart from the app: setup guides, the participant runbook, the Part 1 prompt, the "Your turn" tickets and a global OpenCode config template. Start at [`workshop/README.md`](workshop/README.md)
 

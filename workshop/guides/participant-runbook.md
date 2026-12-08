@@ -70,7 +70,7 @@ You'll use a **terminal**: Terminal on macOS, PowerShell on Windows. On Linux, f
 - [ ] `npm run dev` shows the Riverside Hospital dashboard at http://localhost:5173
 - [ ] `npm run agent`, then `Explain this repo in 5 bullets.`, gets a sensible answer
 - [ ] A Jira project called "Referral Triage" with the key `RT`, and a test work item `RT-1`
-- [ ] Optional: OpenCode connected to Jira, and it can read `RT-1`
+- [ ] OpenCode signed in to Jira (`opencode mcp auth atlassian`), and it can read `RT-1`
 
 ### 2.3 OpenCode + ResetData
 
@@ -130,11 +130,9 @@ Then open the repo folder in the app. Both files are git-ignored.
 2. Create a project called **Referral Triage** with the key **RT**.
 3. Create a test work item. It should get the key `RT-1`.
 
-**Optional: let OpenCode read your Jira work items** (we'll demo this on the day):
-1. In `opencode.json`, under `"atlassian"`, change `"disabled": true` to `"disabled": false`.
-2. Run `opencode mcp auth atlassian`, sign in and approve access.
-3. Check: `opencode mcp list` shows `atlassian` as connected.
-4. In OpenCode: `Use Jira to read work item RT-1 and summarise it.`
+**Connect OpenCode to Jira** (already switched on in `opencode.json`; sign in once):
+4. Run `opencode mcp auth atlassian`. A browser opens: sign in and approve access.
+5. Start the agent (`npm run agent`) and type: `Use Jira to read work item RT-1 and summarise it.` You should get a summary of your test work item.
 
 ---
 
