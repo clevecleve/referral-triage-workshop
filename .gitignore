@@ -5,7 +5,7 @@ dist/
 !.env.example
 .DS_Store
 
-# OpenCode desktop app: local config override + API key file (see workshop/guides/01-opencode-resetdata.md)
+# OpenCode desktop app: local config override + API key file (see README.md, "Prefer the OpenCode desktop app?")
 .opencode/opencode.json
 .opencode/resetdata-api-key
 .idea/

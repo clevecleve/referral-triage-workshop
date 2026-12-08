@@ -19,7 +19,7 @@ A small starter app for learning **agentic coding with open-source tools and sov
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
 - A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
-- A free **Jira** site, for the planning step (see the [workshop guides](workshop/guides/README.md)). The design step uses OpenCode, so there's nothing else to install
+- A free **Jira** site, for the planning step (see [Connect OpenCode to Jira](#connect-opencode-to-jira) below). The design step uses OpenCode, so there's nothing else to install
 
 ## What you need (Windows)
 
@@ -44,7 +44,7 @@ You also need:
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install with npm (Node is already installed above): `npm install -g @opencode/cli`
 - A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
-- A free **Jira** site, for the planning step (see the [workshop guides](workshop/guides/README.md)). The design step uses OpenCode, so there's nothing else to install
+- A free **Jira** site, for the planning step (see [Connect OpenCode to Jira](#connect-opencode-to-jira) below). The design step uses OpenCode, so there's nothing else to install
 
 ## Set up
 
@@ -77,7 +77,25 @@ npm run agent
 
 This starts OpenCode with your ResetData settings from `.env`. The agent asks before it edits a file or runs a command; you approve each step.
 
-Prefer the OpenCode desktop app? Set it up with [guide 1](workshop/guides/01-opencode-resetdata.md#using-the-desktop-app-instead).
+### Prefer the OpenCode desktop app?
+
+The desktop app is started by your operating system, not from this terminal, so it can't see `.env` and fails to authenticate. Give it the key in a file instead (both files are git-ignored). From the repo folder:
+
+**macOS and Linux:**
+```bash
+printf '%s' "$(grep '^RESETDATA_API_KEY=' .env | cut -d= -f2-)" > .opencode/resetdata-api-key
+chmod 600 .opencode/resetdata-api-key
+cp opencode.desktop.json .opencode/opencode.json
+```
+
+**Windows (PowerShell):**
+```powershell
+$key = (Get-Content .env | Where-Object { $_ -like 'RESETDATA_API_KEY=*' }) -replace '^RESETDATA_API_KEY=', ''
+Set-Content -NoNewline .opencode\resetdata-api-key $key
+Copy-Item opencode.desktop.json .opencode\opencode.json
+```
+
+Then open this folder in the OpenCode app (quit and reopen it if it's running) and ask `Explain this repo in 5 bullets.` If you change your key, update `.env`, repeat the commands, and reopen the app.
 
 ## Connect OpenCode to Jira
 

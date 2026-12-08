@@ -15,7 +15,7 @@ You're helping build a small workshop app: the referral triage screen of a ficti
 - `src/capacity.json`: synthetic new-patient clinic capacity per specialty (used by request B6). **Never edit it.**
 - `src/ai-trial-log.json`: a synthetic, de-identified history of the AI triage assist's trial (used by requests A3 and A5). **Never edit it.**
 - `public/sample-decisions.json`: optional sample triage decisions that participants can load into the browser. **Never edit it.**
-- `workshop/`: workshop material, not app code: setup guides and feature requests as emails in `workshop/inbox/`. Read the email or Jira work item you're asked to build; don't edit anything in `workshop/` unless asked.
+- `workshop/`: workshop material, not app code: the feature-request emails (`workshop/inbox/`) and a config template.
 - `design/DESIGN.md`: the design system. The design itself is the UI already in the app: build on it.
 
 ## Data rules (most important)
@@ -23,6 +23,10 @@ You're helping build a small workshop app: the referral triage screen of a ficti
 - The API key lives in `.env` and is used only by the dev server (`vite.config.js`). **Never** put the key, or any `RESETDATA_*` value, in browser code.
 - Never log clinical notes or AI responses to the console.
 - The AI only **drafts**: it fills in a suggested outcome and justification for the clinician to review and edit. Nothing is saved until the clinician clicks **Save triage decision**, and the saved record should show the decision was AI-assisted.
+
+## Work from the requirement, not from answers
+- Work only from the requirement you're given (a pasted email or a Jira work item) and the code on the current branch.
+- Don't look in `workshop/` (beyond an email you're given) or in other git branches (`checkpoint/*`, `finished`) for designs, work items or code to copy. They're workshop answer keys; designing and building it yourself is the point.
 
 ## How to work
 - Make **small diffs**: one "done when" item at a time. Explain each change in one line.
