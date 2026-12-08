@@ -9,7 +9,7 @@ The most dangerous triage mistake is under-triage: a referral that needs acute c
 
 I want a safety net. The clinician must always make the final call, and it mustn't nag so often that people learn to click through it.
 
-src/ai-trial-log.json has three months of past AI-assisted decisions if you want to see how often your rule would have fired.
+src/ai-trial-log.json has three months of past AI-assisted decisions if you want to see how often your rule would have fired. It records outcomes, timings and whether the justification was edited, but not the justification text.
 
 Thanks,
 Margaret

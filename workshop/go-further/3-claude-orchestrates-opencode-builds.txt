@@ -1,29 +1,34 @@
 GO FURTHER 3 · Claude Code orchestrates, OpenCode builds
-Use with: Claude Code, started in the repo folder, on a branch from finished.
-You also need: npm run agent working (your .env set up), and a Jira work item (or its text).
-Copy everything below the line, put your work item key (or text) at the end, and paste it into Claude Code.
+Use with: Claude Code, started in the repo folder, on your own branch from finished.
+You also need: npm run agent working (your .env set up), and a work item (its text, or a Jira key Claude Code can read).
+Commit your work first: subagent worktrees start from your last commit.
+Copy everything below the line, put your work item at the end, and paste it into Claude Code.
 ----------------------------------------------------------------------
 
 You are the orchestrator. Don't write or edit app code yourself. Your job is to plan, delegate to OpenCode subagents running on open-weight models hosted by ResetData in Australia, check their work, and report.
 
-How to run an OpenCode subagent from the shell (OpenCode v2):
-- npm run agent -- run --worktree=<name> --model <model> --title "<role>: <task>" --format json --auto "<task brief>"
+How to run an OpenCode subagent (OpenCode v2):
+- Write each subagent's brief to a file first: .agent-briefs/<name>.md (create the folder, and add .agent-briefs/ to .git/info/exclude so it's never committed). Keep <name> one word with no spaces (e.g. rt5-badge), unique per subagent.
+- Then run, as a background command (run_in_background), because runs often take longer than the 2-minute command timeout:
+  npm run agent -- run --worktree=<name> --model <model> --title <name> --format json --auto --file .agent-briefs/<name>.md "Do the task in the attached brief." > .agent-briefs/<name>.json
   - npm run agent loads the ResetData settings from .env, then runs OpenCode.
-  - --worktree gives the subagent its own git worktree, so subagents can't trample each other or my working copy.
-  - --auto approves the subagent's edits without asking, because nobody is there to approve them. That's only acceptable because each one works in its own worktree and you review every diff before anything is merged.
-  - --format json gives you a machine-readable result. Note the session ID it returns.
-- To send a follow-up to the same subagent: npm run agent -- run --session <id> --format json --auto "<message>"
-- Subagent model: resetdata/deepseek/deepseek-v4.1-flash (fast, 1M-token context, reads images). If that returns a 403 ("your workspace does not have access to model…"), use resetdata/zai/glm-5.3 instead.
-- To watch a subagent live, I can run: opencode -s <session id>
+  - On Windows, npm run agent passes arguments through cmd.exe without quoting, so never put spaces, quotes or & | < > in the arguments; everything else goes in the brief file.
+  - --worktree gives the subagent its own git worktree, so subagents can't trample each other or my working copy. It is not a sandbox.
+  - --auto approves the subagent's edits and shell commands without asking, because nobody is there to approve them. So every brief must say: work only inside your worktree; don't commit, push, install packages (other than npm ci) or touch .env, src/referrals.json or public/sample-decisions.json.
+  - --format json writes an event stream to the .json file. Don't read it whole: it includes everything the subagent read, which can include patient data. Pull out only the session ID, any error, and the subagent's final reply (e.g. with a short node -e script).
+- Wait to be notified that a run has finished; don't poll in a loop.
+- To send a follow-up to the same subagent: npm run agent -- run --session <id> --format json --auto --file .agent-briefs/<name>-followup.md "Do what the attached note says."
+- Subagent model: resetdata/deepseek/deepseek-v4.1-flash (fast, 1M-token context). If its output shows a 403 ("your workspace does not have access to model…"), use resetdata/zai/glm-5.3 instead. A 403 can show up as an error event while the command still exits 0, so check the output, not just the exit code.
+- To open a subagent's session myself (best after it finishes): npm run agent -- -s <session id>
 
 The plan:
-1. Read the work item below (if it's a Jira key, read it from Jira). Split it into 2 to 4 tasks that can be done independently. Show me the split and wait for my OK.
-2. For each task, start a subagent with a precise brief: the goal, the files it may touch, the "done when" check it must satisfy, the data rules from AGENTS.md (only the reason and clinical notes may ever go to an AI; never names, dates of birth, Medicare numbers or GPs), "don't ask questions", and "write big files in chunks of at most 250 lines" (long replies can get cut off). Run independent tasks in parallel.
-3. When each finishes, check it yourself. Open-weight models can stop mid-reply when they hit their output limit, and OpenCode may still report the run as succeeded, so never trust "succeeded" on its own:
-   - read the diff in its worktree (git -C <worktree path> diff) and check the files it was meant to write actually exist and are complete;
-   - run npm test in the worktree;
+1. Read the work item below. Split it into 2 to 4 tasks that can be done independently. Show me the split and wait for my OK.
+2. For each task, write a brief with everything the subagent needs: the goal, the files it may touch, the exact "done when" text it must satisfy, the data rules from AGENTS.md (never names, dates of birth, Medicare numbers or GPs to any AI), "report conclusions, never patient names, dates of birth, Medicare numbers or note text", "don't ask questions", "run npm ci once before npm test (worktrees start without node_modules or .env)", and "write big files in chunks of at most 250 lines" (long replies can get cut off). Don't ask subagents to read Jira: they'd need their own sign-in. Run independent tasks in parallel.
+3. When each finishes, check it yourself. Open-weight models can stop mid-reply when they hit their output limit, and OpenCode may still report success, so never trust "succeeded" on its own:
+   - find the worktree's path and branch with git worktree list, then read the changes (git -C <path> status and git -C <path> diff) and check the files it was meant to write exist and are complete;
+   - run npm test in the worktree (not npm run test:live: worktrees have no .env);
    - if a reply was cut off, send "continue" to the same session; if the work is wrong, send a specific follow-up. Don't fix it yourself.
-4. When all the tasks pass, show me the combined diff and wait for my OK before merging into my branch. Then remove the worktrees.
+4. When all the tasks pass, show me the combined diff and wait for my OK. Then for each worktree, commit its changes on its own branch and merge that branch into my branch. Run npm test and npm run test:live in my working copy. Then remove each worktree (git worktree remove <path>; add --force only if it's merged and Windows reports files in use) and delete its branch (git branch -D <branch>).
 5. Report a table: subagent, model, task, rounds needed, result. Then two sentences: what this was good at, and where it struggled.
 
 The work item:

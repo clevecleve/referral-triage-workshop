@@ -5,11 +5,13 @@ Subject: A second opinion on borderline referrals
 
 Hi team,
 
-The AI drafts are good, but a single model can be confidently wrong, and a fluent draft gives the clinician no hint that a case is borderline. In testing, one of the other models we have on ResetData missed the Redirect on R-1006 (the sudden severe headache) that the main one caught.
+The AI drafts are good, but a single model can be confidently wrong, and a fluent draft gives the clinician no hint that a case is borderline. In testing, one of the other models we have on ResetData (qwen/qwen3-coder-30b-a3b-instruct) missed the Redirect on R-1006 (the sudden severe headache) that the main one caught. deepseek/deepseek-v4.1-flash caught it too.
 
 Could clinicians get a second opinion from a different model, and be warned clearly when the two disagree? That's the referral that deserves a slower look.
 
-Two conditions from IT security: the API key must never reach the browser, and the browser mustn't be able to pick arbitrary models. Only the ones we've approved. Same privacy rules as before for both calls.
+Two conditions from IT security: the API key must never reach the browser, and the browser mustn't be able to pick arbitrary models. Only the ones we've approved, and keep that approved list on the dev server, not in the browser. Same privacy rules as before for both calls. The two models won't disagree on every run, so make sure we can still see what the warning looks like.
+
+(IT note: model IDs are in .env.example. qwen3-coder doesn't accept the reasoning_effort setting the dev server adds today.)
 
 Thanks,
 Margaret

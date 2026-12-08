@@ -17,7 +17,7 @@ Could the system draft the letter for me? When a decision is saved as More infor
 
 And a Copy letter button so I can paste it into our correspondence system (it should say "Copied" when it works). Other outcomes don't need a letter.
 
-One thing from David in the privacy office: the letter has patient identifiers in it, so it must not go through the AI. A plain template is fine.
+One thing from David in the privacy office: the letter has patient identifiers in it, so it must not go through the AI. A plain template is fine, and please have a test that proves building or copying the letter never calls the AI.
 
 For example, R-1009 (Ben Kowalski, shoulder pain) usually comes back as More information needed, and the letter would go to Dr J. Patel at Strathfield Medical Rooms.
 

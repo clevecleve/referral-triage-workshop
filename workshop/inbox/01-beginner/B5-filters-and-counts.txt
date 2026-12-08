@@ -11,9 +11,9 @@ Could we have, above the inbox list:
 
 - a Specialty filter (All, Cardiology, Dermatology, and so on, taken from the referrals rather than typed in)
 - a Status filter: All, Awaiting, Triaged
-- an AI filter: All, AI-assisted, Manual
+- an AI filter: All, AI-assisted, Manual (triaged without the AI; untriaged referrals only show under All)
 
-They should all work together. And in the header, counts per outcome for the whole inbox (not just what's filtered), e.g. "Cat 1: 2 · Cat 2: 1 · Awaiting: 9". Everything should update as soon as a decision is saved.
+They should all work together. And in the inbox heading, next to "x of 12 awaiting triage", counts per outcome for the whole inbox (not just what's filtered). For example, after loading the sample decisions: "Cat 1: 3 · Cat 2: 3 · Cat 3: 2 · Awaiting: 4". Everything should update as soon as a decision is saved.
 
 For example, filtering to Cardiology should show just R-1001 and R-1008.
 

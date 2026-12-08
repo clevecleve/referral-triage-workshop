@@ -11,10 +11,11 @@ The patient data (and the key) is in:
 - .env (the ResetData API key)
 
 Please build a Claude Code hook that enforces this:
-1. A PreToolUse hook in .claude/settings.json that runs a small Node script (no new dependencies) before Read, Grep, Glob, Edit, Write and Bash tool calls. The script reads the tool call as JSON on stdin; to block a call, it exits with code 2 and writes the reason to stderr, which Claude Code passes back to you.
+1. A PreToolUse hook in .claude/settings.json that runs a small Node script (no new dependencies) before Read, Grep, Glob, Edit, Write and Bash tool calls. The script reads the tool call as JSON on stdin; to block a call, it exits with code 2 and writes the reason to stderr, which Claude Code passes back to you. Run it as node "$CLAUDE_PROJECT_DIR/.claude/hooks/<name>.mjs" so it works from any folder.
 2. If the call would read one of the files above, block it. That includes indirect reads in Bash commands (cat, grep, head, sed, node -e, and so on), because a command's output reaches the model just like a file read does. Don't just refuse: write a ready-to-paste handoff to stderr, e.g. "This touches patient data, which must stay in Australia. Run it in OpenCode on ResetData instead: npm run agent, then paste: <the task, rewritten for OpenCode>".
-   Use the hook for this, not a permissions "deny" rule: a deny rule would block the call before the hook runs, and I'd get a bare refusal instead of the handoff.
-3. Everything else must still work: reading src/*.js, tests, AGENTS.md, design/DESIGN.md and the emails in workshop/inbox/.
+   Also block searches over a folder that contains these files (Grep with no path or path src/, grep -r over src/ or the repo) unless they exclude them. Normalise backslashes to / and match case-insensitively (Windows). Block .env and .env.* but allow .env.example.
+   Use the hook for this, not a permissions "deny" rule, so I get the handoff instead of a bare refusal.
+3. Everything else must still work: reading src/*.js, tests, AGENTS.md, design/DESIGN.md and the emails in workshop/inbox/, and src/ai-trial-log.json and src/capacity.json (de-identified or not patient data; requests A3, A5 and B6 need them).
 4. Don't change any app code.
 
 Then prove it:
@@ -23,5 +24,7 @@ Then prove it:
 - Then run /ticket (or draft the work item) for the email I paste next. It shouldn't need any patient data, so the hook shouldn't fire.
 
 The working rule for both tools: bring back conclusions, never values. OpenCode can read the patient data and tell Claude Code what it found ("3 referrals are Category 1"), but no names, dates of birth, Medicare numbers or note text should come back into Claude Code.
+
+Tell me the gaps the hook can't close (for example, a failing npm test can print patient values from src/referrals.json in its output), and how I should handle them.
 
 Finish with two sentences I could say to my team about which work goes to which model, and why.

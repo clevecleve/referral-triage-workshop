@@ -14,7 +14,9 @@ Could you sort the inbox by urgency? The order we need:
 3. Category 2
 4. Category 3
 5. More information needed
-6. Awaiting triage, oldest received first
+6. Awaiting triage
+
+Within each group, oldest received first.
 
 It needs to re-sort as soon as a decision is saved, whether the clinician used the AI or not. And please don't lose my place: if I have a referral open when the list re-sorts, it should stay selected and open.
 

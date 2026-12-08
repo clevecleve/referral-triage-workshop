@@ -9,7 +9,7 @@ Our feature requests arrive as emails like the ones in this inbox, and the work 
 
 Could you set up a planning agent in OpenCode: a primary agent you switch to, which turns an email into a work item in our format? A one-sentence goal, 3–5 "done when" checks you can click or test, what's out of scope, and, whenever there's an AI call, exactly which fields the AI may see. It should read the repo but never edit code. If asked to build, it should point you back to the build agent.
 
-The work item in workshop/work-item-example.md (on the checkpoint/1-ticket branch onwards) is the format we like. Try it on two or three other emails in this inbox and see if the result is good enough to /build from.
+Use the same format as our /ticket command (.opencode/commands/ticket.md): title, goal, done when, out of scope, data the AI may see, design and open questions. Put the format in the agent itself, and call it planner. Restart OpenCode after adding it, then try it on two or three other emails in this inbox and see if the result is good enough to /build from.
 
 Cheers,
 Marcus

@@ -13,5 +13,7 @@ Follow the data rules in AGENTS.md. Don't add dependencies.
 
 When you're done:
 1. Say in one line what you changed.
-2. Tell me exactly what to click in the browser to check it.
+2. Tell me exactly how to check it: what to click in the browser, or, for an OpenCode agent or command, to restart OpenCode (npm run agent) and what to type.
 3. Don't tick anything off. I'll do that after I've checked it.
+
+If the next check is only a verification, with nothing to build, say so and tell me how to run it. Never write code that breaks the data rules on purpose, even to test something.

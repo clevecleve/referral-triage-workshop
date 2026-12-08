@@ -7,6 +7,7 @@ Hi team,
 
 I've been looking at the AI's drafts for orthopaedic referrals. They're sensible, but they come from the model's general knowledge. NSW publishes referral criteria for exactly this, and we're expected to triage against them:
 https://health.nsw.gov.au/outpatients/referrals/Documents/full-criteria-orthopaedic-adult.pdf
+(Knee osteoarthritis starts on page 18 and shoulder pain on page 25. Copy those sections rather than the whole document.)
 
 If the AI can't point to the criterion it used, I can't defend the decision at a clinical review. And criteria get updated, so we'd need to know which version it was given.
 

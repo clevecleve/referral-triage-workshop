@@ -18,7 +18,7 @@ Flag any specialty that's over capacity, with the number of extra clinic session
 
 IT has loaded the figures into the app as src/capacity.json: Category 1 already waiting, new-patient slots, and slots per session, for each specialty. With nothing triaged yet, I'd expect Endocrinology to be over by 1 (1 extra session) and Neurology over by 4 (2 extra sessions). If R-1004 is then triaged Category 1, Gastroenterology tips over by 1.
 
-If it's easy, a "Draft staffing note" button that writes me a one-paragraph note from the numbers would be lovely. Numbers only, no patient details.
+Later, as a separate request, I'd love a "Draft staffing note" button that writes a one-paragraph note from these numbers. Not needed for this one.
 
 Thanks,
 Rachel

@@ -12,7 +12,7 @@ Could you set up a privacy reviewer as an OpenCode subagent that checks uncommit
 
 OpenCode agents are Markdown files in .opencode/agents/ with a frontmatter block: a description, mode: subagent, and a permissions list (e.g. action: edit, resource: "*", effect: deny). Run it on ResetData so the review stays onshore too.
 
-Please prove it works: plant the three slips above one at a time on a scratch branch and check it catches each, and that a harmless CSS change passes.
+Please prove it works: commit the agent first, restart OpenCode so it loads, then on a scratch branch plant each of the three slips above by hand, one at a time (put one in a brand-new file), and check it catches each, and that a harmless CSS change passes. It should see new, untracked files too, and be unable to change files by any route, shell commands included.
 
 Cheers,
 Marcus

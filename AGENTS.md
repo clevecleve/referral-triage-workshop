@@ -6,7 +6,7 @@ You're helping build a small workshop app: the referral triage screen of a ficti
 - Plain JavaScript + Vite. **No frameworks, and no new dependencies without asking.**
 - `src/main.js`: the app shell: header, inbox notification dot, and page routing (`#/` dashboard, `#/inbox` referral inbox).
 - `src/dashboard.js`: the outpatient system's home screen. **A mock-up for realism only; don't build it out.**
-- `src/inbox.js`: the referral inbox: the referral list, the selected referral, and the triage form (outcome + justification + Save). **The workshop feature is added here.**
+- `src/inbox.js`: the referral inbox: the referral list, the selected referral, and the triage form (outcome + justification + Save). **Features go here unless the work item names another screen.**
 - `src/user.js`: the signed-in (fictional) triage CNC.
 - `src/store.js`: triage outcomes (`TRIAGE_OUTCOMES`) and saved decisions in `localStorage` (key `referral-triage`).
 - `src/resetdata.js`: `callModel(messages)` sends chat messages to the model via the dev server's `/api/ai` endpoint and returns the reply text. Use it for any AI call; don't call ResetData directly.
@@ -19,7 +19,7 @@ You're helping build a small workshop app: the referral triage screen of a ficti
 - `design/DESIGN.md`: the design system. The design itself is the UI already in the app: build on it.
 
 ## Data rules (most important)
-- Send the AI **only** the fields it needs: the referral's `reason` and `clinicalNotes`. Build a new object with just those fields (an allowlist). **Never** send the patient's name, date of birth, Medicare number or the referring GP.
+- Send the AI **only** the fields it needs. For the triage assist that's the referral's `reason` and `clinicalNotes`. A new AI feature may send other **non-identifying** data (e.g. specialty, counts, outcomes) only if its work item lists it under "Data the AI may see". Build a new object with just those fields (an allowlist). **Never** send the patient's name, date of birth, Medicare number or the referring GP.
 - The API key lives in `.env` and is used only by the dev server (`vite.config.js`). **Never** put the key, or any `RESETDATA_*` value, in browser code.
 - Never log clinical notes or AI responses to the console.
 - The AI only **drafts**: it fills in a suggested outcome and justification for the clinician to review and edit. Nothing is saved until the clinician clicks **Save triage decision**, and the saved record should show the decision was AI-assisted.
@@ -37,4 +37,4 @@ You're helping build a small workshop app: the referral triage screen of a ficti
 - Vitest with jsdom, in `tests/`. Run with `npm test`.
 - **Unit tests mock `fetch`** and never call the real API.
 - **Live tests** in `tests/live/` make one real request to ResetData with the key in `.env`, to prove the connection works. Run them with `npm run test:live`; they skip if `.env` has no key. Any feature that calls the AI gets one, written with the helper in `tests/live/resetdata.js` (never via `callModel()` or `/api/ai`, which need the dev server).
-- If a test fails, fix the code. Never weaken or delete a test without asking.
+- If a test fails, fix the code. Never weaken or delete a test without asking. If a work item deliberately changes behaviour an existing test pins, say so and ask before updating that test.

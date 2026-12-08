@@ -35,13 +35,14 @@ The agent reads the email, the data rules (`AGENTS.md`) and the design system (`
 
 **3. Build, one check at a time:** `/build RT-5` (your work item's key). The agent reads it from Jira and builds only the next unchecked item. Read each change before approving it. Check it in the browser, tick it in Jira, then `/build RT-5` again.
 
-**4. Test:** `/test RT-5`, then `npm test`. If a test fails, fix the code, not the test.
+**4. Test:** `/test RT-5`. The agent writes the tests and runs them itself (`npm test`, plus `npm run test:live` if the feature calls the AI); approve each command. If a test fails, fix the code, not the test.
 
 **5. Done:** click through every check, commit, and move the work item to Done. If you like, reply to the sender: what changed, and anything you decided.
 
 **Tips:**
 - **No Jira?** Paste the work item text after `/build` instead of the key.
 - **Skip triaging by hand:** load 8 sample decisions. In the browser console on `localhost:5173`: `fetch('/sample-decisions.json').then(r => r.json()).then(d => { localStorage.setItem('referral-triage', JSON.stringify(d)); location.reload(); });` (Chrome may ask you to type `allow pasting` first). Start empty again: `localStorage.removeItem('referral-triage')`, then refresh.
+- **Added an agent or command in `.opencode/`?** Restart OpenCode (`npm run agent` again) before using it.
 - **Agent going in circles?** Press Esc and paste just the one check you're on.
 - **Everything's broken?** `git stash -u`, then `git switch finished` and `git switch -c my-request-2`.
 - **Any AI call** follows the data rules in `AGENTS.md`: only the fields the AI needs, never a name, date of birth, Medicare number or GP.

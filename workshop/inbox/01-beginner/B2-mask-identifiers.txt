@@ -12,7 +12,7 @@ Please mask two things on the referral screen by default:
 - Medicare number: show only the last digit, e.g. •••• ••••• 9
 - Date of birth: show only the year, e.g. ••/••/1968
 
-A clinician will sometimes need the full details, so add a Show button that reveals them for that one referral. When they open another referral, it should be masked again.
+A clinician will sometimes need the full details, so add a Show button that reveals them for that one referral. When they open another referral (or reload the page), it should be masked again. It can stay revealed while they save a decision on that referral.
 
 This is a display change only. Nothing about what's stored, or what's sent to the AI, should change. The existing tests should still pass.
 

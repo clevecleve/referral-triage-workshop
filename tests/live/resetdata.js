@@ -11,6 +11,9 @@
 //       ...
 //     });
 //   });
+//
+// Another model: callResetData(messages, { model: 'deepseek/deepseek-v4.1-flash' })
+// (model IDs are in opencode.json, without the 'resetdata/' prefix).
 
 import { readDotEnv } from '../../scripts/env.mjs';
 
@@ -21,17 +24,28 @@ export const liveReady = Boolean(env.RESETDATA_API_KEY && env.RESETDATA_BASE_URL
 
 if (!liveReady) console.warn('Live tests skipped: add your ResetData key to .env to run them.');
 
-// Send messages to the model in .env and return the reply text. Throws on any error.
-export async function callResetData(messages, { temperature = 0.2 } = {}) {
+// Send messages to a model (default: RESETDATA_MODEL in .env) and return the reply text.
+// Throws on any error. Reasoning effort is only sent to the .env model by default:
+// some models (e.g. qwen/qwen3-coder-30b-a3b-instruct) reject it with a 400.
+export async function callResetData(
+  messages,
+  {
+    temperature = 0.2,
+    model = env.RESETDATA_MODEL,
+    reasoningEffort = model === env.RESETDATA_MODEL ? env.RESETDATA_REASONING_EFFORT : undefined,
+    timeoutMs = 60000,
+  } = {},
+) {
   const response = await fetch(`${env.RESETDATA_BASE_URL.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESETDATA_API_KEY}` },
     body: JSON.stringify({
-      model: env.RESETDATA_MODEL,
+      model,
       messages,
       temperature,
-      ...(env.RESETDATA_REASONING_EFFORT && { reasoning_effort: env.RESETDATA_REASONING_EFFORT }),
+      ...(reasoningEffort && { reasoning_effort: reasoningEffort }),
     }),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) {
     throw new Error(`ResetData replied ${response.status}: ${(await response.text()).slice(0, 200)}`);

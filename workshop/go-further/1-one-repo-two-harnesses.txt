@@ -13,13 +13,14 @@ What's here now:
 
 Please:
 1. Add a CLAUDE.md that imports AGENTS.md (with @AGENTS.md) instead of copying its content, so there's one set of rules.
-2. Make /ticket, /build and /test available in Claude Code (.claude/commands/), with the same wording as the OpenCode versions. Copy the files rather than symlinking them (symlinks break on Windows), and add a one-line note at the top of each saying where the original lives.
+2. Make /ticket, /build and /test available in Claude Code (.claude/commands/), with the same wording as the OpenCode versions, except where a step is OpenCode-specific (for example how /ticket finds the cloudId in the Atlassian tool result): adapt that line for Claude Code and tell me what you changed. Copy the files rather than symlinking them (symlinks break on Windows), and add a one-line note at the top of each saying where the original lives.
 3. Make the writing-tests skill available to Claude Code (.claude/skills/).
-4. Connect Claude Code to the same Atlassian MCP server that opencode.json uses, so /build RT-5 can read Jira here too. Tell me the command to sign in.
+4. Connect Claude Code to the same Atlassian MCP server that opencode.json uses (https://mcp.atlassian.com/v2/mcp), at project scope so it lives in the repo like opencode.json, e.g. claude mcp add --transport http --scope project atlassian https://mcp.atlassian.com/v2/mcp. Tell me how to sign in (restart Claude Code, then /mcp).
 5. Don't change any app code (src/, tests/, vite.config.js).
+6. While doing this, don't read src/referrals.json, public/sample-decisions.json or .env (Go further 2 turns this into a hook).
 
-Then prove it: run /ticket in Claude Code on the email I paste next, and tell me whether the draft follows the same format as the OpenCode version.
+Then tell me how to prove it: I'll restart Claude Code, sign in with /mcp, and run /ticket with an email from workshop/inbox/. Tell me what to compare against the OpenCode draft (same sections, same "done when" style).
 
 Finally:
-- Add a short "Using Claude Code here" note to CLAUDE.md, under the import, covering what differs: Claude Code hooks (.claude/settings.json) don't run in OpenCode, where the equivalent is a plugin; permissions use a different format in each tool; subagent names differ; and the AskUserQuestion tool in Claude Code is just "ask in chat" in OpenCode.
+- Add a short "Using Claude Code here" note to CLAUDE.md, under the import, covering what differs: Claude Code hooks (.claude/settings.json) don't run in OpenCode, where the equivalent is a plugin; permissions use a different format in each tool; subagent names differ; and Claude Code's AskUserQuestion tool may have no direct equivalent in OpenCode (check, don't assume).
 - Give me a short table: what carries across between OpenCode and Claude Code (rules, commands, skills, MCP), and what doesn't (hooks vs plugins, permissions, model choice). Keep it to what's true for this repo.

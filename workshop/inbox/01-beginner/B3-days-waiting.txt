@@ -12,7 +12,7 @@ Could the inbox show how long each untriaged referral has been waiting?
 - A Waiting column with whole days since the referral was received, for referrals still awaiting triage. Triaged ones can just show "—".
 - Flag anything waiting 28 days or more as Overdue, so we catch them before the 30 days run out.
 
-Today (9 December), R-1012 was received on 10 November, so it should show 29 days and be flagged. R-1001 (16 November) should show 23 days and not be flagged.
+Please count calendar days in local time (from the received date to today's date), not 24-hour blocks, so it's right at any time of day. On 9 December (our workshop day), R-1012 (received 10 November) should show 29 days and be flagged, and so should R-1011 (11 November, 28 days). R-1001 (16 November) should show 23 days and not be flagged.
 
 Please make sure it's tested with fixed dates, not today's date, or the tests will break tomorrow.
 

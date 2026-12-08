@@ -7,9 +7,9 @@ Hi team,
 
 At the moment one agent writes the code, writes the tests, and in effect decides whether it broke our data rules. It marks its own homework, and it gets worse as its context fills up. As this app grows, every change can touch patient data.
 
-Could you design a small team of OpenCode agents, each with only the permissions its job needs, and use it to build one of the beginner requests in this inbox? Every edit still gets a human approval, and every agent runs on ResetData.
+Could you design a small team of OpenCode agents, each with only the permissions its job needs, and use it to build B1 or B3 from this inbox? Every edit still gets a human approval, and every agent runs on ResetData. (Restart OpenCode after adding the agents.)
 
-Tell me at the end whether it was worth it compared with a single agent: time, tokens and quality.
+Tell me at the end whether it was worth it compared with the single agent you used this morning: time, tokens and quality.
 
 Cheers,
 Marcus
