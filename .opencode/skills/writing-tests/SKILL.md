@@ -8,7 +8,12 @@ description: How to write and run tests in this repo. Use whenever adding, chang
 - Write **one test per "done when" check**, and name the test after the check.
 - Test **behaviour** (what the person sees and what gets saved), not implementation details.
 - **Unit tests mock `fetch`** with `vi.stubGlobal('fetch', vi.fn(...))` and never call the real API. Return a fake chat-completion response: `{ choices: [{ message: { content: '...' } }] }`.
-- **One live test per AI feature**, in `tests/live/<feature>.live.test.js`, proves the real connection: build the request with the feature's own message builder, send it to ResetData (base URL, key, model and reasoning effort from `.env`, read with `readDotEnv()` from `scripts/env.mjs`), and assert the response is 200 and parses into a valid result with the feature's own parser. Also assert the request has no patient name, date of birth, Medicare number or GP. Use `describe.skipIf(!key)` so it skips without a key. Assert the shape, not the model's exact words: replies vary.
+- **One live test per AI feature**, in `tests/live/<feature>.live.test.js`, proves the real connection. Use the helper in `tests/live/resetdata.js`:
+  - `describe.skipIf(!liveReady)(…)` so it skips when `.env` has no key;
+  - build the request with the feature's own message builder (e.g. `buildMessages(referral)`), send it with `await callResetData(messages)`, and check the reply with the feature's own parser (e.g. `parseSuggestion(text)`);
+  - assert the shape (a valid outcome, a non-empty justification), not the model's exact words: replies vary;
+  - also assert the messages contain no patient name, date of birth, Medicare number or GP.
+  - **Never call `suggestTriage()`, `callModel()` or `/api/ai` in a test:** they go through the dev server, which isn't running during tests. Don't read the key from `process.env` either; the helper reads `.env`.
 - **Sovereignty test:** capture the body sent to `/api/ai` and assert it contains the referral's reason and notes, and does **not** contain the patient's name, date of birth, Medicare number or referring GP.
 - Clear `localStorage` in `beforeEach`.
 - If a test fails, **fix the code**. Never weaken, skip or delete a test without asking.
