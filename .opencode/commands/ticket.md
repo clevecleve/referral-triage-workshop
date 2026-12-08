@@ -17,8 +17,8 @@ Draft one Jira work item, in this format:
 - **Done when:** 3–5 checks. Each one is a single behaviour I can click in the browser or prove with `npm test`. No vague checks like "code is clean".
 - **Out of scope:** what this work item won't do
 - **Data the AI may see:** only if there's an AI call. Name exactly which fields are sent; never the patient's name, date of birth, Medicare number or referring GP.
-- **Design:** which screen or component changes, and that it follows design/DESIGN.md and the existing UI (colours, type, buttons, badges). No new fonts, colours or dependencies. If the app already has UI for this (for example from /design, with sample data), name that screen and its elements, and include a "done when" check that the sample data is replaced with the real behaviour.
-- **Open questions:** anything the requirement leaves unclear, including any design questions raised by /design that haven't been answered. List them; don't guess silently.
+- **Design:** which screen or component changes, and that it follows design/DESIGN.md and the existing UI (colours, type, buttons, badges). No new fonts, colours or dependencies. Name the screen and the elements that change.
+- **Open questions:** anything the requirement leaves unclear. List them; don't guess silently.
 
 Show me the draft and stop. Don't write any code.
 

@@ -19,7 +19,7 @@ A small starter app for learning **agentic coding with open-source tools and sov
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install: `curl -fsSL https://opencode.ai/v2/install | bash`
 - A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
-- A free **Jira** site, for the planning step (see [Connect OpenCode to Jira](#connect-opencode-to-jira) below). The design step uses OpenCode, so there's nothing else to install
+- A free **Jira** site, for the ticket step (see [Connect OpenCode to Jira](#connect-opencode-to-jira) below)
 
 ## What you need (Windows)
 
@@ -44,7 +44,7 @@ You also need:
 - **VS Code** (or any editor)
 - **OpenCode v2** (`opencode --version`). Install with npm (Node is already installed above): `npm install -g @opencode/cli`
 - A **ResetData account and API key** at [app.resetdata.ai](https://app.resetdata.ai). How OpenCode connects to ResetData: [ResetData docs](https://docs.resetdata.ai/guides/coding-tools/#opencode)
-- A free **Jira** site, for the planning step (see [Connect OpenCode to Jira](#connect-opencode-to-jira) below). The design step uses OpenCode, so there's nothing else to install
+- A free **Jira** site, for the ticket step (see [Connect OpenCode to Jira](#connect-opencode-to-jira) below)
 
 ## Set up
 

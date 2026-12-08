@@ -19,11 +19,12 @@ Everything for the workshop is in this folder, kept apart from the app itself (t
 
 ## The workshop loop
 
-1. **Design:** `/design`, then paste the request email: the agent adds the UI to the real app with sample data, no AI yet. Check it by eye at `localhost:5173`, then commit.
-2. **Plan:** `/ticket`, then paste the same email: the agent drafts the Jira work item (pointing at the screen you just designed). Review it, then create it in Jira.
-3. **Build:** in OpenCode, run `/build RT-2` (your work item's key, read from Jira; or paste the work item). Review and approve each change.
-4. **Test:** run `/test RT-2`, then `npm test`.
-5. **Run:** `npm run dev` and click through every check.
+Every feature goes round the same loop, one "done when" check at a time:
+
+1. **Ticket:** `/ticket`, then paste the request email. The agent drafts the Jira work item: a goal, "done when" checks you can click, what's out of scope, what the AI may see, and the design. Review it, then create it in Jira.
+2. **Build:** `/build RT-2` (your work item's key). The agent builds the next unchecked check as one small diff, following `design/DESIGN.md`. Read it, then approve or reject.
+3. **Check:** click through that check at `localhost:5173`, including the design (does it look like the rest of the app?). Tick it in Jira yourself. Then `/build RT-2` again for the next check.
+4. **Test:** `/test RT-2` turns each check into a test; run `npm test`. If a test fails, fix the code, not the test. Commit and move the work item to Done.
 
 ## Your turn
 
@@ -36,16 +37,15 @@ Each part of the workshop has a branch with the finished state of that part:
 | Branch | State |
 |---|---|
 | `main` | The starting point |
-| `checkpoint/1-design` | After Design |
-| `checkpoint/2-plan` | After Plan (includes an example work item) |
-| `checkpoint/3-build` | After Build |
-| `finished` | The finished app, with tests |
+| `checkpoint/1-ticket` | After Ticket: the example work item is in `workshop/work-item-example.md` (paste it into Jira) |
+| `checkpoint/2-build` | After Build (and Check): the AI triage assist works in the app |
+| `finished` | After Test: the finished app, with tests |
 
 To jump ahead:
 
 ```bash
 git stash -u                      # put your work aside (you can get it back)
-git switch checkpoint/2-plan      # or whichever part you need
+git switch checkpoint/2-build     # or whichever part you need
 git switch -c my-work             # carry on from here on your own branch
 ```
 
