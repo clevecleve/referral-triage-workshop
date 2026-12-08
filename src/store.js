@@ -5,7 +5,9 @@
 //     outcome: 'cat-1' | 'cat-2' | 'cat-3' | 'more-info' | 'redirect',
 //     justification: string,
 //     triagedBy: string,
-//     triagedAt: ISO date-time string
+//     triagedAt: ISO date-time string,
+//     aiAssisted: boolean,   // the AI drafted this decision
+//     aiEdited: boolean      // the clinician changed the AI's draft before saving
 //   }
 // }
 // Add more fields per referral as features need them.

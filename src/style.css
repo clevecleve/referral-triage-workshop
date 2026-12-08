@@ -437,3 +437,38 @@ button:disabled {
   background: #9aa5a1;
   border-color: #9aa5a1;
 }
+
+.ai-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: #eef4f1;
+  border: 1px solid #c6d9d3;
+}
+
+.ai-status {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.draft-banner {
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 4px;
+  background: #fff7e6;
+  border: 1px solid #e7b766;
+  color: #6b4a0e;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.draft-banner[hidden] {
+  display: none;
+}
+
+.triage .drafted {
+  border-left: 4px solid #e7b766;
+  background: #fffdf7;
+}

@@ -4,6 +4,7 @@
 import referrals from './referrals.json';
 import { getRecord, updateRecord, TRIAGE_OUTCOMES } from './store.js';
 import { CURRENT_USER } from './user.js';
+import { suggestTriage } from './ai.js';
 
 let selectedId = null;
 let editingId = null; // the referral whose saved decision is being edited
@@ -133,7 +134,8 @@ function renderDecision(referral, record) {
   set('outcome-label', outcome.label);
   set('outcome-detail', outcome.detail);
   set('justification', record.justification);
-  set('saved', `Triaged by ${record.triagedBy}, ${formatDateTime(record.triagedAt)}`);
+  const aiNote = record.aiAssisted ? ` · AI-assisted (${record.aiEdited ? 'edited' : 'accepted as drafted'})` : '';
+  set('saved', `Triaged by ${record.triagedBy}, ${formatDateTime(record.triagedAt)}${aiNote}`);
 
   triageEl.querySelector('#edit-decision').addEventListener('click', () => {
     editingId = referral.id;
@@ -149,6 +151,12 @@ function renderTriageForm(referral, record) {
   triageEl.innerHTML = `
     <form id="triage-form" novalidate>
       <h3>Triage decision</h3>
+
+      <div class="ai-row">
+        <button type="button" class="secondary" id="suggest">✦ Suggest with AI</button>
+        <span class="ai-status" data-field="ai-status">Drafts an outcome and justification for you to review</span>
+      </div>
+      <div class="draft-banner" hidden>✦ AI draft — review before saving</div>
 
       <label for="outcome">Triage outcome</label>
       <select id="outcome" name="outcome" required>
@@ -176,8 +184,37 @@ function renderTriageForm(referral, record) {
   const justificationEl = form.querySelector('#justification');
   const errorEl = form.querySelector('.error');
 
+  const suggestEl = form.querySelector('#suggest');
+  const aiStatusEl = form.querySelector('[data-field="ai-status"]');
+  const bannerEl = form.querySelector('.draft-banner');
+  let draft = null; // the AI's last suggestion, if any
+
   outcomeEl.value = record.outcome ?? '';
   justificationEl.value = record.justification ?? '';
+
+  suggestEl.addEventListener('click', async () => {
+    const hasText = outcomeEl.value || justificationEl.value.trim();
+    if (hasText && !window.confirm('Replace what you have entered with an AI draft?')) return;
+
+    suggestEl.disabled = true;
+    suggestEl.textContent = '✦ Suggest with AI';
+    aiStatusEl.textContent = 'Drafting a suggestion…';
+    errorEl.hidden = true;
+    try {
+      draft = await suggestTriage(referral);
+      outcomeEl.value = draft.outcome;
+      justificationEl.value = draft.justification;
+      outcomeEl.classList.add('drafted');
+      justificationEl.classList.add('drafted');
+      bannerEl.hidden = false;
+      aiStatusEl.textContent = 'Drafted by the AI from the reason and clinical notes only';
+    } catch {
+      aiStatusEl.textContent = 'Couldn’t draft a suggestion. Try again.';
+      suggestEl.textContent = '↻ Retry';
+    } finally {
+      suggestEl.disabled = false;
+    }
+  });
 
   form.querySelector('#cancel-edit')?.addEventListener('click', () => {
     editingId = null;
@@ -200,6 +237,8 @@ function renderTriageForm(referral, record) {
       justification,
       triagedBy: CURRENT_USER.name,
       triagedAt: new Date().toISOString(),
+      aiAssisted: Boolean(draft),
+      aiEdited: Boolean(draft) && (outcome !== draft.outcome || justification !== draft.justification),
     });
     editingId = null;
     renderList();
