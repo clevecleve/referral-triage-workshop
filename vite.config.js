@@ -1,4 +1,5 @@
 import { defineConfig, loadEnv } from 'vite';
+import { readDotEnv, applyDotEnv, keyHint } from './scripts/env.mjs';
 
 // A tiny server-side endpoint: POST /api/ai
 //
@@ -62,6 +63,15 @@ export default defineConfig(({ mode }) => {
   // '' = load every variable from .env, not only VITE_-prefixed ones.
   // These stay on the server; only VITE_-prefixed variables ever reach the browser.
   const env = loadEnv(mode, process.cwd(), '');
+  // loadEnv lets variables already set in your shell win; make .env win instead,
+  // so an old RESETDATA_API_KEY in ~/.zshrc can't override the key in .env.
+  const fileEnv = readDotEnv();
+  const ignoredKey = fileEnv ? applyDotEnv(env, fileEnv) : null;
+  if (ignoredKey && mode !== 'test') {
+    console.warn(
+      `Using the ResetData key ${keyHint(env.RESETDATA_API_KEY)} from .env. Your shell's RESETDATA_API_KEY (${keyHint(ignoredKey)}) is ignored.`,
+    );
+  }
   return {
     plugins: [resetDataProxy(env)],
     test: {

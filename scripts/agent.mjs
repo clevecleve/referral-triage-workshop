@@ -2,22 +2,31 @@
 //
 // OpenCode doesn't read .env by itself, so this loads it first and then
 // starts OpenCode in this folder. Same command on every computer.
+// .env always wins over your shell: an old RESETDATA_API_KEY in ~/.zshrc is ignored.
 
-import { existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
+import { readDotEnv, applyDotEnv, keyHint } from './env.mjs';
 
-if (!existsSync('.env')) {
+const fileEnv = readDotEnv();
+if (!fileEnv) {
   console.error('No .env file found. Copy .env.example to .env and add your ResetData API key.');
   process.exit(1);
 }
 
-process.loadEnvFile('.env');
+const ignoredKey = applyDotEnv(process.env, fileEnv);
 
 for (const name of ['RESETDATA_API_KEY', 'RESETDATA_BASE_URL']) {
   if (!process.env[name]) {
     console.error(`${name} is empty in .env. See .env.example.`);
     process.exit(1);
   }
+}
+
+console.log(`ResetData key ${keyHint(process.env.RESETDATA_API_KEY)} from .env`);
+if (ignoredKey) {
+  console.log(
+    `Your shell also sets RESETDATA_API_KEY (${keyHint(ignoredKey)}). It's ignored here; remove it from your shell profile (e.g. ~/.zshrc) if it's out of date.`,
+  );
 }
 
 // --standalone runs OpenCode with its own private server, so it sees the

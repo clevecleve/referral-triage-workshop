@@ -277,6 +277,7 @@ Your `.env` stays where it is. If the app was running, it reloads; if not, run `
 | `No .env file found` / `RESETDATA_API_KEY is empty` | `cp .env.example .env` (Windows: `Copy-Item .env.example .env`) and paste your key |
 | "Suggest with AI" says it couldn't draft a suggestion | Check `.env` has the key, base URL and model, then **restart `npm run dev`**: it only reads `.env` when it starts |
 | 401 / unauthorised | The key is wrong or expired. Create a new one at app.resetdata.ai |
+| 403: "Your workspace does not have access to model …" | That model isn't on your ResetData plan, or OpenCode is using a different key from the one you expect. `npm run agent` prints which key it uses (last 4 characters) and ignores an old `RESETDATA_API_KEY` in your shell profile; if it mentions one, delete that line from `~/.zshrc` (or your profile) and open a new terminal. Then try GLM-5.3, which every account has |
 | `package-lock.json` shows as changed | You ran `npm install`. Run `git checkout package-lock.json && npm ci` |
 | The agent edits without asking | `git checkout opencode.json` |
 | The agent goes in circles | Press Esc, restate the single check you want, or catch up with a branch (section 5) |
