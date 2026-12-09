@@ -37,13 +37,40 @@ function statusCell(id) {
   return td;
 }
 
+// Urgency order for the bookings team: acute first, then the categories, then
+// referrals still awaiting triage. Within a group the oldest received is first,
+// then referral ID so same-date referrals have a stable order.
+const OUTCOME_RANK = {
+  redirect: 0,
+  'cat-1': 1,
+  'cat-2': 2,
+  'cat-3': 3,
+  'more-info': 4,
+};
+
+function sortedReferrals() {
+  return referrals
+    .map((referral) => {
+      const { outcome } = getRecord(referral.id);
+      return { referral, rank: OUTCOME_RANK[outcome] ?? 5 };
+    })
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        a.referral.receivedDate.localeCompare(b.referral.receivedDate) ||
+        a.referral.id.localeCompare(b.referral.id),
+    )
+    .map(({ referral }) => referral);
+}
+
 function renderList() {
   const awaiting = referrals.filter((r) => !getRecord(r.id).outcome).length;
   container.querySelector('#count').textContent = `${awaiting} of ${referrals.length} awaiting triage`;
 
   container.querySelector('#referral-rows').replaceChildren(
-    ...referrals.map((referral) => {
+    ...sortedReferrals().map((referral) => {
       const tr = document.createElement('tr');
+      tr.dataset.referralId = referral.id;
       if (referral.id === selectedId) tr.classList.add('selected');
       tr.append(
         cell(formatDate(referral.receivedDate)),
