@@ -4,6 +4,7 @@
 import referrals from './referrals.json';
 import { getRecord, updateRecord, TRIAGE_OUTCOMES } from './store.js';
 import { CURRENT_USER } from './user.js';
+import { suggestTriage } from './ai.js';
 
 let selectedId = null;
 let editingId = null; // the referral whose saved decision is being edited
@@ -124,6 +125,7 @@ function renderDecision(referral, record) {
     <p class="justification" data-field="justification"></p>
     <div class="form-actions">
       <button type="button" class="secondary" id="edit-decision">Edit decision</button>
+      <span class="ai-flag" data-field="ai-flag" hidden>AI-assisted</span>
       <span class="saved-note" data-field="saved"></span>
     </div>
   `;
@@ -134,6 +136,7 @@ function renderDecision(referral, record) {
   set('outcome-detail', outcome.detail);
   set('justification', record.justification);
   set('saved', `Triaged by ${record.triagedBy}, ${formatDateTime(record.triagedAt)}`);
+  if (record.aiAssisted) triageEl.querySelector('[data-field="ai-flag"]').hidden = false;
 
   triageEl.querySelector('#edit-decision').addEventListener('click', () => {
     editingId = referral.id;
@@ -149,6 +152,25 @@ function renderTriageForm(referral, record) {
   triageEl.innerHTML = `
     <form id="triage-form" novalidate>
       <h3>Triage decision</h3>
+
+      <div class="ai-assist">
+        <div>
+          <strong>AI triage assist</strong>
+          <p>Drafts an outcome and justification from the reason and clinical notes only. You decide: review and edit the draft before saving.</p>
+        </div>
+        <button type="button" class="secondary" id="suggest-ai">Suggest with AI</button>
+      </div>
+
+      <p class="ai-draft-note" id="ai-draft-note" hidden>
+        <span class="ai-flag">AI draft</span>
+        Suggested from clinical content only. Review and edit before saving.
+      </p>
+
+      <p class="ai-warning" id="ai-warning" role="alert" hidden>
+        This will replace the outcome and justification you have entered. Click <strong>Suggest with AI</strong> again to replace them.
+      </p>
+
+      <p class="error" id="ai-error" role="alert" hidden></p>
 
       <label for="outcome">Triage outcome</label>
       <select id="outcome" name="outcome" required>
@@ -174,10 +196,61 @@ function renderTriageForm(referral, record) {
   const form = triageEl.querySelector('#triage-form');
   const outcomeEl = form.querySelector('#outcome');
   const justificationEl = form.querySelector('#justification');
-  const errorEl = form.querySelector('.error');
+  const errorEl = form.querySelector('.error:not(#ai-error)');
+  const suggestButton = form.querySelector('#suggest-ai');
+  const draftNote = form.querySelector('#ai-draft-note');
+  const warningEl = form.querySelector('#ai-warning');
+  const aiErrorEl = form.querySelector('#ai-error');
+  let aiFilled = false;
+  let aiUsed = false;
+  let confirmingReplace = false;
 
   outcomeEl.value = record.outcome ?? '';
   justificationEl.value = record.justification ?? '';
+
+  const clearWarning = () => {
+    confirmingReplace = false;
+    warningEl.hidden = true;
+  };
+
+  // Editing after an AI draft, or after the warning, counts as the clinician's own text.
+  for (const field of [outcomeEl, justificationEl]) {
+    field.addEventListener('input', () => {
+      aiFilled = false;
+      clearWarning();
+    });
+  }
+
+  suggestButton.addEventListener('click', async () => {
+    aiErrorEl.hidden = true;
+    const hasClinicianText = !aiFilled && Boolean(outcomeEl.value.trim() || justificationEl.value.trim());
+
+    if (hasClinicianText && !confirmingReplace) {
+      confirmingReplace = true;
+      warningEl.hidden = false;
+      return;
+    }
+
+    clearWarning();
+    suggestButton.disabled = true;
+    suggestButton.textContent = 'Suggesting…';
+
+    try {
+      const suggestion = await suggestTriage(referral);
+      outcomeEl.value = suggestion.outcome;
+      justificationEl.value = suggestion.justification;
+      aiFilled = true;
+      aiUsed = true;
+      draftNote.hidden = false;
+    } catch {
+      // Never log the referral or the model reply: clinical content stays out of the console.
+      aiErrorEl.textContent = 'Could not get an AI suggestion. You can still triage by hand, or try again.';
+      aiErrorEl.hidden = false;
+    } finally {
+      suggestButton.disabled = false;
+      suggestButton.textContent = 'Suggest with AI';
+    }
+  });
 
   form.querySelector('#cancel-edit')?.addEventListener('click', () => {
     editingId = null;
@@ -198,6 +271,7 @@ function renderTriageForm(referral, record) {
     updateRecord(referral.id, {
       outcome,
       justification,
+      aiAssisted: aiUsed || Boolean(record.aiAssisted),
       triagedBy: CURRENT_USER.name,
       triagedAt: new Date().toISOString(),
     });

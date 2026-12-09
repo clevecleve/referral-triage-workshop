@@ -4,6 +4,7 @@
 //   [referralId]: {
 //     outcome: 'cat-1' | 'cat-2' | 'cat-3' | 'more-info' | 'redirect',
 //     justification: string,
+//     aiAssisted: boolean,   // an AI draft was used for this decision; kept on later edits
 //     triagedBy: string,
 //     triagedAt: ISO date-time string
 //   }
